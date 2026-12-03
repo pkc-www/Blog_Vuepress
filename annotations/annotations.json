@@ -273,6 +273,19 @@
       "id": "mx6srydna9nc",
       "created": 1796256557771,
       "updated": 1796256557771
+    },
+    {
+      "quote": "ZΣ∗​∑m​S˙m​Zm∗​​",
+      "prefix": "m​ 到对侧电源 A2​ 的路径阻抗为 Zm​，则：S˙A1​=",
+      "suffix": "+ZΣ∗​U˙N​(U˙A1​−U˙A2​)∗​第二端 S˙A2",
+      "pos": 3686,
+      "page": "/post/电力系统分析/第6讲-简单电力系统潮流计算.html",
+      "pageTitle": "第6讲 简单电力系统潮流计算",
+      "color": "yellow",
+      "note": "",
+      "id": "mx6ssgmkfzdq",
+      "created": 1796256581420,
+      "updated": 1796256581420
     }
   ],
   "deleted": [
