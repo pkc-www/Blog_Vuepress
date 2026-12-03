@@ -286,6 +286,19 @@
       "id": "mx6ssgmkfzdq",
       "created": 1796256581420,
       "updated": 1796256581420
+    },
+    {
+      "quote": "负荷 S˙m​ 到对侧电源 A2​ 的路径阻抗为 Zm​",
+      "prefix": "ergence.对两端供电链式网络，设总阻抗 ZΣ​=∑Zi​，",
+      "suffix": "，则：S˙A1​=ZΣ∗​∑m​S˙m​Zm∗​​+ZΣ∗​U˙",
+      "pos": 3649,
+      "page": "/post/电力系统分析/第6讲-简单电力系统潮流计算.html",
+      "pageTitle": "第6讲 简单电力系统潮流计算",
+      "color": "green",
+      "note": "",
+      "id": "mx6st1gq6rqq",
+      "created": 1796256608426,
+      "updated": 1796256608426
     }
   ],
   "deleted": [
