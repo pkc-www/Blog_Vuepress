@@ -299,6 +299,19 @@
       "id": "mx6st1gq6rqq",
       "created": 1796256608426,
       "updated": 1796256608426
+    },
+    {
+      "quote": "自然功率分布 natural power distribution",
+      "prefix": "压差项。若两端电压相等 U˙A1​=U˙A2​，只剩第一项，称为",
+      "suffix": "。该项可用杠杆原理理解：负荷越靠近某端、或其对侧路径阻抗越大，则",
+      "pos": 3796,
+      "page": "/post/电力系统分析/第6讲-简单电力系统潮流计算.html",
+      "pageTitle": "第6讲 简单电力系统潮流计算",
+      "color": "green",
+      "note": "",
+      "id": "mx6stgdfa9rr",
+      "created": 1796256627747,
+      "updated": 1796256627747
     }
   ],
   "deleted": [
