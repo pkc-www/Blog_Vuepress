@@ -468,6 +468,19 @@
       "id": "mxalgdacljcr",
       "created": 1796486124612,
       "updated": 1796486124612
+    },
+    {
+      "quote": "PQ 与 PV 节点可以相互转换：PV 节点算出的 Q 越限时，令 Q 固定在限值，转为 PQ 节点；PQ 节点若电压越限且有无功调节能力，可转为 PV 节点（见下文“进一步思考”）。",
+      "prefix": "都未知，所以 e,f 共 2(n−1) 个，需补充电压约束方程。",
+      "suffix": "​ΔPi​=Pisp​−(ei​ai​+fi​bi​)=0ΔQi",
+      "pos": 1798,
+      "page": "/post/电力系统分析/第8讲-实数潮流方程与求解方法.html",
+      "pageTitle": "第8讲 实数潮流方程与求解方法",
+      "color": "yellow",
+      "note": "",
+      "id": "mxamv93lec1j",
+      "created": 1796488498641,
+      "updated": 1796488498641
     }
   ],
   "deleted": [
