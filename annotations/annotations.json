@@ -403,6 +403,19 @@
       "id": "mxal7gpf6a9x",
       "created": 1796485709139,
       "updated": 1796485709139
+    },
+    {
+      "quote": "平衡节点在哪里？ 它不单独列方程；其已知电压 en​,fn​ 作为常数出现在其他节点的 ai​,bi​ 求和中。",
+      "prefix": " Qi​ 未知，不能列 ΔQi​，改用电压幅值约束 ΔUi2​。",
+      "suffix": "解出电压后再计算 Pn​、Qn−r​∼Qn​（PV 节点无功和平",
+      "pos": 2144,
+      "page": "/post/电力系统分析/第8讲-实数潮流方程与求解方法.html",
+      "pageTitle": "第8讲 实数潮流方程与求解方法",
+      "color": "yellow",
+      "note": "",
+      "id": "mxal86sob8d0",
+      "created": 1796485742952,
+      "updated": 1796485742952
     }
   ],
   "deleted": [
