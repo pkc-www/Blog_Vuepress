@@ -455,6 +455,19 @@
       "id": "mxaley79p5hm",
       "created": 1796486058405,
       "updated": 1796486058405
+    },
+    {
+      "quote": "​ΔPΔQΔU2​​=−​∂eT∂ΔP​∂eT∂ΔQ​∂eT∂ΔU2​​∂fT∂ΔP​∂fT∂ΔQ​∂fT∂ΔU2​​​[ΔeΔf​]=−​HMR​NLS​​[ΔeΔf​]",
+      "prefix": ")=0ΔUi2​=(Uisp​)2−(ei2​+fi2​)=0​",
+      "suffix": "子矩阵维数 (P29 问题)：列方向 Δe,Δf 各 n−1；H",
+      "pos": 5346,
+      "page": "/post/电力系统分析/第8讲-实数潮流方程与求解方法.html",
+      "pageTitle": "第8讲 实数潮流方程与求解方法",
+      "color": "yellow",
+      "note": "",
+      "id": "mxalfr9qk41h",
+      "created": 1796486096078,
+      "updated": 1796486096078
     }
   ],
   "deleted": [
