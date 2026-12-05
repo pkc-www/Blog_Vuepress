@@ -351,6 +351,19 @@
       "id": "mx8mc0jr59kh",
       "created": 1796366668743,
       "updated": 1796366668743
+    },
+    {
+      "quote": "为什么必须有平衡节点 (P8)：",
+      "prefix": ",δn​(=0)Pn​,Qn​全网只有 1 个，通常选主调频电厂",
+      "suffix": "全系统功率必须平衡：∑PG​=∑PD​+Ploss​，∑QG​=",
+      "pos": 1278,
+      "page": "/post/电力系统分析/第8讲-实数潮流方程与求解方法.html",
+      "pageTitle": "第8讲 实数潮流方程与求解方法",
+      "color": "green",
+      "note": "",
+      "id": "mxakxof33npo",
+      "created": 1796485252575,
+      "updated": 1796485252575
     }
   ],
   "deleted": [
