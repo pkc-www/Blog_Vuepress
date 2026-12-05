@@ -429,6 +429,19 @@
       "id": "mxala5wnkxfo",
       "created": 1796485835111,
       "updated": 1796485835111
+    },
+    {
+      "quote": "系统网损是否全部由平衡节点承担？",
+      "prefix": "network structure and recompute.",
+      "suffix": " 是的。在计算模型中，其他节点 P 已给定，网损只能体现在平衡节",
+      "pos": 2800,
+      "page": "/post/电力系统分析/第8讲-实数潮流方程与求解方法.html",
+      "pageTitle": "第8讲 实数潮流方程与求解方法",
+      "color": "green",
+      "note": "",
+      "id": "mxalcghezv03",
+      "created": 1796485942130,
+      "updated": 1796485942130
     }
   ],
   "deleted": [
