@@ -429,6 +429,19 @@
       "id": "mxal8jacv8rq",
       "created": 1796485759140,
       "updated": 1796485759140
+    },
+    {
+      "quote": "PV 节点的 Ui​ 直接作为已知数代入，不需要额外的电压方程，所以极坐标比直角坐标少 r 个方程。",
+      "prefix": "r​x=[δ1​,…,δn−1​,U1​,…,Un−1−r​]T",
+      "suffix": "形式未知量方程数特点直角坐标e,f（n−1 个节点）2n−2方程",
+      "pos": 2311,
+      "page": "/post/电力系统分析/第8讲-实数潮流方程与求解方法.html",
+      "pageTitle": "第8讲 实数潮流方程与求解方法",
+      "color": "yellow",
+      "note": "",
+      "id": "mxala5wnkxfo",
+      "created": 1796485835111,
+      "updated": 1796485835111
     }
   ],
   "deleted": [
