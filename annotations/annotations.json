@@ -390,6 +390,19 @@
       "id": "mxal6ofurylj",
       "created": 1796485672506,
       "updated": 1796485672506
+    },
+    {
+      "quote": "​ΔPi​=0,ΔQi​=0,​​i=1,2,…,n−1i=1,2,…,n−1−r​x=[δ1​,…,δn−1​,U1​,…,Un−1−r​]T",
+      "prefix": "算 Pn​、Qn−r​∼Qn​（PV 节点无功和平衡节点功率）。",
+      "suffix": "PV 节点的 Ui​ 直接作为已知数代入，不需要额外的电压方程，",
+      "pos": 2239,
+      "page": "/post/电力系统分析/第8讲-实数潮流方程与求解方法.html",
+      "pageTitle": "第8讲 实数潮流方程与求解方法",
+      "color": "yellow",
+      "note": "",
+      "id": "mxal7gpf6a9x",
+      "created": 1796485709139,
+      "updated": 1796485709139
     }
   ],
   "deleted": [
