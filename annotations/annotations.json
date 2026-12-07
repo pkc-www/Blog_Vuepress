@@ -494,6 +494,19 @@
       "id": "mxamvy8u6bvg",
       "created": 1796488531230,
       "updated": 1796488531230
+    },
+    {
+      "quote": "在同一轮中，算出 x1(r+1)​ 后立即用新值算 x2(r+1)",
+      "prefix": "i 迭代 (P17)：每轮全部用上一轮的旧值，形式简单但收敛差。",
+      "suffix": "​，以此类推：xi(r+1)​=gi​(x1(r+1)​,…,x",
+      "pos": 3802,
+      "page": "/post/电力系统分析/第8讲-实数潮流方程与求解方法.html",
+      "pageTitle": "第8讲 实数潮流方程与求解方法",
+      "color": "yellow",
+      "note": "",
+      "id": "mxcs0ackehm2",
+      "created": 1796618063972,
+      "updated": 1796618063972
     }
   ],
   "deleted": [
