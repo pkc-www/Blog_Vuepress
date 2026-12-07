@@ -7,4 +7,6 @@ export default navbar([
     icon: "book",
     link: "/post/",
   },
+  { text: "笔记编辑", link: "/notes/editor.html" },
+  { text: "知识助手", link: "/notes/ask.html" },
 ]);

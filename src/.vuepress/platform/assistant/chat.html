@@ -1,0 +1,60 @@
+    <div class="assistant-title">
+      <h1>私有知识助手</h1>
+      <div id="actions" class="buttons" hidden>
+        <button id="reset" type="button">新对话</button>
+        <button id="settings-button" type="button" aria-expanded="false" aria-controls="settings">设置</button>
+      </div>
+    </div>
+    <p id="message" role="status"></p>
+    <form id="settings" class="assistant-settings" hidden>
+      <h2>模型设置</h2>
+      <label>服务地址 <input id="endpoint" name="endpoint" type="url" placeholder="https://example.com/完整接口路径" required></label>
+      <p class="hint">填写服务商提供的完整 POST 接口地址，按填写的路径原样发送。</p>
+      <label>接口格式 <select id="protocol" name="protocol">
+        <option value="chat-completions">Chat Completions</option>
+        <option value="responses">Responses</option>
+      </select></label>
+      <label>模型名 <input id="model" name="model" maxlength="240" required></label>
+      <label>API 密钥 <input id="key" name="key" type="password" maxlength="4096" autocomplete="new-password"></label>
+      <label class="check" id="clear-key-label" hidden><input id="clear-key" type="checkbox">清除之前保存的密钥</label>
+      <p class="hint" id="key-hint"></p>
+      <button class="primary">保存设置</button>
+    </form>
+    <div id="conversation-area" class="conversation-area" hidden>
+      <aside class="history-panel" aria-label="历史对话">
+        <details id="history-panel" open>
+          <summary>历史对话</summary>
+          <p class="hint" id="history-status"></p>
+          <ul id="conversation-list"></ul>
+        </details>
+      </aside>
+      <section id="chat" aria-label="对话">
+      <div id="thread" role="log" aria-label="对话记录" aria-live="polite"></div>
+      <form id="compose" class="composer">
+        <p id="waiting" role="status" hidden>正在思考…</p>
+        <ul id="attached" aria-label="本条消息的引文" hidden></ul>
+        <label for="question">消息</label>
+        <textarea id="question" rows="3" maxlength="12000" required placeholder="你想讨论什么？支持 Markdown 和 LaTeX" aria-describedby="format-hint"></textarea>
+        <small id="format-hint" class="hint">行内公式用 <code>$...$</code>，独立公式用 <code>$$...$$</code>。</small>
+        <details id="context">
+          <summary>添加参考资料</summary>
+          <label for="lookup">查找课程段落</label>
+          <div class="lookup-row">
+            <input id="lookup" type="search" maxlength="2000" placeholder="例如 拉普拉斯变换">
+            <button id="find" type="button">检索</button>
+          </div>
+          <p id="search-status" class="hint" role="status"></p>
+          <ul id="results"></ul>
+          <label for="selected-text">附加你选中的文字</label>
+          <textarea id="selected-text" rows="3" maxlength="12000" placeholder="可粘贴一段文字，和本条消息一起发送"></textarea>
+        </details>
+        <div class="composer-actions">
+          <label class="check"><input id="auto" type="checkbox" checked>自动查找课程笔记</label>
+          <div class="buttons">
+            <button id="cancel" type="button" hidden>停止</button>
+            <button id="send" type="submit" class="primary">发送</button>
+          </div>
+        </div>
+      </form>
+      </section>
+    </div>

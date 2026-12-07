@@ -1,4 +1,6 @@
 import { defineClientConfig } from "vuepress/client";
+import { defineAsyncComponent } from "vue";
+import NoteActions from "./platform/catalog/NoteActions.vue";
 
 import AnnotationLayer from "./components/AnnotationLayer.vue";
 import AnnotationReview from "./components/AnnotationReview.vue";
@@ -51,6 +53,8 @@ export default defineClientConfig({
     app.component("PostIndex", PostIndex);
     // 批注复习页（src/review/README.md）
     app.component("AnnotationReview", AnnotationReview);
+    app.component("NoteTools", defineAsyncComponent(() => import("./platform/NoteTools.vue")));
+    app.component("BlogAssistant", defineAsyncComponent(() => import("./platform/assistant/BlogAssistant.vue")));
     // 自动控制原理交互实验组件
     app.component("ControlSecondOrderLab", ControlSecondOrderLab);
     app.component("ControlRootLocusLab", ControlRootLocusLab);
@@ -89,5 +93,5 @@ export default defineClientConfig({
   layouts: { Blog: HomeBlog },
 
   // 文章页：批注层（划词高亮、旁注、批注栏）、阅读控件（左侧栏收放、此页内容面板）和标题下的摘要
-  rootComponents: [AnnotationLayer, ReadingControls, PageLead],
+  rootComponents: [AnnotationLayer, ReadingControls, PageLead, NoteActions],
 });

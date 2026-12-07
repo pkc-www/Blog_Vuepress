@@ -1,6 +1,7 @@
 import { defineUserConfig } from "vuepress";
 
 import { postIndexPlugin } from "./plugins/post-index.js";
+import { knowledgePlugin } from "./plugins/knowledge.js";
 import theme from "./theme.js";
 
 export default defineUserConfig({
@@ -9,5 +10,6 @@ export default defineUserConfig({
   title: "Avalanche’s Blog", // 浏览器标签页的名字
   description: "THU DEE", 
   theme,
-  plugins: [postIndexPlugin()],
+  pagePatterns: ["README.md", "post/README.md", "post/*/*.md", "review/README.md", "notes/*.md"],
+  plugins: [postIndexPlugin(), knowledgePlugin()],
 });

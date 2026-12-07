@@ -219,7 +219,10 @@ a:where(:hover) {
 /* ---------- 0.1 文章正文：LaTeX 风格字体、18px、两端对齐 ---------- */
 // 只作用于文章页的正文：博文大全、批注复习页和首页底部欢迎语也在 [vp-content] 里，排除掉
 // :where() 把前面的限定条件压成 0 优先级，整体仍和 [vp-content] xxx 一样，不会压过组件和批注的样式
-$prose: ":where(.theme-container:not(.post-index-page, .anno-review-page) .vp-page:not(.vp-blog-home)) [vp-content]";
+$prose: ":where(.theme-container:not(.post-index-page, .anno-review-page, .note-tool-page) .vp-page:not(.vp-blog-home)) [vp-content]";
+
+.note-tool-page { --content-width: 58rem; }
+.note-tools { padding-block: .6rem 2rem; }
 
 #{$prose} {
   font-family: var(--tex);
