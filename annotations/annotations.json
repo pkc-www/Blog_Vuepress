@@ -546,6 +546,19 @@
       "id": "mxe36xcyzwil",
       "created": 1796697315682,
       "updated": 1796697453473
+    },
+    {
+      "quote": "误差向量 errorf(X(r))​​=−Jacobi 矩阵J(r)​​ 修正向量 correctionΔX(r)​​,Jij​=∂xj​∂fi​​​X(r)​",
+      "prefix": "多元情形写成修正方程 correction equations：",
+      "suffix": "解这组线性方程得 ΔX(r)，修正 X(r+1)=X(r)+ΔX",
+      "pos": 4745,
+      "page": "/post/电力系统分析/第8讲-实数潮流方程与求解方法.html",
+      "pageTitle": "第8讲 实数潮流方程与求解方法",
+      "color": "yellow",
+      "note": "",
+      "id": "mxe3w06izk67",
+      "created": 1796698485738,
+      "updated": 1796698485738
     }
   ],
   "deleted": [
