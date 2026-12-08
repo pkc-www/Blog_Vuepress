@@ -520,6 +520,19 @@
       "id": "mxcs0q2guoal",
       "created": 1796618084344,
       "updated": 1796618084344
+    },
+    {
+      "quote": "难以处理 PV 节点",
+      "prefix": "敛差，Z 法收敛好；Y 法省内存、计算少，Z 法内存和计算量大；",
+      "suffix": "：PV 节点的 Qi​ 未知，每轮需先用当前电压估算Qi(r)​",
+      "pos": 4465,
+      "page": "/post/电力系统分析/第8讲-实数潮流方程与求解方法.html",
+      "pageTitle": "第8讲 实数潮流方程与求解方法",
+      "color": "yellow",
+      "note": "",
+      "id": "mxe2wlqrb95e",
+      "created": 1796696834067,
+      "updated": 1796696834067
     }
   ],
   "deleted": [
