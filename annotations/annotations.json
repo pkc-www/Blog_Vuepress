@@ -533,6 +533,19 @@
       "id": "mxe2wlqrb95e",
       "created": 1796696834067,
       "updated": 1796696834067
+    },
+    {
+      "quote": "Z 是满阵，包含全局信息，每一步修正都作用于全网，所以收敛好但内存和计算量大。",
+      "prefix": "值 U˙j∗(r+1)​ 即为 Gauss-Seidel 形式。",
+      "suffix": "Y 法收敛差，Z 法收敛好；Y 法省内存、计算少，Z 法内存和计",
+      "pos": 4390,
+      "page": "/post/电力系统分析/第8讲-实数潮流方程与求解方法.html",
+      "pageTitle": "第8讲 实数潮流方程与求解方法",
+      "color": "yellow",
+      "note": "",
+      "id": "mxe36xcyzwil",
+      "created": 1796697315682,
+      "updated": 1796697315682
     }
   ],
   "deleted": [
@@ -703,6 +716,10 @@
     {
       "id": "mxalfr9qk41h",
       "at": 1796486111773
+    },
+    {
+      "id": "mxe36xovmu1z",
+      "at": 1796697319095
     }
   ]
 }
