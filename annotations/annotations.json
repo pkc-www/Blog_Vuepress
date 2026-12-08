@@ -555,10 +555,10 @@
       "page": "/post/电力系统分析/第8讲-实数潮流方程与求解方法.html",
       "pageTitle": "第8讲 实数潮流方程与求解方法",
       "color": "yellow",
-      "note": "",
+      "note": "本质是多元情境下用 Jacobi 矩阵代替导数（切线）来迭代。",
       "id": "mxe3w06izk67",
       "created": 1796698485738,
-      "updated": 1796698485738
+      "updated": 1796698545393
     }
   ],
   "deleted": [
