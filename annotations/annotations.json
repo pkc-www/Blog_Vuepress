@@ -559,6 +559,19 @@
       "id": "mxe3w06izk67",
       "created": 1796698485738,
       "updated": 1796698545393
+    },
+    {
+      "quote": "这里 ΔU/U 表示逐元素相除",
+      "prefix": "​/Uj​：[ΔPΔQ​]=−[HM​NL​][ΔδΔU/U​]",
+      "suffix": "，不能把它当成矩阵除法。Hij​=∂δj​∂ΔPi​​,Nij​",
+      "pos": 841,
+      "page": "/post/电力系统分析/第9讲-极坐标牛顿法与PQ分解法.html",
+      "pageTitle": "第9讲 极坐标牛顿法与PQ分解法",
+      "color": "yellow",
+      "note": "",
+      "id": "mxgxxk5kz87j",
+      "created": 1796869879112,
+      "updated": 1796869879112
     }
   ],
   "deleted": [
