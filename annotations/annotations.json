@@ -572,6 +572,19 @@
       "id": "mxgxxk5kz87j",
       "created": 1796869879112,
       "updated": 1796869879112
+    },
+    {
+      "quote": "高压输电网络通常满足 R≪X，正常运行时有功主要随相角变化，无功主要随幅值变化。将弱耦合块 N,M 近似置零：ΔP≈−HΔδ,ΔQ≈−L(ΔU/U)",
+      "prefix": " explicitly forming its inverse.",
+      "suffix": "原来的一个大方程组变成 P–δ、Q–U 两个较小的方程组，但此时",
+      "pos": 1976,
+      "page": "/post/电力系统分析/第9讲-极坐标牛顿法与PQ分解法.html",
+      "pageTitle": "第9讲 极坐标牛顿法与PQ分解法",
+      "color": "yellow",
+      "note": "",
+      "id": "mxgxzzgovsl4",
+      "created": 1796869992264,
+      "updated": 1796869992264
     }
   ],
   "deleted": [
