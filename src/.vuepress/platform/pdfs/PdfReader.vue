@@ -1,0 +1,49 @@
+<script setup>
+import { onBeforeUnmount, onMounted, ref } from "vue";
+import { PDFViewer } from "@embedpdf/viewer-vue";
+
+defineProps({ source: { type: String, required: true } });
+const theme = ref("light");
+const features = { "documents.open": false };
+let themeObserver;
+
+onMounted(() => {
+  const root = document.documentElement;
+  const syncTheme = () => { theme.value = root.dataset.theme === "dark" ? "dark" : "light"; };
+  syncTheme();
+  themeObserver = new MutationObserver(syncTheme);
+  themeObserver.observe(root, { attributeFilter: ["data-theme"] });
+});
+onBeforeUnmount(() => themeObserver?.disconnect());
+</script>
+
+<template>
+  <div class="pdf-reader">
+    <PDFViewer class="pdf-viewer" :src="source" :theme="theme" locale="zh-CN" :features="features" :read-only="true" />
+  </div>
+</template>
+
+<style scoped>
+.pdf-reader {
+  --epdf-accent: var(--vp-c-accent);
+  --epdf-background: var(--vp-c-bg-alt);
+  --epdf-canvas: var(--vp-c-bg-alt);
+  --epdf-surface: var(--vp-c-bg);
+  --epdf-surface-raised: var(--vp-c-bg-elv);
+  --epdf-text: var(--vp-c-text);
+  --epdf-text-muted: var(--vp-c-text-mute);
+  --epdf-border: var(--vp-c-border);
+  --epdf-hover: var(--vp-c-control-hover);
+  --epdf-font: var(--tex, Georgia, serif);
+  --epdf-radius: 4px;
+  overflow: clip;
+  height: clamp(24rem, 73dvh, 63rem);
+  background: var(--vp-c-bg-alt);
+  border: 1px solid var(--vp-c-border);
+  border-radius: .45rem;
+}
+.pdf-viewer { display: block; width: 100%; height: 100%; }
+@media (max-width: 645px) {
+  .pdf-reader { height: 70dvh; min-height: 21rem; }
+}
+</style>

@@ -2,6 +2,8 @@ import { lstat, readdir, readFile, realpath } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import { load } from "js-yaml";
 import { isPublicFrontmatter } from "../src/.vuepress/platform/catalog/publication.mjs";
+import { pdfDirectory, pdfFilename } from "../src/.vuepress/platform/pdfs/library.mjs";
+import { assertPublishedPdf, readPdfCatalog } from "./check-pdf-library.mjs";
 
 const privateSegment = /^(?:\.assistant-conversations|private(?:[-_ ].*)?|drafts?|research(?:[-_ ].*)?|_资料|_待删除|_备份|私有(?:资料|科研)?|科研资料|草稿)$/iu;
 const imageFile = /\.(?:ico|png|jpe?g|gif|webp|avif|svg)$/iu;
@@ -14,6 +16,8 @@ const within = (root, file) => {
 export async function checkPublic(source = resolve("src")) {
   const root = await realpath(source);
   if ((await lstat(source)).isSymbolicLink()) throw Error("src 必须是实体目录。");
+  const pdfPrefix = `.vuepress/public/${pdfDirectory}/`;
+  const listedPdfs = new Map((await readPdfCatalog(root)).map(({ id, sha256 }) => [pdfPrefix + pdfFilename(id), sha256]));
   async function visit(dir, prefix = "") {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
       const file = `${prefix}${entry.name}`;
@@ -35,6 +39,12 @@ export async function checkPublic(source = resolve("src")) {
         continue;
       }
       if (file.startsWith(".vuepress/public/")) {
+        if (file.startsWith(pdfPrefix)) {
+          if (!listedPdfs.has(file)) throw Error(`请先将公开 PDF 加入资料库清单：${file}`);
+          await assertPublishedPdf(path, listedPdfs.get(file));
+          listedPdfs.delete(file);
+          continue;
+        }
         if (file.startsWith(".vuepress/public/knowledge/") || !imageFile.test(file)) {
           throw Error(`静态目录只接收公开图片：${file}`);
         }
@@ -48,6 +58,7 @@ export async function checkPublic(source = resolve("src")) {
     }
   }
   await visit(root);
+  if (listedPdfs.size) throw Error(`缺少资料库文件：${[...listedPdfs.keys()].join("、")}`);
   return root;
 }
 

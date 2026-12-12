@@ -1,14 +1,17 @@
 import { randomUUID } from "node:crypto";
 import { watch } from "node:fs";
-import { mkdir, rename, unlink, writeFile } from "node:fs/promises";
+import { mkdir, rename, stat, unlink, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import type { App, Plugin } from "vuepress/core";
 import type { UserConfig } from "vite";
 import { checkPublicDependencies } from "../../../scripts/check-public.mjs";
+import { checkPdfOutput, readPdfCatalog, resolvePdfChapters } from "../../../scripts/check-pdf-library.mjs";
 import { assertPublicPage, buildKnowledge, importedImages } from "../platform/catalog/build.mjs";
+import { pdfPath } from "../platform/pdfs/library.mjs";
 
 export function knowledgePlugin(): Plugin {
   let assets = new Map<string, string>();
+  let pdfs = [];
   const refresh = async (app: App) => {
     const result = buildKnowledge(app.pages);
     assets = result.assets;
@@ -22,6 +25,12 @@ export function knowledgePlugin(): Plugin {
       await unlink(pending).catch((error) => { if (error.code !== "ENOENT") throw error; });
     }
     await app.writeTemp("knowledge-catalog.js", `export default ${JSON.stringify(result.chapters)};\n`);
+    const documents = resolvePdfChapters(await readPdfCatalog(app.dir.source()), result.chapters);
+    pdfs = await Promise.all(documents.map(async (document) => ({
+      ...document,
+      bytes: (await stat(app.dir.source(`.vuepress/public${pdfPath(document.id)}`))).size,
+    })));
+    await app.writeTemp("pdf-library.js", `export default ${JSON.stringify(pdfs)};\n`);
   };
   return {
     name: "public-course-knowledge",
@@ -38,6 +47,7 @@ export function knowledgePlugin(): Plugin {
         await mkdir(dirname(path), { recursive: true });
         await writeFile(path, content);
       }));
+      await checkPdfOutput(app.dir.dest(), pdfs);
     },
     extendsBundlerOptions(options, app) {
       const config = (options.viteOptions ??= {}) as UserConfig;
@@ -47,6 +57,7 @@ export function knowledgePlugin(): Plugin {
         ...(access.deny ?? [".env", ".env.*", "*.{crt,pem}", "**/.git/**"]),
         "**/{research-private,_资料,_待删除,_备份,.obsidian,copilot,.assistant-conversations}/**",
         "**/private-assistant-corpus.json*",
+        "**/post/**/*.pdf",
       ];
       (config.plugins ??= []).push({
         name: "public-course-dev-assets",

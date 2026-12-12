@@ -1,15 +1,19 @@
 <script setup>
 import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { onContentUpdated, RouteLink, useRoute } from "vuepress/client";
+import pdfs from "@temp/pdf-library.js";
+import { pdfLibraryLink, pdfsForChapter, pdfsForCourse } from "../pdfs/library.mjs";
 
 const route = useRoute();
 const host = ref();
 const isChapter = computed(() => /^\/post\/[^/]+\/[^/]+\.html$/.test(route.path));
 const target = computed(() => `/notes/editor.html?chapter=${encodeURIComponent(route.path)}`);
+const relatedPdfs = computed(() => isChapter.value ? pdfsForChapter(pdfs, route.path) : pdfsForCourse(pdfs, route.path));
+const hasTools = computed(() => isChapter.value || relatedPdfs.value.length > 0);
 
 function attach() {
   host.value = null;
-  if (!isChapter.value) return;
+  if (!hasTools.value) return;
   const title = document.querySelector("main .vp-page-title");
   if (!title) return;
   const slot = title.querySelector(".note-actions-host") ?? document.createElement("div");
@@ -26,9 +30,13 @@ watch(() => route.path, () => void nextTick(attach), { flush: "post" });
 </script>
 
 <template>
-  <Teleport v-if="host && isChapter" :to="host">
-    <nav aria-label="本章笔记工具" class="note-actions">
-      <RouteLink :to="target">编辑笔记</RouteLink>
+  <Teleport v-if="host && hasTools" :to="host">
+    <nav :aria-label="isChapter ? '本章笔记工具' : '课程资料'" class="note-actions">
+      <RouteLink v-if="isChapter" :to="target">编辑笔记</RouteLink>
+      <RouteLink v-for="document in relatedPdfs" :key="document.id"
+        :to="pdfLibraryLink({ chapter: isChapter ? route.path : undefined, pdf: document.id })">
+        {{ isChapter && relatedPdfs.length === 1 ? '本章 PDF' : `${document.title} PDF` }}
+      </RouteLink>
     </nav>
   </Teleport>
 </template>

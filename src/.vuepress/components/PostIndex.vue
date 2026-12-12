@@ -3,6 +3,8 @@ import { computed, onMounted, ref } from "vue";
 import { RouteLink } from "vuepress/client";
 // 由 plugins/post-index.ts 在构建时生成
 import courses from "@temp/post-index.js";
+import pdfs from "@temp/pdf-library.js";
+import { pdfLibraryLink, pdfsForCourse, pdfTypes } from "../platform/pdfs/library.mjs";
 
 interface Chapter {
   no: string | null;
@@ -28,7 +30,7 @@ interface Course {
 // 每张卡片最多列出的章节数（4 条让各卡片高度整齐）
 const PREVIEW = 4;
 
-const list = courses as Course[];
+const list = (courses as Course[]).map((course) => ({ ...course, pdfs: pdfsForCourse(pdfs, course.path) }));
 
 const formatWords = (words: number): string =>
   words >= 10000 ? `${(words / 10000).toFixed(1)} 万字` : `${words} 字`;
@@ -166,6 +168,14 @@ const stats = computed(() => {
             </RouteLink>
           </li>
         </ol>
+
+        <ul v-if="course.pdfs.length" class="pi-pdfs" aria-label="课程 PDF">
+          <li v-for="document in course.pdfs" :key="document.id">
+            <RouteLink :to="pdfLibraryLink({ pdf: document.id })" class="pi-more" :aria-label="`查看 ${document.title} PDF`">
+              {{ course.pdfs.length === 1 ? `${pdfTypes[document.type]} PDF` : document.title }}
+            </RouteLink>
+          </li>
+        </ul>
 
         <footer class="pi-card-foot">
           <span class="pi-meta">
@@ -607,6 +617,15 @@ const stats = computed(() => {
   justify-content: space-between;
   margin-top: auto;
   padding-top: 8px;
+}
+
+.pi-pdfs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0 0 0.3rem;
+  padding: 0;
+  list-style: none;
 }
 
 .pi-meta {

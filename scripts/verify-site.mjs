@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { access, readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { load } from "cheerio/slim";
+import { checkPdfOutput, readPdfCatalog } from "./check-pdf-library.mjs";
 
 const dist = "src/.vuepress/dist";
 const read = (path) => readFile(join(dist, path), "utf8");
@@ -41,6 +42,8 @@ const editor = await read("notes/editor.html");
 assert.match(editor, /note-tools/);
 assert.match(editor, /\/Blog_Vuepress\/assets\//);
 assert.match(await read("notes/ask.html"), /assistant-blog/);
+assert.match(await read("notes/pdfs.html"), /class="pdf-library"/);
+await checkPdfOutput(dist, await readPdfCatalog("src"));
 for (const path of ["assistant", "assistant.js", "research", "workspace.js", "api", ".assistant-settings.json", ".assistant-conversations"]) {
   await assert.rejects(access(join(dist, path)), { code: "ENOENT" });
 }

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "automatic-control",
+    "course": "自动控制原理",
+    "title": "自动控制原理手写笔记",
+    "type": "handwritten",
+    "sha256": "910b34ce33237544eb3aba3776e7ebc66f737e77252e81d2c54a3be861cb42f6"
+  },
+  {
+    "id": "electromagnetic-fields",
+    "course": "电磁场",
+    "title": "电磁场手写笔记",
+    "type": "handwritten",
+    "sha256": "bb88f5e8418425a22856a748fe1edd422bb7cd5e346fc41d091d968f29a2f357"
+  },
+  {
+    "id": "signals-and-systems",
+    "course": "信号与系统",
+    "title": "信号与系统手写笔记",
+    "type": "handwritten",
+    "sha256": "258dbde3bcb3935548d7aa49fda92af992be00c928dc65e1723dbd32e097e2e9"
+  },
+  {
+    "id": "electrical-machines",
+    "course": "电机学",
+    "title": "电机学手写笔记",
+    "type": "handwritten",
+    "sha256": "0bd91d47a4541f83623d47c831b17d037ffca8b68198a30490031f04e6b2570c"
+  }
+]

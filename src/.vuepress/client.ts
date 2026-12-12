@@ -55,6 +55,7 @@ export default defineClientConfig({
     app.component("AnnotationReview", AnnotationReview);
     app.component("NoteTools", defineAsyncComponent(() => import("./platform/NoteTools.vue")));
     app.component("BlogAssistant", defineAsyncComponent(() => import("./platform/assistant/BlogAssistant.vue")));
+    app.component("PdfLibrary", defineAsyncComponent(() => import("./platform/pdfs/PdfLibrary.vue")));
     // 自动控制原理交互实验组件
     app.component("ControlSecondOrderLab", ControlSecondOrderLab);
     app.component("ControlRootLocusLab", ControlRootLocusLab);
