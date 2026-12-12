@@ -1,0 +1,1 @@
+import{b as n,N as t,ak as o,al as i,am as r,H as s}from"./PdfReader-BWC0so4C.js";function l(){return n(t)}const u=o(i),c=Object.freeze([]);function m(d){const e=r();return s(a=>a.tryCapability(t,e??void 0)?.listPending(void 0)??c)}export{l as f,u as l,m};
