@@ -1,5 +1,5 @@
 <script setup>
-import { computed, defineAsyncComponent, h, ref } from "vue";
+import { computed, defineAsyncComponent, h, onMounted, ref } from "vue";
 import { RouteLink, useRoute, withBase } from "vuepress/client";
 import pdfs from "@temp/pdf-library.js";
 import { chapterKey, pdfLibraryLink, pdfPath, pdfsForChapter, pdfTypes } from "./library.mjs";
@@ -13,9 +13,12 @@ const route = useRoute();
 const query = ref("");
 const course = ref("");
 const type = ref("");
-const chapter = computed(() => chapterKey(route.query.chapter));
+const mounted = ref(false);
+// The static HTML has no query string. Apply it after Vue hydrates the catalog.
+onMounted(() => { mounted.value = true; });
+const chapter = computed(() => mounted.value ? chapterKey(route.query.chapter) : "");
 const sourceList = computed(() => chapter.value ? pdfsForChapter(pdfs, chapter.value) : pdfs);
-const selected = computed(() => pdfs.find(({ id }) => route.query.pdf === id));
+const selected = computed(() => mounted.value ? pdfs.find(({ id }) => route.query.pdf === id) : undefined);
 const courses = computed(() => [...new Set(sourceList.value.map(({ course }) => course))]);
 const groups = computed(() => {
   const term = query.value.trim().normalize("NFKC").toLowerCase();
