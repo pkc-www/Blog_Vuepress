@@ -1,0 +1,173 @@
+:root {
+  --bg-1: var(--vp-c-bg);
+  --bg-2: var(--vp-c-bg-alt);
+  --bg-elevated: var(--vp-c-bg-elv);
+  --ink-1: #161614;
+  --ink-2: var(--vp-c-text);
+  --ink-3: var(--vp-c-text-mute);
+  --rule: var(--vp-c-divider);
+  --rule-strong: var(--vp-c-border);
+  --rule-dotted: 1px dotted rgb(22 22 20 / 24%);
+  --accent: var(--vp-c-accent);
+  --accent-soft: var(--vp-c-accent-soft);
+  --accent-fg: var(--vp-c-accent-text);
+  --surface-hover: #e8e5dc;
+  --surface-active: #dfdcd1;
+  --font-ui: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-reading: "Source Serif 4", "Noto Serif SC", "Songti SC", SimSun, serif;
+  --font-display: "Noto Serif Display Variable", "Noto Serif SC", "Songti SC", SimSun, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --edition-width: 1160px;
+  --edition-gutter: clamp(1.25rem, 5.6vw, 5rem);
+  --edition-size: min(var(--edition-width), 100% - 2 * var(--edition-gutter));
+  // 供批注、资料和旧页面继续使用。
+  --ink: var(--ink-1);
+  --tex: var(--font-reading);
+  --line-strong: var(--rule-strong);
+  --display: var(--font-display);
+  --r: 6px;
+  // 2D A4 讲义纸张设计令牌（浅色：温润棉质象牙纸；深色：哑光炭黑图纸）
+  --sheet-bg-top: #fffdf9;
+  --sheet-bg-bot: #faf7f0;
+  --sheet-rest-bg: #e6e3da;
+  --sheet-rest-veil: rgb(236 234 226 / 26%);
+  --sheet-stack-1: #f4f1e8;
+  --sheet-stack-2: #e7e3d7;
+  --sheet-border: rgb(26 25 22 / 18%);
+  --sheet-rest-border: rgb(26 25 22 / 15%);
+  --sheet-rule: rgb(26 25 22 / 12%);
+  --sheet-grid: rgb(26 25 22 / 6.5%);
+  --sheet-ink-1: #161614;
+  --sheet-ink-2: #3d3c37;
+  --sheet-ink-3: #6c6a62;
+  --sheet-formula-bg: rgb(26 25 22 / 3.5%);
+  --sheet-highlight: rgb(255 255 255 / 92%);
+  --sheet-grain-opacity: 0.036;
+  --sheet-shadow-active:
+    0 2px 5px rgb(16 15 12 / 8%),
+    0 14px 28px rgb(16 15 12 / 14%),
+    0 32px 64px rgb(16 15 12 / 18%);
+  --sheet-shadow-hover:
+    0 4px 10px rgb(16 15 12 / 10%),
+    0 16px 30px rgb(16 15 12 / 14%);
+  --sheet-shadow-rest:
+    0 2px 6px rgb(16 15 12 / 7%),
+    -4px 0 12px rgb(16 15 12 / 5%);
+  color-scheme: light;
+  scrollbar-color: #c9c5bc var(--bg-1);
+}
+html[data-theme="dark"] {
+  --surface-hover: #242622;
+  --surface-active: #2c2f2a;
+  --ink-1: #f1efe8;
+  --rule-dotted: 1px dotted rgb(241 239 232 / 22%);
+  --sheet-bg-top: #262923;
+  --sheet-bg-bot: #1f221d;
+  --sheet-rest-bg: #161815;
+  --sheet-rest-veil: rgb(12 14 12 / 34%);
+  --sheet-stack-1: #232621;
+  --sheet-stack-2: #191c18;
+  --sheet-border: rgb(241 236 222 / 18%);
+  --sheet-rest-border: rgb(241 236 222 / 10%);
+  --sheet-rule: rgb(241 236 222 / 13%);
+  --sheet-grid: rgb(241 236 222 / 6%);
+  --sheet-ink-1: #f3efe4;
+  --sheet-ink-2: #cfc9bc;
+  --sheet-ink-3: #969083;
+  --sheet-formula-bg: rgb(255 250 236 / 4.5%);
+  --sheet-highlight: rgb(255 255 255 / 7%);
+  --sheet-grain-opacity: 0.045;
+  --sheet-shadow-active:
+    0 3px 8px rgb(0 0 0 / 34%),
+    0 18px 36px rgb(0 0 0 / 48%),
+    0 36px 76px rgb(0 0 0 / 56%);
+  --sheet-shadow-hover:
+    0 6px 16px rgb(0 0 0 / 38%),
+    0 20px 36px rgb(0 0 0 / 44%);
+  --sheet-shadow-rest:
+    0 2px 8px rgb(0 0 0 / 34%),
+    -4px 0 14px rgb(0 0 0 / 26%);
+  color-scheme: dark;
+  scrollbar-color: #43463e var(--bg-1);
+}
+.course-hue {
+  --cloth: oklch(0.47 0.08 var(--h, 250));
+  --cc: var(--cloth);
+}
+[data-theme="dark"] .course-hue { --cloth: oklch(0.73 0.075 var(--h, 250)); }
+.vp-breadcrumb, .page-info, .vp-sidebar, .vp-page-nav, .vp-nav-screen, .vp-navbar,
+.slimsearch-modal, .note-tool-page, .anno-review-page, .page-tag-item, .page-category-item,
+button, input, select, textarea {
+  font-family: var(--font-ui);
+  font-feature-settings: "cv02", "cv11";
+}
+.post-index-page {
+  .vp-page { padding-inline: 0; }
+  .vp-page [vp-content] { padding: 0; max-width: none; }
+  .vp-page-title { display: none; }
+}
+
+/* 博文大全实景展陈：浅色保留清晰可辨的实景摄影与柔和日光提亮，上下边缘无痕融入纸页；深色保持沉浸暗调实景 */
+.post-index {
+  --pi-stage-bg: #e7e5dc;
+  --pi-photo-opacity: 0.72;
+  --pi-photo-filter: saturate(0.86) contrast(0.98) brightness(1.06);
+  --pi-veil:
+    linear-gradient(
+      105deg,
+      color-mix(in srgb, var(--bg-1) 14%, transparent) 0%,
+      color-mix(in srgb, var(--bg-1) 28%, transparent) 52%,
+      color-mix(in srgb, var(--bg-1) 52%, transparent) 100%
+    ),
+    linear-gradient(
+      180deg,
+      var(--bg-1) 0%,
+      color-mix(in srgb, var(--bg-1) 34%, transparent) 8%,
+      transparent 16%,
+      transparent 84%,
+      color-mix(in srgb, var(--bg-1) 34%, transparent) 92%,
+      var(--bg-1) 100%
+    );
+  --pi-panel-bg: rgb(253 252 248 / 91%);
+  --pi-panel-border: var(--rule-strong);
+  --pi-panel-shadow: 0 2px 8px rgb(22 22 20 / 8%), 0 20px 50px rgb(22 22 20 / 13%);
+  --pi-hud-bg: rgb(252 250 245 / 88%);
+  --pi-hud-border: var(--rule-strong);
+  --pi-hud-ink: var(--ink-1);
+  --pi-hud-line: var(--rule-strong);
+  --pi-rail-ink: var(--ink-2);
+  --pi-rail-hover: var(--ink-1);
+  --pi-rail-active: var(--accent);
+  --pi-mobile-veil: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-1) 22%, transparent) 0%,
+    color-mix(in srgb, var(--bg-1) 46%, transparent) 100%
+  );
+}
+
+html[data-theme="dark"] .post-index {
+  --pi-stage-bg: #141513;
+  --pi-photo-opacity: 1;
+  --pi-photo-filter: none;
+  --pi-veil:
+    linear-gradient(105deg, rgb(12 13 11 / 20%) 0%, rgb(12 13 11 / 38%) 46%, rgb(12 13 11 / 68%) 100%),
+    linear-gradient(180deg, var(--bg-1) 0%, transparent 15%, transparent 83%, var(--bg-1) 100%);
+  --pi-panel-bg: rgb(24 27 23 / 88%);
+  --pi-panel-border: rgb(241 236 222 / 15%);
+  --pi-panel-shadow: 0 2px 6px rgb(0 0 0 / 22%), 0 24px 64px rgb(0 0 0 / 42%);
+  --pi-hud-bg: rgb(16 17 15 / 58%);
+  --pi-hud-border: rgb(241 239 232 / 18%);
+  --pi-hud-ink: rgb(241 239 232 / 86%);
+  --pi-hud-line: rgb(241 239 232 / 40%);
+  --pi-rail-ink: rgb(241 239 232 / 46%);
+  --pi-rail-hover: rgb(241 239 232 / 86%);
+  --pi-rail-active: #ebd39a;
+  --pi-mobile-veil: linear-gradient(180deg, rgb(14 15 13 / 28%) 0%, rgb(14 15 13 / 58%) 100%);
+}
+
+.cs-sheet {
+  --cs-accent: var(--cs-ink-light);
+}
+html[data-theme="dark"] .cs-sheet {
+  --cs-accent: var(--cs-ink-dark);
+}

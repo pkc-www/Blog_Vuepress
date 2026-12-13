@@ -23,9 +23,12 @@ import PsVoltageDropLab from "./components/PsVoltageDropLab.vue";
 import PsVoltageReactiveLab from "./components/PsVoltageReactiveLab.vue";
 import ReadingControls from "./components/ReadingControls.vue";
 import HomeBlog from "./layouts/HomeBlog.vue";
-import { initMotion, onRouteChange } from "./motion.js";
+import EditionLinks from "./components/EditionLinks.vue";
+import EditionTools from "./components/EditionTools.vue";
+import { withLabFocus } from "./components/withLabFocus.js";
 
 // 字体：自托管，按 unicode-range 分片，浏览器只下载页面用到的字
+import "@fontsource-variable/inter/index.css";
 import "@fontsource/source-serif-4/400.css";
 import "@fontsource/source-serif-4/400-italic.css";
 import "@fontsource/source-serif-4/600.css";
@@ -48,49 +51,27 @@ import "./styles/home.scss";
 import "./styles/motion.scss";
 
 export default defineClientConfig({
-  enhance({ app, router }) {
-    // 博文大全页使用的课程卡片总览
+  enhance({ app }) {
+    app.component("EditionLinks", EditionLinks);
+    app.component("EditionTools", EditionTools);
     app.component("PostIndex", PostIndex);
     // 批注复习页（src/review/README.md）
     app.component("AnnotationReview", AnnotationReview);
     app.component("NoteTools", defineAsyncComponent(() => import("./platform/NoteTools.vue")));
     app.component("BlogAssistant", defineAsyncComponent(() => import("./platform/assistant/BlogAssistant.vue")));
     app.component("PdfLibrary", defineAsyncComponent(() => import("./platform/pdfs/PdfLibrary.vue")));
-    // 自动控制原理交互实验组件
-    app.component("ControlSecondOrderLab", ControlSecondOrderLab);
-    app.component("ControlRootLocusLab", ControlRootLocusLab);
-    app.component("ControlBodeNyquistLab", ControlBodeNyquistLab);
-    // 电力电子基础交互实验组件
-    app.component("PeRectifierLab", PeRectifierLab);
-    app.component("PeDcDcLab", PeDcDcLab);
-    app.component("PePwmBridgeLab", PePwmBridgeLab);
-    // 电力系统分析交互实验组件
-    app.component("PsVoltageDropLab", PsVoltageDropLab);
-    app.component("PsPowerFlowLab", PsPowerFlowLab);
-    app.component("PsVoltageReactiveLab", PsVoltageReactiveLab);
-    app.component("PsFrequencyControlLab", PsFrequencyControlLab);
-    app.component("PsEconomicDispatchLab", PsEconomicDispatchLab);
-    // 电机学交互实验组件
-    app.component("EmTransformerLab", EmTransformerLab);
-    app.component("EmRotatingFieldLab", EmRotatingFieldLab);
-    app.component("EmSyncMachineLab", EmSyncMachineLab);
-    app.component("EmInductionMotorLab", EmInductionMotorLab);
-
-    if (__VUEPRESS_SSR__) return;
-
-    router.afterEach((to, from) => {
-      onRouteChange(to.path !== from.path);
-    });
+    const experiments = {
+      ControlSecondOrderLab, ControlRootLocusLab, ControlBodeNyquistLab,
+      PeRectifierLab, PeDcDcLab, PePwmBridgeLab,
+      PsVoltageDropLab, PsPowerFlowLab, PsVoltageReactiveLab, PsFrequencyControlLab, PsEconomicDispatchLab,
+      EmTransformerLab, EmRotatingFieldLab, EmSyncMachineLab, EmInductionMotorLab,
+    };
+    for (const [name, component] of Object.entries(experiments)) {
+      app.component(name, withLabFocus(component, name));
+    }
   },
 
-  setup() {
-    if (__VUEPRESS_SSR__) return;
-    // 等首屏渲染完成再挂载
-    if (document.readyState === "complete") initMotion();
-    else window.addEventListener("load", initMotion, { once: true });
-  },
-
-  // 首页：自定义 Hero 和课程条（其余沿用主题的 Blog 布局）
+  // 首页单独编排，标签和分类仍交给原主题。
   layouts: { Blog: HomeBlog },
 
   // 文章页：批注层（划词高亮、旁注、批注栏）、阅读控件（左侧栏收放、此页内容面板）和标题下的摘要

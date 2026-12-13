@@ -1,0 +1,185 @@
+// 首页、课程操作栏、讲义预览、博文大全、资料库与知识助手共用一套按钮与外链层级。
+:is(.edition-home, .post-index, .pdf-library, .assistant-blog) {
+  --action-ease: cubic-bezier(.22, 1, .36, 1);
+  --action-fill: var(--accent);
+  --action-ink: var(--accent-fg);
+  --action-text: var(--ink-1);
+
+  .sp-stage {
+    --action-fill: var(--sp-accent);
+    --action-ink: #fffdf8;
+    --action-text: var(--sp-ink);
+  }
+
+  [data-theme="dark"] & .sp-stage { --action-ink: #161714; }
+
+  :is(.action-primary, .action-text, .action-preview, .sp-lb-close) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    white-space: nowrap;
+    font: 500 .92rem/1.3 var(--font-ui);
+    letter-spacing: .02em;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: transform 180ms var(--action-ease), color 180ms ease, background-color 240ms ease;
+
+    &:focus-visible { outline: 2px solid var(--action-fill); outline-offset: 4px; }
+    &:active { transform: scale(.98); transition-duration: 90ms; }
+  }
+
+  [vp-content] & a:is(.action-primary, .action-text, .action-preview) {
+    border-bottom: 0;
+    &:hover { border-bottom-color: transparent; }
+  }
+
+  .action-mark {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    border-radius: 50%;
+    transition: background-color 220ms ease, color 220ms ease, transform 300ms var(--action-ease);
+    svg { width: 1.08rem; height: 1.08rem; overflow: visible; }
+  }
+
+  .action-primary {
+    gap: 1rem;
+    padding: 7px 8px 7px 18px;
+    border-radius: 10px;
+    background-color: var(--action-fill);
+    color: var(--action-ink);
+    font-weight: 600;
+
+    .mark-forward {
+      width: 30px;
+      height: 30px;
+      overflow: hidden;
+      background-color: color-mix(in srgb, currentColor 12%, transparent);
+      g { transform-box: view-box; transition: transform 320ms cubic-bezier(.35, 0, .15, 1); }
+    }
+    &:is(:focus-visible, :active) .mark-forward {
+      background-color: var(--action-ink);
+      color: var(--action-fill);
+    }
+  }
+
+  .action-text {
+    position: relative;
+    gap: .48rem;
+    color: var(--action-text);
+    border-radius: 3px;
+    .mark-external svg { width: .96rem; height: .96rem; }
+
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 calc(50% - .97em);
+      height: 1px;
+      background: currentColor;
+      opacity: .3;
+    }
+    &::after {
+      opacity: 1;
+      transform-origin: right;
+      transform: scaleX(0);
+      transition: transform 320ms var(--action-ease);
+    }
+  }
+
+  .action-preview, .sp-lb-close {
+    gap: .55rem;
+    padding: 0;
+    color: var(--action-text);
+    border-radius: 6px;
+    .action-mark {
+      width: 34px;
+      height: 34px;
+      background: color-mix(in srgb, currentColor 7%, transparent);
+      box-shadow: inset 0 0 0 1px var(--sp-rule);
+    }
+  }
+  .sp-lb-close {
+    color: var(--sp-ink-soft);
+    font: 500 .72rem/1 var(--font-mono);
+    letter-spacing: .08em;
+    .mark-close { width: 38px; height: 38px; color: var(--sp-ink); }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .action-primary:hover {
+      color: var(--action-ink);
+      background-color: color-mix(in srgb, var(--action-fill) 92%, var(--action-ink));
+      .mark-forward { background-color: var(--action-ink); color: var(--action-fill); }
+      // 箭头相隔 36 个 viewBox 单位，移一整格后在同一位置停下。
+      g { transform: translateX(180%); }
+    }
+    .action-text:hover {
+      color: var(--action-fill);
+      &::after { transform-origin: left; transform: scaleX(1); }
+      .mark-external { transform: translate(2px, -2px); }
+    }
+    .action-preview:hover, .sp-lb-close:hover {
+      color: var(--action-fill);
+      .action-mark { background: var(--action-fill); color: var(--action-ink); }
+      .mark-expand { transform: scale(1.08); }
+      .mark-close { transform: rotate(90deg); }
+    }
+  }
+}
+
+.hb-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem 1.85rem;
+  margin-top: 2.1rem;
+
+  .hb-primary, .hb-secondary { font-size: .97rem; }
+  .hb-primary {
+    gap: 1.25rem;
+    padding: 8px 9px 8px 21px;
+    border-radius: 11px;
+    .mark-forward { width: 32px; height: 32px; }
+  }
+}
+
+.sp-lb-actions, .sp-dossier-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem clamp(1.15rem, 2.2vw, 2rem);
+}
+.sp-lb-actions { margin-top: 1.35rem; }
+.sp-dossier-actions {
+  // 为右下角的固定阅读进度环留出点击空间，宽屏直接利用展台外边距。
+  margin-inline-end: max(0px, 80px - max(4vw, (100vw - 1300px) / 2));
+}
+.sp-dossier-actions .action-primary { margin-inline-start: auto; }
+
+@media (max-width: 959px) {
+  .sp-dossier-actions { margin-inline-end: max(0px, 68px - max(1.1rem, 4vw)); }
+}
+@media (max-width: 719px) {
+  .hb-actions { margin-top: 1.45rem; gap: .55rem 1.25rem; }
+  :is(.edition-home, .post-index, .pdf-library, .assistant-blog) :is(.action-primary, .action-text, .action-preview) { font-size: .87rem; }
+  :is(.edition-home, .post-index, .pdf-library, .assistant-blog) .action-primary { padding: 7px 7px 7px 15px; gap: .68rem; }
+  .sp-dossier-actions { width: 100%; gap: .6rem 1rem; }
+  .sp-lb-close .esc-hint { display: none; }
+  .sp-lb-close { min-width: 44px; }
+}
+@media (max-width: 436px) {
+  .sp-dossier-actions { gap: .65rem; }
+  .sp-dossier-actions .action-preview { width: 44px; }
+  .sp-dossier-actions .preview-label { display: none; }
+  .sp-dossier-actions .mark-expand { width: 38px; height: 38px; }
+  .sp-dossier-id { gap: .35rem .58rem; }
+  .sp-dossier-id h3 { font-size: 1.18rem; }
+  .sp-dossier-id .sp-dossier-meta { font-size: .76rem; }
+}
+@media (max-width: 365px) {
+  .sp-dossier-actions .action-primary { width: 100%; }
+  .sp-dossier-actions .action-preview { width: auto; }
+  .sp-dossier-actions .preview-label { display: inline; }
+  .hb-actions { column-gap: .85rem; }
+}

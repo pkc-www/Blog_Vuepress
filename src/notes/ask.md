@@ -7,7 +7,9 @@ breadcrumb: false
 toc: false
 pageInfo: false
 editLink: false
-containerClass: note-tool-page
+lastUpdated: false
+contributors: false
+containerClass: note-tool-page assistant-page
 ---
 
 <BlogAssistant />

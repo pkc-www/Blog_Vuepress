@@ -43,11 +43,6 @@ $ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
     }
   }
 
-  // 按下回弹
-  &:active {
-    transform: scale(0.97);
-  }
-
   // 深色悬停：不用亮色块，改为抬高一层底色 + 边框变亮
   [data-theme="dark"] &:hover {
     border-color: var(--line-strong);

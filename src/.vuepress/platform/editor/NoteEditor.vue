@@ -22,6 +22,8 @@ const busy = ref(false);
 const ready = ref(false);
 const networkError = ref(false);
 const tokenInput = ref("");
+// 静态页加载完成后再允许输入，避免用户已填写的内容在 Vue 接管时丢失。
+const interactive = ref(false);
 let editorToken = "";
 const compare = shallowRef(undefined);
 const lastCommit = ref("");
@@ -240,7 +242,10 @@ async function lock() {
     ready.value = false;
   });
 }
-onMounted(() => window.addEventListener("beforeunload", unload));
+onMounted(() => {
+  interactive.value = true;
+  window.addEventListener("beforeunload", unload);
+});
 onBeforeRouteLeave(async () => busy.value ? false : await flush() || confirm("草稿保存失败。已导出备份并离开此页？"));
 onBeforeUnmount(() => {
   mounted = false;
@@ -258,7 +263,7 @@ onBeforeUnmount(() => {
     </p>
     <form v-if="!ready" class="publish" @submit.prevent="unlock">
       <p>笔记编辑仅供 pkc-www 使用。填写 Blog_Vuepress 仓库的 GitHub 个人访问令牌，权限为 Contents 读写。令牌只在本次打开的编辑器中使用。</p>
-      <label>GitHub 个人访问令牌<input v-model="tokenInput" type="password" autocomplete="off" spellcheck="false" :disabled="busy" required></label>
+      <label>GitHub 个人访问令牌<input v-model="tokenInput" type="password" autocomplete="off" spellcheck="false" :disabled="!interactive || busy" required></label>
       <button :disabled="busy || !tokenInput.trim()">验证并打开编辑器</button>
     </form>
     <template v-else>

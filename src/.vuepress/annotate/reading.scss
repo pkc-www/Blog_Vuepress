@@ -1,395 +1,497 @@
-// 文章阅读页版面：窄一点的左侧目录栏（可收起）；右侧一栏放「此页内容」卡片和旁注
-// 左右两栏离屏幕边缘的距离保持一致
-$edge: 24px;
-$column: 288px;
+// 正文只占中间一列。公式、三线表和实验直接使用剩余的可用宽度。
+html.rd-page {
+  --content-width: 704px;
+  --rd-edge: clamp(16px, 1.55vw, 30px);
+  --rd-rail: clamp(190px, 16vw, 252px);
+  --rd-gap: clamp(18px, 1.8vw, 32px);
+  --rd-start: var(--rd-edge);
+  --rd-end: var(--rd-edge);
 
-:root {
-  --rd-edge: #{$edge};
-  --rd-column: #{$column};
+  .theme-container .vp-page {
+    min-width: 0;
+    padding-inline: var(--rd-start) var(--rd-end);
+    transition: none;
+  }
+  .vp-toc-placeholder,
+  .toggle-sidebar-wrapper { display: none; }
+
+  .vp-breadcrumb, .vp-page-title, .vp-page-nav, .vp-page-meta { padding-inline: 0; }
+  .vp-breadcrumb { font-size: .84rem; }
+  .vp-page-title {
+    h1 {
+      font: 700 clamp(1.65rem, 2.6vw, 2.25rem)/1.36 var(--font-display);
+      letter-spacing: .005em;
+    }
+    .page-info { font-size: .84rem; color: var(--ink-3); }
+    .page-category-item, .page-tag-item {
+      border: none;
+      border-radius: 4px;
+      padding: 0 .35rem;
+      color: var(--ink-3) !important;
+      &:hover { background: var(--surface-hover) !important; }
+    }
+    .vp-page-lead {
+      margin-block: 1.2rem .75rem;
+      font: 400 1.03rem/1.8 var(--font-reading);
+      color: var(--ink-2);
+    }
+    .note-actions {
+      gap: .5rem 1.3rem;
+      font: 500 .875rem/1.55 var(--font-ui);
+      a:hover { text-decoration: underline; }
+    }
+    hr { height: 1px; border: none; background: var(--rule); }
+  }
+
+  .vp-page [vp-content]:not(.custom) {
+    max-width: 1160px;
+    padding-inline: 0;
+    font: 400 18px/1.84 var(--font-reading);
+    color: var(--ink-2);
+
+    #markdown-content > * {
+      box-sizing: border-box;
+      max-width: var(--content-width);
+      margin-inline: auto;
+    }
+    #markdown-content > .katex-block { max-width: 960px; }
+    #markdown-content > table { max-width: min(100%, 1080px); }
+    #markdown-content > .rd-lab { max-width: 100%; }
+
+    .katex-display, table {
+      overflow: auto hidden;
+      overscroll-behavior-inline: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--rule-strong) transparent;
+      background-image: none;
+    }
+    .katex-display {
+      max-width: 100%;
+      padding-block: .32em;
+      &:focus-visible { outline-offset: -2px; }
+      > .katex { min-width: max-content; }
+    }
+    .katex { cursor: copy; }
+
+    // 窄屏下极长的行内公式允许独立横向滚动；桌面端保持自然行内排版，避免短公式出现多余滚动条。
+    @media (max-width: 719px) {
+      :not(.katex-display) > .katex:not(table *) {
+        display: inline-block;
+        max-width: 100%;
+        padding-inline: 2px;
+        overflow: auto hidden;
+        vertical-align: middle;
+        scrollbar-width: thin;
+      }
+    }
+    table {
+      display: block;
+      width: fit-content;
+      margin-block: 1.4em;
+      border-collapse: collapse;
+      font-size: .89em;
+      tr, td, th { border: 0; }
+      tr { background: transparent; }
+      td, th { padding: .65em .85em; }
+      th {
+        border-top: 1.5px solid var(--rule-strong);
+        border-bottom: 1px solid var(--rule);
+        background: var(--bg-2);
+        color: var(--ink-1);
+      }
+      tbody tr:last-child > * { border-bottom: 1.5px solid var(--rule-strong); }
+    }
+
+    @media (max-width: 719px) {
+      font-size: 17px;
+      table { font-size: .86em; }
+      #markdown-content > :is(p, li, h2, h3, h4) { overflow-wrap: anywhere; }
+    }
+  }
 }
 
-@media (min-width: 960px) {
+@media (min-width: 720px) {
   html.rd-page {
-    #app {
-      --sidebar-width: 15rem;
-      // 主题在超宽屏会把侧边栏区域撑得很宽、正文居中，这里固定为卡片宽度加左边距
-      --sidebar-space: calc(var(--sidebar-width) + #{$edge});
-    }
+    --rd-start: calc(var(--rd-edge) + var(--rd-rail) + var(--rd-gap));
+    --rd-end: max(28px, var(--rd-edge));
 
-    // 左侧目录栏做成和「此页内容」一样的卡片：1px 细线、2px 圆角、无阴影，离左边缘和底部 24px，高度固定
-    // 固定在页面上方的卡片，用不透明的页面底色
-    .vp-sidebar {
-      top: calc(var(--navbar-height, 3.75rem) + 16px);
-      bottom: $edge;
-      left: $edge;
+    .theme-container .vp-sidebar {
+      position: fixed;
+      top: calc(var(--navbar-height) + 1.35rem);
+      bottom: 1.25rem;
+      left: var(--rd-edge);
       box-sizing: border-box;
-      width: var(--sidebar-width);
+      width: var(--rd-rail);
       padding: 0;
-      border: 1px solid var(--vp-c-divider);
-      border-radius: var(--r);
-      background: var(--vp-c-bg);
+      border: none;
+      background: transparent;
       box-shadow: none;
+      transform: none;
       backdrop-filter: none;
-      font-size: 0.94rem;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-
-      // 滚动条：细、中性灰，不抢眼
+      font: 400 .845rem/1.55 var(--font-ui);
       scrollbar-width: thin;
-      scrollbar-color: #c9c5bc transparent;
-
-      &::-webkit-scrollbar {
-        width: 6px;
-      }
-
-      &::-webkit-scrollbar-thumb {
-        border-radius: 3px;
-        background: #c9c5bc;
-      }
-
-      &::-webkit-scrollbar-track {
-        background: transparent;
-      }
+      scrollbar-color: var(--rule) transparent;
+      overscroll-behavior: contain;
 
       > .vp-sidebar-links {
-        padding: 0.75rem 0.5rem 1rem;
-
-        > li:not(:first-child) {
-          margin-top: 0.75rem;
+        padding: 0 0 1rem;
+        > li:first-child {
+          position: sticky;
+          top: 0;
+          z-index: 1;
+          background: var(--bg-1);
+          > .vp-sidebar-link { width: calc(100% - 2.7rem); }
         }
-
-        // 第一行「博客主页」缩短，右边放 44px 的收起按钮：左右 margin 共 1rem + 按钮 44px + 间距 8px
-        > li:first-child > .vp-sidebar-link {
-          width: calc(100% - 1rem - 52px);
-        }
+        > li + li { margin-top: .5rem; }
       }
-
-      // 每行至少 44px 高，方便点按；悬停浅底 + 墨色字
-      .vp-sidebar-link,
-      .vp-sidebar-header {
+      .vp-sidebar-links .vp-sidebar-links {
+        margin-inline-start: .7rem;
+        border-inline-start: 1px solid var(--rule);
+      }
+      .vp-sidebar-link, .vp-sidebar-header {
         display: flex;
-        gap: 8px;
+        gap: .35rem;
         align-items: center;
-        min-height: 44px;
-        padding: 8px 10px;
-        border-radius: var(--r);
+        margin: 0;
+        padding: .48rem .55rem .48rem .8rem;
+        width: 100%;
+        min-height: 2.3rem;
+        border-radius: 0 6px 6px 0;
+        color: var(--ink-3);
+        font-size: inherit;
         line-height: 1.55;
+        &:hover { background: var(--surface-hover); color: var(--ink-1); }
       }
-
-      // 链接顶对齐：单行时用上下内边距居中，章节名折行时小方块仍对着第一行
-      .vp-sidebar-link {
-        align-items: flex-start;
-        padding-block: max(8px, calc((44px - 1lh) / 2));
+      .vp-sidebar-header, > .vp-sidebar-links > li > .vp-sidebar-link {
+        color: var(--ink-1);
+        font-weight: 600;
       }
-
-      .vp-sidebar-link:hover,
-      .vp-sidebar-header.clickable:hover {
-        background: var(--vp-c-bg-alt);
-        color: var(--ink);
-      }
-
-      // 当前页：主色粗体，前面一个 6px 主色小方块（不再用整行浅色底）
-      // 方块对齐第一行文字的中线，章节名折行时也不会跑到中间
       .vp-sidebar-link.active {
-        background: transparent;
-        color: var(--vp-c-accent);
-        font-weight: 700;
-
-        &:hover {
-          background: var(--vp-c-bg-alt);
-        }
-
-        &::before {
-          content: "";
-          flex: 0 0 6px;
-          height: 6px;
-          margin-top: calc(0.775em - 3px);
-          margin-top: calc(0.5lh - 3px);
-          background: var(--vp-c-accent);
-        }
+        box-shadow: -1.5px 0 var(--accent);
+        color: var(--accent);
+        font-weight: 600;
+        background: var(--accent-soft);
       }
     }
 
-    .vp-page {
-      padding-inline-end: 2.5rem;
-      transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    // 右侧给目录卡片和旁注留一栏
-    @media (min-width: 1180px) {
-      .vp-page {
-        padding-inline-end: calc(#{$edge} + #{$column} + 40px);
-      }
-    }
-
-    // 收放按钮和目录都由 ReadingControls 提供
-    .toggle-sidebar-wrapper,
-    .vp-toc-placeholder {
-      display: none !important;
+    &.rd-nosb {
+      --rd-start: 64px;
+      .vp-sidebar { display: none; }
+      .rd-sb-toggle { left: .7rem; }
     }
   }
+}
 
-  html[data-theme="dark"].rd-page .vp-sidebar {
-    scrollbar-color: #3a3b40 transparent;
-
-    &::-webkit-scrollbar-thumb {
-      background: #3a3b40;
-    }
-  }
-
-  html.rd-page.rd-nosb {
-    .vp-sidebar {
-      transform: translateX(calc(-100% - #{$edge} - 4px));
-    }
-
-    .vp-page,
-    .vp-page + .vp-footer-wrapper {
-      padding-inline-start: 2.5rem !important;
-    }
+@media (min-width: 1180px) {
+  html.rd-page {
+    --rd-end: calc(var(--rd-edge) + var(--rd-rail) + var(--rd-gap));
+    // 旁注使用 288px 宽度和 24px 右边距，出现时给它们保留空间。
+    &:has(.anno-side) { --rd-end: max(330px, var(--rd-rail) + var(--rd-edge) + var(--rd-gap)); }
   }
 }
 
 .rd-ui {
-  @media (max-width: 959px) {
-    display: none;
-  }
-
+  font: 400 .84rem/1.5 var(--font-ui);
+  color: var(--ink-2);
   button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
     font: inherit;
     cursor: pointer;
+    &:hover { color: var(--ink-1); background: var(--surface-hover); }
+    &:active { background: var(--surface-active); }
   }
-}
-
-.rd-sb-toggle {
-  position: fixed;
-  // 和卡片第一行「博客主页」对齐，放在卡片内右上角（第一行高 44px，和按钮一样高）
-  // top：卡片顶 + 1px 边框 + 列表上内边距 0.75rem
-  top: calc(var(--navbar-height, 3.75rem) + 16px + 1px + 0.75rem);
-  // left：卡片右缘（15rem）往回减 1px 边框、列表右内边距 0.5rem、链接右 margin 0.5rem 和按钮宽 44px
-  left: calc(#{$edge} + 15rem - 1px - 1rem - 44px);
-  z-index: 101;
-  box-sizing: border-box;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r);
-  background: var(--vp-c-bg);
-  color: var(--ink);
-  // 位移 0.35s，要短于 nudgeLayout 的 380ms，旁注才会在收放结束后再重排
-  transition:
-    left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.2s,
-    border-color 0.2s,
-    background-color 0.2s;
-
-  // 浅色：悬停反转成墨色底
-  &:hover {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--vp-c-bg);
+  .rd-sb-toggle, .rd-toc-card {
+    position: fixed;
+    top: calc(var(--navbar-height) + 1.35rem);
+    z-index: 99;
   }
-
-  &.off {
-    left: $edge;
+  .rd-sb-toggle {
+    left: calc(var(--rd-edge) + var(--rd-rail) - 2.4rem);
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    color: var(--ink-3);
+    background: var(--bg-1);
+    @media (max-width: 719px) { display: none; }
   }
-}
-
-// 深色：悬停只抬高一层底色，不用大块亮色
-[data-theme="dark"] .rd-sb-toggle:hover {
-  border-color: var(--line-strong);
-  background: var(--vp-c-bg-elv);
-  color: var(--ink);
-}
-
-.rd-toc-card {
-  position: fixed;
-  top: calc(var(--navbar-height, 3.75rem) + 16px);
-  right: $edge;
-  z-index: 120;
-  box-sizing: border-box;
-  width: $column;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: var(--r);
-  // 不能透明：960–1179px 时卡片浮在正文上方
-  background: var(--vp-c-bg);
-  box-shadow: none;
-  overflow: hidden;
-  transition:
-    box-shadow 0.3s,
-    border-color 0.3s;
-}
-
-.rd-toc-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 48px;
-  padding: 0 14px;
-  border: none;
-  background: none;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-align: start;
-  transition: color 0.2s;
-
-  &:hover {
-    color: var(--vp-c-accent);
-  }
-
-  // 标题数：等宽小字
-  .rd-toc-count {
-    flex: 1;
-    color: var(--vp-c-text-mute);
-    font-family: var(--vp-font-mono);
-    font-size: 12.5px;
-    font-weight: 400;
-    letter-spacing: 0;
-  }
-
-  .rd-chev {
-    color: var(--vp-c-text-mute);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .open & .rd-chev {
-    transform: rotate(180deg);
-  }
-}
-
-// 用 grid 行高从 0fr 到 1fr 做展开动画，高度自适应
-.rd-toc-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-
-  .open & {
-    grid-template-rows: 1fr;
-  }
-}
-
-.rd-toc-clip {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.rd-toc {
-  // 不要太长，给下面的旁注留位置
-  max-height: min(40vh, 360px);
-  padding: 4px 6px 10px;
-  overflow-y: auto;
-  border-top: 1px solid var(--vp-c-divider);
-  overscroll-behavior: contain;
-  opacity: 0;
-  transition: opacity 0.25s;
-
-  .open & {
-    opacity: 1;
-    transition-delay: 0.08s;
-  }
-
-  // 滚动条：细、低调
-  scrollbar-width: thin;
-  scrollbar-color: #c9c5bc transparent;
-
-  &::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    border-radius: 3px;
-    background: #c9c5bc;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  // 条目：前面的小方块和标题文字并排，标题过长时省略号截在 .rd-toc-t 上
-  a {
+  .rd-toc-card {
+    right: var(--rd-edge);
+    width: var(--rd-rail);
     box-sizing: border-box;
+  }
+  .rd-toc-head {
     display: flex;
-    gap: 8px;
     align-items: center;
-    min-height: 36px;
-    margin-top: 2px;
-    padding: 6px 10px;
-    border-radius: var(--r);
-    color: var(--vp-c-text-mute);
-    font-size: 14px;
-    line-height: 1.5;
-    text-decoration: none;
-    transition:
-      color 0.2s,
-      background 0.2s;
-
-    &:hover {
-      background: var(--vp-c-bg-alt);
-      color: var(--ink);
+    gap: .55rem;
+    width: 100%;
+    min-height: 2.3rem;
+    padding-inline: .5rem;
+    color: var(--ink-1);
+    font-weight: 600;
+    .rd-toc-count {
+      flex: 1;
+      color: var(--ink-3);
+      font: 400 .77rem var(--font-mono);
+      text-align: start;
     }
+    .rd-chev { color: var(--ink-3); }
+    &[aria-expanded="true"] .rd-chev { transform: rotate(180deg); }
+  }
 
-    &.lv2 {
-      color: var(--vp-c-text);
-      font-weight: 600;
-    }
-
-    &.lv3 {
-      padding-inline-start: 22px;
-    }
-
-    // 当前节：主色粗体 + 6px 主色方块
-    &.active {
-      color: var(--vp-c-accent);
-      font-weight: 700;
-
-      &::before {
-        content: "";
-        flex: 0 0 6px;
-        height: 6px;
-        background: var(--vp-c-accent);
+  .rd-toc {
+    position: relative;
+    margin: .75rem 0 0 .4rem;
+    max-height: min(66vh, calc(100dvh - var(--navbar-height) - 8rem));
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent;
+    background: linear-gradient(var(--rule), var(--rule)) left top / 1px 100% no-repeat;
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1.5px;
+      height: var(--marker-height, 0px);
+      transform: translateY(var(--marker-y, 0px));
+      background: var(--accent);
+      pointer-events: none;
+      @media (prefers-reduced-motion: no-preference) {
+        transition: transform 220ms cubic-bezier(.2, .8, .2, 1), height 180ms ease;
       }
     }
-
-    // 「参考资料」和前面的章节用一条细线隔开
-    &.sep {
-      margin-top: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--vp-c-divider);
-      border-radius: 0;
+    a {
+      display: block;
+      padding: .48rem .4rem .48rem .9rem;
+      border-radius: 0 6px 6px 0;
+      color: var(--ink-2);
+      line-height: 1.5;
+      text-decoration: none;
+      span {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      &.lv2 { font-weight: 600; }
+      &.lv3 { padding-inline-start: 1.65rem; color: var(--ink-3); }
+      &:hover { color: var(--ink-1); background: var(--surface-hover); }
+      &:focus-visible { outline-offset: -2px; }
+      &.active { color: var(--accent); font-weight: 600; }
     }
   }
-
-  .rd-toc-t {
-    overflow: hidden;
-    min-width: 0;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  @media (max-width: 1179px) {
+    .rd-toc-card {
+      top: auto;
+      bottom: max(5.2rem, calc(env(safe-area-inset-bottom) + 4.4rem));
+      left: auto;
+      right: var(--rd-edge);
+      width: min(20rem, 90vw);
+      padding: .4rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--rule-strong);
+      border-radius: 8px;
+      box-shadow: 0 8px 26px rgb(0 0 0 / 12%);
+      &:not(.open) {
+        width: fit-content;
+        padding: 0;
+        border-radius: 999px;
+        .rd-toc-head { width: 44px; height: 44px; justify-content: center; }
+        .rd-toc-head > :not(:first-child) { display: none; }
+      }
+    }
+    .rd-toc a { padding-block: .7rem; }
   }
 }
 
-[data-theme="dark"] .rd-toc {
-  scrollbar-color: #3a3b40 transparent;
+html:has(.anno-side) .rd-toc { max-height: min(40vh, 360px); }
 
-  &::-webkit-scrollbar-thumb {
-    background: #3a3b40;
+.rd-ui .rd-math-copy {
+  position: fixed;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 7px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--ink-3);
+  font: 500 12px/1 var(--font-ui);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 8%);
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease, transform 140ms ease;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--bg-elevated);
+  }
+
+  &:active { transform: scale(.95); }
+
+  &.copied {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
   }
 }
 
-// 中等宽度没有右侧栏，卡片浮在正文上方，默认收起；展开时加一层很淡的阴影和正文分开
-@media (max-width: 1179px) {
-  .rd-toc-card {
-    width: 260px;
+.rd-notice:not(:empty) {
+  position: fixed;
+  z-index: 175;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink-1);
+  color: var(--bg-1);
+  padding: .65rem 1rem;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.rd-source {
+  width: min(30rem, 80vw);
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  color: var(--ink-1);
+  background: var(--bg-elevated);
+  textarea {
+    box-sizing: border-box;
+    display: block;
+    margin-block: 1rem;
+    padding: .75rem;
+    width: 100%;
+    border: 1px solid var(--rule-strong);
+    border-radius: 6px;
+    font: 400 .875rem/1.5 var(--font-mono);
+    background: var(--bg-2);
+    color: var(--ink-1);
+  }
+  button { padding: .6rem 1rem; background: var(--bg-2); }
+}
 
-    &.open {
-      box-shadow: 0 10px 28px -18px rgb(20 30 50 / 22%);
+// 所有实验共用一层外壳。按钮可见文案取自无障碍名称，不向正文插入文本节点。
+.rd-lab {
+  box-sizing: border-box;
+  margin-block: 1.6rem;
+  .rd-lab-dialog {
+    position: relative;
+    inset: auto;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    color: var(--ink-2);
+    background: var(--bg-2);
+    pointer-events: auto;
+    font: 400 .92rem/1.55 var(--font-ui);
+    letter-spacing: 0;
+
+    > :is(.ctrl-lab, .ps-lab, .em-lab, .pe-lab) {
+      margin: 0;
+      padding: clamp(.8rem, 2.1vw, 1.5rem);
+      border: 0;
+      background: transparent;
+      overflow-wrap: anywhere;
+      h4 { font-family: var(--font-reading); }
+      input[type="range"] { box-sizing: border-box; margin-inline: 0; min-height: 1.25rem; }
+      button { min-height: 2rem; }
+      svg { max-width: 100%; }
+    }
+    &:not(:modal) :is(.ctrl-lab-head, .em-head, .pe-head, .ps-head, .ps-lab-head) {
+      padding-inline-end: 6.6rem;
+    }
+    &:modal {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      width: min(1160px, 92vw);
+      max-width: none;
+      max-height: 92dvh;
+      overflow: hidden;
+      border-radius: 12px;
+      > :last-child { overflow: auto; overscroll-behavior: contain; }
+      .rd-lab-tools {
+        position: static;
+        display: flex;
+        flex: none;
+        justify-content: flex-end;
+        padding: .25rem .65rem;
+        border-bottom: 1px solid var(--rule);
+        background: var(--bg-elevated);
+      }
     }
   }
-
-  [data-theme="dark"] .rd-toc-card.open {
-    box-shadow: 0 10px 28px -18px rgb(0 0 0 / 60%);
+  .rd-lab-tools {
+    position: absolute;
+    top: .8rem;
+    right: .7rem;
   }
+  .rd-lab-focus {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 2.25rem;
+    padding: .4rem .6rem;
+    border: 0;
+    border-radius: 6px;
+    color: var(--accent);
+    background: transparent;
+    font: 500 .82rem/1.4 var(--font-ui);
+    cursor: pointer;
+    &::before { content: attr(aria-label); }
+    &:hover { background: var(--surface-hover); }
+    &:active { background: var(--surface-active); }
+  }
+  @media (max-width: 719px) {
+    .rd-lab-dialog:not(:modal) :is(.ctrl-lab-head, .em-head, .pe-head, .ps-head, .ps-lab-head) {
+      padding-inline-end: 0;
+    }
+    .rd-lab-tools {
+      top: .25rem;
+      right: .25rem;
+    }
+    .rd-lab-focus { min-height: 44px; }
+    .rd-lab-dialog:not(:modal) > :last-child { padding-top: 2.8rem; }
+    .rd-lab-dialog > :last-child button { min-height: 2.45rem; }
+  }
+}
+html.rd-page #markdown-content > .rd-lab {
+  // Vue Router 按元素顶边定位。和主题标题一样，在实验锚点内给固定顶栏留出高度。
+  padding-top: calc(var(--navbar-height) + 1rem);
+  margin-top: calc(.6rem - var(--navbar-height));
+  pointer-events: none;
+}
+.rd-lab-dialog::backdrop, .rd-source::backdrop { background: rgb(14 15 13 / 56%); }
+html:has(.rd-lab-dialog:modal) { overflow: hidden; }
+
+@media print {
+  .rd-ui, .rd-lab-tools { display: none; }
+  html.rd-page .theme-container .vp-page { padding-inline: 0; }
 }

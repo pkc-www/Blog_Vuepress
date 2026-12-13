@@ -1,0 +1,248 @@
+import { test, expect } from "@playwright/test";
+
+const chapter = "post/自动控制原理/第3章-控制系统的时域分析.html";
+const thermoChapter = "post/热力学与传热学/第1章-基本概念.html";
+const pages = {
+  home: "./",
+  catalog: "post/",
+  reading: chapter,
+  pdfs: "notes/pdfs.html",
+  ask: "notes/ask.html",
+};
+const goto = async (page, url) => {
+  await page.goto(url, { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".edition-scheme")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+};
+
+test.beforeEach(async ({ page }) => {
+  // 保持预览离线可测，阻止主题在测试中请求外部图标和分析脚本。
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1:)/, (route) => route.abort());
+});
+
+test("首页整屏封面保留、滚入顺次流进 2D A4 讲义队列、高对比悬停选页与预览浮层", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 940 });
+  await goto(page, "./");
+
+  // 确认不再出现多余出版物包装词、3D 书组件与独立实验板块
+  const text = await page.locator("main").innerText();
+  expect(text).not.toMatch(/AVALANCHE PRESS|Hardcover|工程出版物|课程馆藏|交互实验室/);
+  await expect(page.locator(".sp-shelf-3d")).toHaveCount(0);
+  await expect(page.locator(".sp-book-scene")).toHaveCount(0);
+
+  // 首屏完整展示 Hero 封面，讲义队列位于首屏视口下方待滚入
+  const heroRect = await page.locator(".hb-hero").boundingBox();
+  const coursesTop = await page.locator("#courses").evaluate((el) => el.getBoundingClientRect().top);
+  expect(heroRect.height).toBeGreaterThanOrEqual(860);
+  expect(coursesTop).toBeGreaterThanOrEqual(930);
+  await expect(page.locator("#courses")).not.toHaveClass(/is-entered/);
+
+  // 向下滚动进入讲义区：触发顺序流进入场并最终落定
+  await page.locator("#courses").scrollIntoViewIfNeeded();
+  await expect(page.locator("#courses")).toHaveClass(/is-entered/);
+  await expect(page.locator("#courses")).toHaveClass(/is-settled/, { timeout: 3000 });
+
+  // 10 张常驻 2D A4 讲义单页，每张仅保留艺术画作与书名，无多余公式/SVG
+  const tabs = page.locator(".sp-desk-2d [role='tab']");
+  await expect(tabs).toHaveCount(10);
+  await expect(page.locator(".sp-desk-2d .cs-sheet img.sp-cover-art")).toHaveCount(10);
+  await expect(page.locator(".cs-formula")).toHaveCount(0);
+  await expect(page.locator(".cs-svg")).toHaveCount(0);
+  await expect(page.locator(".sp-marquee-item.is-active .sp-mq-title")).toHaveText("信号与系统");
+
+  // 悬停静置 A4 纸左侧索引边触发上抽预览，不切走当前选中讲义
+  await page.locator("#sheet-5").hover({ position: { x: 28, y: 140 } });
+  await expect(page.locator(".sp-slot-2d").nth(5)).toHaveClass(/is-hovered/);
+  await expect(page.locator(".sp-marquee-item.is-active .sp-mq-title")).toHaveText("信号与系统");
+
+  // 检查《电磁场》章节编号不重复出现两个 01（导读 + 01 + 02 + 03）
+  await page.locator("#sheet-2").click({ position: { x: 28, y: 140 } });
+  await expect(page.locator(".sp-dossier-id h3")).toHaveText("电磁场");
+  await expect(page.locator(".sp-dossier-chapters .sp-ch-no")).toHaveText(["导读", "01", "02", "03"]);
+
+  // 点击其他 A4 讲义切换选中项
+  await page.locator("#sheet-3").click({ position: { x: 28, y: 140 } });
+  await expect(page.locator(".sp-marquee-item.is-active .sp-mq-title")).toHaveText("数字电子技术基础");
+  await expect(page.locator(".sp-dossier-id h3")).toHaveText("数字电子技术基础");
+  await expect(page.locator(".sp-slot-2d").nth(3)).toHaveClass(/is-selected/);
+
+  // 再次点击当前选中的 A4 讲义，打开放大预览浮层并 Esc 关闭
+  await page.locator("#sheet-3").click();
+  await expect(page.locator("dialog.sp-lightbox[open]")).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog.sp-lightbox[open]")).toHaveCount(0);
+
+  // 方向键切到下一门课
+  await page.locator("#sheet-3").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator(".sp-marquee-item.is-active .sp-mq-title")).toHaveText("电机学");
+
+  // 打开全部课程浮层并切换课程
+  await page.locator(".sp-catalogue-btn").click();
+  await expect(page.locator("#sp-library-overlay")).toBeVisible();
+  await page.locator("#sp-library-overlay button", { hasText: "自动控制原理" }).click();
+  await expect(page.locator("#sp-library-overlay")).toHaveCount(0);
+  await expect(page.locator(".sp-marquee-item.is-active .sp-mq-title")).toHaveText("自动控制原理");
+
+  // 视图记忆：切换紧凑目录刷新后保留
+  await page.getByRole("button", { name: "目录", exact: true }).click();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator(".shelf-directory li")).toHaveCount(10);
+  await page.getByRole("button", { name: "讲义", exact: true }).click();
+  await expect(tabs).toHaveCount(10);
+
+  // 深色切换与工具菜单
+  await page.locator(".edition-scheme").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.locator(".tool-trigger").click();
+  await expect(page.locator(".tool-links a")).toHaveCount(2);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".tool-links")).toHaveCount(0);
+});
+
+test("博文大全开篇目录、A4 平面讲义叠合实景背景、紧凑索引切换、筛选与章节搜索", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 940 });
+  await goto(page, pages.catalog);
+
+  // 去除傅里叶波小组件与 3D 书组件，全面替换为 2D A4 讲义单页
+  await expect(page.locator(".pi-wave")).toHaveCount(0);
+  await expect(page.locator(".sp-book-scene")).toHaveCount(0);
+  await expect(page.locator(".pi-slide .cs-sheet")).toHaveCount(10);
+
+  // 开篇快速目录 10 门 + 10 屏独立实景展陈
+  await expect(page.locator(".pi-qd-item")).toHaveCount(10);
+  await expect(page.locator(".pi-slide")).toHaveCount(10);
+  await expect(page.locator(".pi-pdfs a")).toHaveCount(4);
+
+  // 滚动切换实景背景（同时验证仅挂载 <= 3 张轻量背景图）与右侧进度轨可点击跳转
+  await page.locator(".pi-slide").nth(2).scrollIntoViewIfNeeded();
+  await expect(page.locator(".pi-scene-caption")).toContainText("科罗拉多特斯拉高压电弧");
+  await expect(page.locator(".pi-slide").nth(2)).toHaveClass(/is-current/);
+  const mountedLayers = await page.locator(".pi-backdrop-layer").count();
+  expect(mountedLayers).toBeLessThanOrEqual(3);
+
+  // 回归：向下滑过中点触发下一板块后立即反向回滑，上一板块与实景背景必须立刻复原
+  const slide2Box = await page.locator(".pi-slide").nth(2).evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return { top: r.top + window.scrollY, height: r.height };
+  });
+  await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), slide2Box.top + slide2Box.height * 0.62);
+  await expect(page.locator(".pi-slide").nth(3)).toHaveClass(/is-current/);
+  await expect(page.locator(".pi-scene-caption")).toContainText("多晶硅晶圆表面");
+  await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), slide2Box.top + slide2Box.height * 0.18);
+  await expect(page.locator(".pi-slide").nth(2)).toHaveClass(/is-current/);
+  await expect(page.locator(".pi-scene-caption")).toContainText("科罗拉多特斯拉高压电弧");
+
+  await page.locator(".pi-rail button").nth(9).click();
+  await expect(page.locator(".pi-scene-caption")).toContainText("环形激光陀螺仪");
+
+  // 切换紧凑索引模式
+  await page.getByRole("button", { name: "索引", exact: true }).click();
+  await expect(page.locator(".pi-grid .pi-card")).toHaveCount(10);
+  await page.getByRole("button", { name: "展陈", exact: true }).click();
+  await expect(page.locator(".pi-slide")).toHaveCount(10);
+
+  // 学科筛选与章节搜索
+  await page.getByRole("button", { name: "信号与控制" }).click();
+  await expect(page.locator(".pi-card")).toHaveCount(2);
+  await page.getByLabel("搜索课程或章节").fill("拉普拉斯");
+  await expect(page.locator(".pi-chapters a")).toHaveCount(1);
+  await expect(page.locator(".pi-chapters a")).toContainText("拉普拉斯变换");
+});
+
+test("正文章节内嵌交互实验与专注展开保持完好，目录数学标题无重复且双击复制公式", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await goto(page, chapter);
+
+  // 目录数学标题无重复
+  await expect(page.locator(".rd-toc a").first()).toBeVisible();
+  const titles = await page.locator(".rd-toc a").allTextContents();
+  expect(titles.filter((t) => t.includes("180")).length).toBeGreaterThan(0);
+  expect(titles.some((t) => /180.*180|\\circ/.test(t))).toBe(false);
+
+  // 正文双击复制原始公式
+  const math = page.locator(".katex-display .katex").first();
+  const tex = await math.locator("annotation").textContent();
+  await math.locator(".katex-html .base").first().dblclick();
+  await expect(page.locator(".rd-notice")).toHaveText("已复制 LaTeX");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(tex);
+
+  // 悬停独立公式出现正文外悬浮复制按钮，点击复制且不向正文插入节点
+  const mathBlock = page.locator(".katex-display").first();
+  await mathBlock.hover();
+  const copyBtn = page.locator(".rd-ui .rd-math-copy");
+  await expect(copyBtn).toBeVisible();
+  await copyBtn.click();
+  await expect(copyBtn).toHaveClass(/copied/);
+  await expect(page.locator("[vp-content] .rd-math-copy")).toHaveCount(0);
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(tex);
+
+  // 章节内嵌实验与专注展开完好
+  const lab = page.locator("#ControlSecondOrderLab .rd-lab-dialog");
+  await lab.scrollIntoViewIfNeeded();
+  const slider = lab.locator("input[type=range]").first();
+  await slider.press("ArrowRight");
+  const val = await slider.inputValue();
+  await lab.locator(".rd-lab-focus").click();
+  await expect(page.locator(".rd-lab-dialog:modal")).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".rd-lab-dialog:modal")).toHaveCount(0);
+  await expect(slider).toHaveValue(val);
+
+  // 折叠左侧栏
+  await page.locator(".rd-sb-toggle").click();
+  await expect(page.locator(".vp-sidebar")).toBeHidden();
+});
+
+test("提示框内公式无黑色背景块、行内短公式无桌面滚动条、PDF 资料库封面卡片与阅读器正常", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 940 });
+  await goto(page, thermoChapter);
+  if ((await page.locator("html").getAttribute("data-theme")) !== "dark") {
+    await page.locator(".edition-scheme").click();
+  }
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+  const mathCheck = await page.evaluate(() => {
+    const displays = [...document.querySelectorAll(".hint-container .katex-display")];
+    const inlines = [...document.querySelectorAll(".hint-container :not(.katex-display) > .katex")];
+    return {
+      displayCount: displays.length,
+      displayHasBgImage: displays.some((el) => getComputedStyle(el).backgroundImage !== "none"),
+      inlineCount: inlines.length,
+      inlineHasScrollbar: inlines.some((el) => el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX === "auto"),
+    };
+  });
+  expect(mathCheck.displayCount).toBeGreaterThan(0);
+  expect(mathCheck.displayHasBgImage).toBe(false);
+  expect(mathCheck.inlineCount).toBeGreaterThan(0);
+  expect(mathCheck.inlineHasScrollbar).toBe(false);
+
+  // PDF 资料库页：显示统一排印标题、课程缩略封面与阅读器
+  await goto(page, pages.pdfs);
+  await expect(page.locator(".pdf-title")).toHaveText("PDF 资料库");
+  await expect(page.locator(".pdf-row")).toHaveCount(4);
+  await expect(page.locator(".pdf-thumb img.sp-cover-art")).toHaveCount(4);
+  await page.locator(".pdf-row .pdf-open-btn").first().click();
+  await expect(page.locator(".reader-heading h1")).toBeVisible();
+  await expect(page.locator(".pdf-reader")).toBeVisible();
+});
+
+for (const width of [1363, 1440, 390]) {
+  test("多栏与窄屏零溢出 " + width, async ({ page }) => {
+    test.setTimeout(90000);
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 940 });
+    for (const [key, path] of Object.entries(pages)) {
+      await goto(page, path);
+      if (key === "reading") await expect(page.locator(".rd-toc-head")).toBeVisible();
+      for (const theme of ["light", "dark"]) {
+        if ((await page.locator("html").getAttribute("data-theme")) !== theme) {
+          await page.locator(".edition-scheme").click();
+        }
+        await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+        await page.evaluate(() => document.fonts.ready);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        expect.soft(overflow, key + " " + theme).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+}

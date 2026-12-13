@@ -6,7 +6,21 @@ import type { App, Page, Plugin } from "vuepress/core";
 const GENERIC_TAGS = ["课程笔记", "习题", "中英双语", "英文"];
 
 // 课程辅助色的色相（oklch 的 h），按课程顺序依次分配；README frontmatter 里写 hue 可单独指定
-const HUES = [250, 185, 300, 65, 25, 150, 340, 275, 210];
+const HUES = [248, 178, 33, 86, 223, 356, 275, 150, 55, 246];
+
+// 封底短介供书架和总目录共用。新课程默认显示 README 的首段。
+const BLURBS: Record<string, string> = {
+  复变函数: "从复平面上的解析函数出发，理解复积分、级数展开与留数计算。",
+  信号与系统: "从时域卷积到频域分析，用傅里叶、拉普拉斯与 Z 变换描述连续和离散系统。",
+  电磁场: "从静电场、恒定电流场和恒定磁场，走向时变电磁场与准静态场。",
+  数字电子技术基础: "从数制与信息编码入手，用逻辑代数分析和设计组合电路与时序电路。",
+  电机学: "从磁路和电磁感应出发，分析变压器、同步电机、感应电机与直流电机。",
+  电力系统分析: "建立电网稳态模型，计算潮流，分析电压调节、频率控制和经济调度。",
+  电力电子基础: "从功率器件到整流桥，分析二极管整流、晶闸管相控整流与直流变换。",
+  电力电子进阶: "从 Buck 和 Boost 到双有源桥，结合 MATLAB 仿真研究隔离变换与移相控制。",
+  热力学与传热学: "从热力学基本定律推导理想气体和水蒸气的性质，分析实际动力循环。",
+  自动控制原理: "从传递函数到系统校正，用阶跃响应、根轨迹和频率特性判断系统的动态表现。",
+};
 
 const toDate = (value: unknown): string | null => {
   if (!value) return null;
@@ -50,7 +64,7 @@ const buildIndex = (pages: Page[]) => {
       course.title = page.title || dir;
       course.path = page.path;
       course.order = fm.dir?.order ?? 99;
-      course.desc = firstParagraph(page.content) || fm.description || "";
+      course.desc = BLURBS[dir] || firstParagraph(page.content) || fm.description || "";
       course.hue = fm.hue ?? null;
     } else {
       course.chapters.push({

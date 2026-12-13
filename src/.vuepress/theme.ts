@@ -16,9 +16,9 @@ export default hopeTheme({
   sidebar,
 
   navbarLayout: {
-    start: ["Brand", "Links"], // 导航链接紧跟站点名，中间栏留空
+    start: ["Brand", "EditionLinks"],
     center: [],
-    end: ["Repo", "Outlook", "Search"], // 👈 删掉了 Language，保留 Search
+    end: ["Search", "EditionTools", "Repo"],
   },
 
   // 博客相关的配置

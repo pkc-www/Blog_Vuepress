@@ -34,13 +34,14 @@ onBeforeUnmount(() => themeObserver?.disconnect());
   --epdf-text-muted: var(--vp-c-text-mute);
   --epdf-border: var(--vp-c-border);
   --epdf-hover: var(--vp-c-control-hover);
-  --epdf-font: var(--tex, Georgia, serif);
-  --epdf-radius: 4px;
+  --epdf-font: var(--font-ui, sans-serif);
+  --epdf-radius: 8px;
   overflow: clip;
   height: clamp(24rem, 73dvh, 63rem);
-  background: var(--vp-c-bg-alt);
-  border: 1px solid var(--vp-c-border);
-  border-radius: .45rem;
+  background: var(--bg-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  box-shadow: 0 12px 36px rgb(0 0 0 / 8%);
 }
 .pdf-viewer { display: block; width: 100%; height: 100%; }
 @media (max-width: 645px) {
