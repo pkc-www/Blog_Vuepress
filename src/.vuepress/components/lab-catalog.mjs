@@ -124,6 +124,46 @@ const catalog = [
     parameters: ["转子电阻", "定子电压", "电源频率", "负载转矩"],
     chapters: ["第5章-感应电机"],
   },
+  {
+    course: "数字电子技术基础",
+    component: "DeKmapLab",
+    title: "四变量卡诺图化简与冒险检测",
+    description: "点击方格切换 0/1/×，观察最简质蕴含项环绕圈、静态 1 冒险检测与共识冗余项消险。",
+    parameters: ["最小项 Σm", "无关项 Σd", "共识冗余项"],
+    chapters: ["第2章-逻辑代数基础"],
+  },
+  {
+    course: "数字电子技术基础",
+    component: "DeCmosInverterLab",
+    title: "CMOS 反相器 VTC 与动态功耗",
+    description: "扫描输入电压并调节电源电压与跨导比，观察电压传输特性、穿透电流尖峰、噪声容限与管态切换。",
+    parameters: ["电源电压 VDD", "跨导比 βn/βp", "阈值电压 Vth", "负载电容 CL", "开关频率 f"],
+    chapters: ["第3章-门电路"],
+  },
+  {
+    course: "数字电子技术基础",
+    component: "DeTimingPipelineLab",
+    title: "同步静态时序分析与流水线",
+    description: "引入时钟偏斜诊断建立/保持违例（验证降频无法修复保持违例），并对比 K 级流水线的吞吐率与延迟。",
+    parameters: ["时钟周期 TCLK", "时钟偏斜 tskew", "建立/保持时间", "流水级数 K"],
+    chapters: ["第6章-时序逻辑电路"],
+  },
+  {
+    course: "数字电子技术基础",
+    component: "De555TimerLab",
+    title: "555 定时器多谐与单稳态波形",
+    description: "在标准多谐、二极管调占空比与单稳态间切换，观察 RC 充放电指数波形与 1/3、2/3 Vcc 阈值轨。",
+    parameters: ["电阻 R1", "电阻 R2", "定时电容 C", "电源电压 VCC"],
+    chapters: ["第7章-脉冲波形的产生与整形"],
+  },
+  {
+    course: "数字电子技术基础",
+    component: "DeAdcDacLab",
+    title: "SAR 逐次逼近 ADC 与量化误差",
+    description: "逐拍步进观察从 MSB 到 LSB 的二分试探收敛过程，并对比中值四舍五入与舍尾量化的锯齿误差。",
+    parameters: ["模拟输入 vI", "分辨率位数 n", "基准电压 VREF", "量化方式"],
+    chapters: ["第8章-数模与模数转换器"],
+  },
 ];
 
 export const labs = catalog.map((lab, index) => ({
@@ -155,6 +195,7 @@ export const labSearchTerms = [...new Set([
   "电压降落", "潮流计算", "极坐标牛顿法", "牛顿法", "PQ 分解法", "无功功率", "网损", "等微增率",
   "整流", "桥式整流", "逆变", "直流变换器", "导通模式", "CCM", "DCM", "PWM", "电流纹波",
   "旋转磁场", "功角特性", "转矩特性", "异步电机", "电压调整率",
+  "卡诺图", "静态 1 冒险", "CMOS", "VTC", "噪声容限", "静态时序分析", "STA", "流水线", "555 定时器", "多谐振荡器", "单稳态", "SAR", "ADC", "量化误差",
   ...labs.flatMap((lab) => [
     lab.course, lab.title, ...lab.title.split("与"), lab.description, ...lab.parameters,
     ...(lab.modes ?? []).map((mode) => mode.label),

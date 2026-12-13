@@ -116,7 +116,7 @@ test("博文大全开篇目录、A4 平面讲义叠合实景背景、紧凑索�
   // 开篇快速目录 10 门 + 10 屏独立实景展陈
   await expect(page.locator(".pi-qd-item")).toHaveCount(10);
   await expect(page.locator(".pi-slide")).toHaveCount(10);
-  await expect(page.locator(".pi-pdfs a")).toHaveCount(4);
+  await expect(page.locator(".pi-pdfs a")).toHaveCount(5);
 
   // 滚动切换实景背景（同时验证仅挂载 <= 3 张轻量背景图）与右侧进度轨可点击跳转
   await page.locator(".pi-slide").nth(2).scrollIntoViewIfNeeded();
@@ -224,8 +224,8 @@ test("提示框内公式无黑色背景块、行内短公式无桌面滚动条�
   // PDF 资料库页：显示统一排印标题、课程缩略封面与阅读器
   await goto(page, pages.pdfs);
   await expect(page.locator(".pdf-title")).toHaveText("PDF 资料库");
-  await expect(page.locator(".pdf-row")).toHaveCount(4);
-  await expect(page.locator(".pdf-thumb img.sp-cover-art")).toHaveCount(4);
+  await expect(page.locator(".pdf-row")).toHaveCount(5);
+  await expect(page.locator(".pdf-thumb img.sp-cover-art")).toHaveCount(5);
   await page.locator(".pdf-row .pdf-open-btn").first().click();
   await expect(page.locator(".reader-heading h1")).toBeVisible();
   await expect(page.locator(".pdf-reader")).toBeVisible();

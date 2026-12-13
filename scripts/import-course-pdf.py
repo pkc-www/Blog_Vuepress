@@ -4,6 +4,8 @@ import json
 import os
 import re
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -85,6 +87,18 @@ def compact_handwriting(source, destination, reduction):
     return f"{converted} 个手写页以 {dpi} DPI 保留"
 
 
+def rewrite_images_safely(source, destination):
+    code = (
+        "import sys, pymupdf;"
+        "doc = pymupdf.open(sys.argv[1]);"
+        "doc.rewrite_images(quality=96, bitonal=False);"
+        "doc.save(sys.argv[2], garbage=1, deflate=True, use_objstms=1);"
+        "doc.close()"
+    )
+    result = subprocess.run([sys.executable, "-X", "utf8", "-c", code, str(source), str(destination)])
+    return result.returncode == 0 and destination.is_file()
+
+
 def prepare(source, work):
     stamped = work / "stamped.pdf"
     with pymupdf.open(source) as original:
@@ -104,10 +118,8 @@ def prepare(source, work):
                 len(document.xref_stream_raw(xref))
                 for xref in range(1, document.xref_length()) if document.xref_is_image(xref)
             )
-            if image_bytes > needed:
-                document.rewrite_images(quality=96, bitonal=False)
-                save(document, candidate)
-                profile = "图像压缩质量 96，保留图像分辨率"
+        if image_bytes > needed * 2 and rewrite_images_safely(stamped, candidate):
+            profile = "图像压缩质量 96，保留图像分辨率"
         if not candidate.exists() or candidate.stat().st_size > MAX_BYTES:
             profile = compact_handwriting(source, candidate, needed + 2 * 1024 * 1024)
         if candidate.stat().st_size > MAX_BYTES:

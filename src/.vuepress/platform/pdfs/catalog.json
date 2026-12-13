@@ -26,5 +26,12 @@
     "title": "电机学手写笔记",
     "type": "handwritten",
     "sha256": "0bd91d47a4541f83623d47c831b17d037ffca8b68198a30490031f04e6b2570c"
+  },
+  {
+    "id": "digital-electronics",
+    "course": "数字电子技术基础",
+    "title": "数字电子技术基础手写笔记",
+    "type": "handwritten",
+    "sha256": "a43272ba0c06e8684d224651539f4b6afbb726ef5fac9426e4fecb14dc40bc2d"
   }
 ]

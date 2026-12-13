@@ -7,6 +7,11 @@ import AnnotationReview from "./components/AnnotationReview.vue";
 import ControlBodeNyquistLab from "./components/ControlBodeNyquistLab.vue";
 import ControlRootLocusLab from "./components/ControlRootLocusLab.vue";
 import ControlSecondOrderLab from "./components/ControlSecondOrderLab.vue";
+import De555TimerLab from "./components/De555TimerLab.vue";
+import DeAdcDacLab from "./components/DeAdcDacLab.vue";
+import DeCmosInverterLab from "./components/DeCmosInverterLab.vue";
+import DeKmapLab from "./components/DeKmapLab.vue";
+import DeTimingPipelineLab from "./components/DeTimingPipelineLab.vue";
 import EmInductionMotorLab from "./components/EmInductionMotorLab.vue";
 import EmRotatingFieldLab from "./components/EmRotatingFieldLab.vue";
 import EmSyncMachineLab from "./components/EmSyncMachineLab.vue";
@@ -62,6 +67,7 @@ export default defineClientConfig({
     app.component("PdfLibrary", defineAsyncComponent(() => import("./platform/pdfs/PdfLibrary.vue")));
     const experiments = {
       ControlSecondOrderLab, ControlRootLocusLab, ControlBodeNyquistLab,
+      DeKmapLab, DeCmosInverterLab, DeTimingPipelineLab, De555TimerLab, DeAdcDacLab,
       PeRectifierLab, PeDcDcLab, PePwmBridgeLab,
       PsVoltageDropLab, PsPowerFlowLab, PsVoltageReactiveLab, PsFrequencyControlLab, PsEconomicDispatchLab,
       EmTransformerLab, EmRotatingFieldLab, EmSyncMachineLab, EmInductionMotorLab,
