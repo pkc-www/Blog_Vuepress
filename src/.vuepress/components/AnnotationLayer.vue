@@ -221,12 +221,13 @@ const closeBubble = (): void => {
 
 /* ---------- 旁注栏（宽屏） ---------- */
 
-// 右侧栏：和 reading.scss 里的 $edge / $column 一致
+// 默认兜底值；实际运行时动态对齐右侧「此页内容」目录轴线与右边距
 const EDGE = 24;
-const COLUMN = 288;
-const GAP = 10;
+const COLUMN = 236;
+const GAP = 8;
 
 const gutter = reactive({ left: 0, width: COLUMN });
+const hovered = ref("");
 // 每张卡片的位置：fixed 表示被「此页内容」卡片顶住、停在它下方（视口坐标），否则随正文滚动（文档坐标）
 const place = reactive<Record<string, { y: number; fixed: boolean }>>({});
 const still = reactive(new Set<string>());
@@ -244,15 +245,26 @@ const setCardEl = (id: string, el: unknown): void => {
 const navbarBottom = (): number =>
   document.querySelector(".vp-navbar")?.getBoundingClientRect().bottom ?? 64;
 
-// 卡片和高亮对齐；被目录挡住的排到目录下方；挤在一起时依次往下排
+// 卡片与右侧「此页内容」纵轴完全对齐；被目录挡住的排到目录下方；挤在一起时依次往下排
 const relayout = (): void => {
   if (!margin.value) return;
-  gutter.width = COLUMN;
-  gutter.left = document.documentElement.clientWidth - EDGE - COLUMN;
   const sy = window.scrollY;
   const nav = navbarBottom();
-  const toc = document.querySelector(".rd-toc-card");
-  const floorView = (toc ? toc.getBoundingClientRect().bottom : nav) + 14;
+  const toc = document.querySelector<HTMLElement>(".rd-toc-card");
+  const tocNav = toc?.querySelector<HTMLElement>(".rd-toc") ?? null;
+  const tocRect = toc?.getBoundingClientRect();
+  const railRect = tocNav?.getBoundingClientRect();
+  const axisLeft = railRect && railRect.width > 0
+    ? railRect.left
+    : tocRect
+      ? tocRect.left + 6.4
+      : document.documentElement.clientWidth - EDGE - COLUMN;
+  const axisRight = tocRect
+    ? tocRect.right
+    : document.documentElement.clientWidth - EDGE;
+  gutter.left = Math.round(axisLeft);
+  gutter.width = Math.max(180, Math.round(axisRight - axisLeft));
+  const floorView = (tocRect ? tocRect.bottom : nav) + 16;
   const items = annos.value
     .filter((anno) => !orphans.value.has(anno.id))
     .flatMap((anno) => {
@@ -334,7 +346,7 @@ const scheduleRelayout = (): void => {
 
 /* ---------- 连线：从正文右缘指向批注卡片 ---------- */
 
-const links = ref<{ id: string; d: string; x: number; y: number; color: AnnoColor }[]>([]);
+const links = ref<{ id: string; d: string; x: number; y: number; color: AnnoColor; far: boolean }[]>([]);
 const linkBox = reactive({ w: 0, h: 0 });
 
 const drawLinks = (): void => {
@@ -344,7 +356,7 @@ const drawLinks = (): void => {
     return;
   }
   const sy = window.scrollY;
-  const x0 = root.getBoundingClientRect().right + 12;
+  const rawX0 = root.getBoundingClientRect().right + 6;
   linkBox.w = document.documentElement.clientWidth;
   linkBox.h = document.documentElement.scrollHeight;
   const out: typeof links.value = [];
@@ -353,16 +365,18 @@ const drawLinks = (): void => {
     const rect = marksOf(anno.id)[0]?.getClientRects()[0];
     if (!card || !rect || orphans.value.has(anno.id) || gone.has(anno.id)) continue;
     const box = card.getBoundingClientRect();
+    const x1 = box.left - 2;
+    const x0 = Math.min(rawX0, x1 - 16);
     const y0 = rect.top + rect.height / 2 + sy;
-    const x1 = box.left - 1;
-    const y1 = box.top + Math.min(20, box.height / 2) + sy;
-    const dx = Math.max(12, (x1 - x0) * 0.55);
+    const y1 = box.top + Math.min(18, box.height / 2) + sy;
+    const dx = Math.max(8, Math.min(28, (x1 - x0) * 0.5));
     out.push({
       id: anno.id,
       d: `M${x0},${y0} C${x0 + dx},${y0} ${x1 - dx},${y1} ${x1},${y1}`,
       x: x0,
       y: y0,
       color: anno.color,
+      far: Math.abs(y1 - y0) > 120,
     });
   }
   links.value = out;
@@ -671,7 +685,7 @@ onBeforeUnmount(() => {
       <g
         v-for="link in links"
         :key="link.id"
-        :class="[`anno-c-${link.color}`, { active: bubble.id === link.id }]"
+        :class="[`anno-c-${link.color}`, { active: bubble.id === link.id || hovered === link.id, far: link.far }]"
       >
         <path :d="link.d" />
         <circle :cx="link.x" :cy="link.y" r="2.6" />
@@ -693,8 +707,8 @@ onBeforeUnmount(() => {
             width: `${gutter.width}px`,
           }"
           @click="onCardClick(anno)"
-          @mouseenter="marksOf(anno.id).forEach((el) => el.classList.add('anno-hover'))"
-          @mouseleave="marksOf(anno.id).forEach((el) => el.classList.remove('anno-hover'))"
+          @mouseenter="hovered = anno.id; marksOf(anno.id).forEach((el) => el.classList.add('anno-hover'))"
+          @mouseleave="if (hovered === anno.id) hovered = ''; marksOf(anno.id).forEach((el) => el.classList.remove('anno-hover'))"
         >
           <template v-if="bubble.editing && bubble.id === anno.id">
             <div class="anno-side-head">

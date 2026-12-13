@@ -2,7 +2,7 @@
 html.rd-page {
   --content-width: 704px;
   --rd-edge: clamp(16px, 1.55vw, 30px);
-  --rd-rail: clamp(190px, 16vw, 252px);
+  --rd-rail: clamp(204px, 16.5vw, 256px);
   --rd-gap: clamp(18px, 1.8vw, 32px);
   --rd-start: var(--rd-edge);
   --rd-end: var(--rd-edge);
@@ -185,8 +185,6 @@ html.rd-page {
 @media (min-width: 1180px) {
   html.rd-page {
     --rd-end: calc(var(--rd-edge) + var(--rd-rail) + var(--rd-gap));
-    // 旁注使用 288px 宽度和 24px 右边距，出现时给它们保留空间。
-    &:has(.anno-side) { --rd-end: max(330px, var(--rd-rail) + var(--rd-edge) + var(--rd-gap)); }
   }
 }
 

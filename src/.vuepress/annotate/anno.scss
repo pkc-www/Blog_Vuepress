@@ -328,15 +328,15 @@ mark.anno-hl.anno-new,
 
 /* ---------- 批注栏开关 ---------- */
 .anno-fab {
-  // 放在主题「返回顶部」按钮正上方
+  // 与主题「返回顶部」按钮同轴居中对齐（right: 1rem, 48x48）
   position: fixed;
-  right: 1.05rem;
-  bottom: 7.6rem;
+  right: 1rem;
+  bottom: 7.75rem;
   z-index: 90;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 50%;
   background: var(--vp-c-bg-elv);
@@ -735,14 +735,18 @@ mark.anno-hl.anno-new,
 
   g {
     color: var(--anno-solid);
-    opacity: 0.45;
-    transition: opacity 0.3s;
+    opacity: 0.34;
+    transition: opacity 0.25s ease;
+
+    &.far {
+      opacity: 0.12;
+    }
 
     &.active {
-      opacity: 0.95;
+      opacity: 0.94;
 
       path {
-        stroke-width: 1.6;
+        stroke-width: 1.5;
       }
     }
   }
@@ -837,10 +841,10 @@ mark.anno-hl.anno-hover {
   position: absolute;
   z-index: 60;
   box-sizing: border-box;
-  padding: 10px 12px 8px 14px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
-  background: var(--vp-c-bg-elv);
+  padding: 9px 12px 8px 13px;
+  border: 1px solid var(--rule, var(--vp-c-divider));
+  border-radius: 2px 8px 8px 2px;
+  background: var(--bg-elevated, var(--vp-c-bg-elv));
   cursor: pointer;
   transition:
     top 0.4s var(--anno-ease),
@@ -849,24 +853,25 @@ mark.anno-hl.anno-hover {
     box-shadow 0.3s,
     border-color 0.3s;
 
-  // 左侧色条
+  // 左侧色条：直接落座在右侧目录栏（.rd-toc）的同一条竖直基准线上
   &::before {
     content: "";
     position: absolute;
-    inset: 9px auto 9px -1px;
-    width: 3px;
-    border-radius: 0 3px 3px 0;
+    inset: -1px auto -1px -1px;
+    width: 2.5px;
+    border-radius: 2px 0 0 2px;
     background: var(--anno-solid);
   }
 
   &:hover {
-    box-shadow: 0 6px 18px -8px rgb(20 30 50 / 25%);
+    border-color: var(--rule-strong, var(--vp-c-divider));
+    box-shadow: 0 6px 18px -8px rgb(20 30 50 / 22%);
   }
 
   &.active {
     border-color: var(--anno-solid);
     box-shadow: var(--anno-shadow);
-    transform: translateX(-8px);
+    transform: translateX(-4px);
     cursor: default;
   }
 
@@ -879,14 +884,14 @@ mark.anno-hl.anno-hover {
     pointer-events: none;
   }
 
-  // 只高亮、没写批注：缩成一个小标签
+  // 只高亮、没写批注：缩成一个沿目录轴线对齐的精炼小标签
   &.bare {
     width: auto !important;
-    padding: 3px 12px 3px 14px;
-    border-radius: 8px;
+    padding: 4px 12px 4px 12px;
+    border-radius: 2px 7px 7px 2px;
 
     &::before {
-      inset: 6px auto 6px -1px;
+      inset: -1px auto -1px -1px;
     }
 
     .anno-side-meta {

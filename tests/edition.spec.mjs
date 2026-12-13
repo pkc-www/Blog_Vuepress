@@ -1,7 +1,11 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { test, expect } from "@playwright/test";
 
 const chapter = "post/自动控制原理/第3章-控制系统的时域分析.html";
 const thermoChapter = "post/热力学与传热学/第1章-基本概念.html";
+const annoChapter = "post/电力系统分析/第8讲-实数潮流方程与求解方法.html";
+const annoFixture = readFileSync(resolve("annotations/annotations.json"), "utf8");
 const pages = {
   home: "./",
   catalog: "post/",
@@ -225,6 +229,37 @@ test("提示框内公式无黑色背景块、行内短公式无桌面滚动条�
   await page.locator(".pdf-row .pdf-open-btn").first().click();
   await expect(page.locator(".reader-heading h1")).toBeVisible();
   await expect(page.locator(".pdf-reader")).toBeVisible();
+});
+
+test("宽屏旁注卡片与右侧此页内容目录纵轴精确对齐，不偏移且不撞栏", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 940 });
+  await page.addInitScript((raw) => {
+    localStorage.setItem("anno:v1", raw);
+  }, annoFixture);
+  await goto(page, annoChapter);
+  await expect(page.locator(".anno-side").first()).toBeVisible();
+  await page.waitForTimeout(250);
+
+  const metrics = await page.evaluate(() => {
+    const tocCard = document.querySelector(".rd-toc-card").getBoundingClientRect();
+    const tocRail = document.querySelector(".rd-toc").getBoundingClientRect();
+    const sides = [...document.querySelectorAll(".anno-side")].filter((el) => getComputedStyle(el).display !== "none");
+    const bareDiffs = sides.map((el) => Math.abs(el.getBoundingClientRect().left - tocRail.left));
+    const fullCards = sides.filter((el) => !el.classList.contains("bare"));
+    const rightDiffs = fullCards.map((el) => Math.abs(el.getBoundingClientRect().right - tocCard.right));
+    const minTop = Math.min(...sides.map((el) => el.getBoundingClientRect().top));
+    return {
+      count: sides.length,
+      maxLeftDiff: Math.max(...bareDiffs),
+      maxRightDiff: rightDiffs.length ? Math.max(...rightDiffs) : 0,
+      gapBelowToc: minTop - tocCard.bottom,
+    };
+  });
+
+  expect(metrics.count).toBeGreaterThan(0);
+  expect(metrics.maxLeftDiff).toBeLessThanOrEqual(2);
+  expect(metrics.maxRightDiff).toBeLessThanOrEqual(2);
+  expect(metrics.gapBelowToc).toBeGreaterThanOrEqual(12);
 });
 
 for (const width of [1363, 1440, 390]) {
