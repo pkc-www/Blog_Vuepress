@@ -231,6 +231,19 @@ test("提示框内公式无黑色背景块、行内短公式无桌面滚动条�
   await expect(page.locator(".pdf-reader")).toBeVisible();
   const readerBox = await page.locator(".pdf-reader").boundingBox();
   expect(readerBox.height).toBeGreaterThanOrEqual(800);
+
+  // 点击「全屏阅读」网页内铺满整个视口，且 Esc 退出并交还焦点
+  const expandBtn = page.locator(".pdf-expand-btn");
+  await expandBtn.click();
+  await expect(page.locator(".pdf-reader.is-expanded")).toBeVisible();
+  const fsBox = await page.locator(".pdf-reader.is-expanded").boundingBox();
+  expect(fsBox.x).toBeLessThanOrEqual(1);
+  expect(fsBox.y).toBeLessThanOrEqual(1);
+  expect(fsBox.width).toBeGreaterThanOrEqual(1438);
+  expect(fsBox.height).toBeGreaterThanOrEqual(938);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".pdf-reader.is-expanded")).toHaveCount(0);
+  await expect(expandBtn).toBeFocused();
 });
 
 test("宽屏旁注卡片与右侧此页内容目录纵轴精确对齐，不偏移且不撞栏", async ({ page }) => {
@@ -262,6 +275,35 @@ test("宽屏旁注卡片与右侧此页内容目录纵轴精确对齐，不偏�
   expect(metrics.maxLeftDiff).toBeLessThanOrEqual(2);
   expect(metrics.maxRightDiff).toBeLessThanOrEqual(2);
   expect(metrics.gapBelowToc).toBeGreaterThanOrEqual(12);
+
+  // 表格与独立公式边界严格对齐正文版心（含收起左侧栏后也不外扩撞到旁注）
+  const checkBounds = () => page.evaluate(() => {
+    const content = document.querySelector("[vp-content]").getBoundingClientRect();
+    const blocks = [...document.querySelectorAll("#markdown-content > table, #markdown-content > .katex-block")];
+    const tocRail = document.querySelector(".rd-toc").getBoundingClientRect();
+    return {
+      contentWidth: Math.round(content.width),
+      blockCount: blocks.length,
+      maxLeftOverflow: Math.max(0, ...blocks.map((el) => content.left - el.getBoundingClientRect().left)),
+      maxRightOverflow: Math.max(0, ...blocks.map((el) => el.getBoundingClientRect().right - content.right)),
+      gapToTocRail: Math.round(tocRail.left - content.right),
+    };
+  });
+  const openBounds = await checkBounds();
+  expect(openBounds.blockCount).toBeGreaterThan(0);
+  expect(openBounds.contentWidth).toBeLessThanOrEqual(705);
+  expect(openBounds.maxLeftOverflow).toBeLessThanOrEqual(1);
+  expect(openBounds.maxRightOverflow).toBeLessThanOrEqual(1);
+  expect(openBounds.gapToTocRail).toBeGreaterThan(16);
+
+  await page.locator(".rd-sb-toggle").click();
+  await expect(page.locator(".vp-sidebar")).toBeHidden();
+  await page.waitForTimeout(150);
+  const collapsedBounds = await checkBounds();
+  expect(collapsedBounds.contentWidth).toBeLessThanOrEqual(705);
+  expect(collapsedBounds.maxLeftOverflow).toBeLessThanOrEqual(1);
+  expect(collapsedBounds.maxRightOverflow).toBeLessThanOrEqual(1);
+  expect(collapsedBounds.gapToTocRail).toBeGreaterThan(16);
 });
 
 for (const width of [1363, 1440, 390]) {

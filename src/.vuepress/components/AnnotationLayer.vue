@@ -369,7 +369,7 @@ const drawLinks = (): void => {
     const x0 = Math.min(rawX0, x1 - 16);
     const y0 = rect.top + rect.height / 2 + sy;
     const y1 = box.top + Math.min(18, box.height / 2) + sy;
-    const dx = Math.max(8, Math.min(28, (x1 - x0) * 0.5));
+    const dx = Math.max(12, Math.min(64, (x1 - x0) * 0.45));
     out.push({
       id: anno.id,
       d: `M${x0},${y0} C${x0 + dx},${y0} ${x1 - dx},${y1} ${x1},${y1}`,

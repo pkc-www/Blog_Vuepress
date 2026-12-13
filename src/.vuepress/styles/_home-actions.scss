@@ -90,13 +90,16 @@
   .action-preview, .sp-lb-close {
     gap: .55rem;
     padding: 0;
+    border: 0;
+    background: transparent;
     color: var(--action-text);
     border-radius: 6px;
+    cursor: pointer;
     .action-mark {
       width: 34px;
       height: 34px;
       background: color-mix(in srgb, currentColor 7%, transparent);
-      box-shadow: inset 0 0 0 1px var(--sp-rule);
+      box-shadow: inset 0 0 0 1px var(--sp-rule, var(--rule-strong));
     }
   }
   .sp-lb-close {

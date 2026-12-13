@@ -1,4 +1,4 @@
-// 正文只占中间一列。公式、三线表和实验直接使用剩余的可用宽度。
+// 正文、独立公式、三线表与文内实验统一对齐同一版心宽度；实验仍可通过「专注展开」弹窗使用宽屏空间。
 html.rd-page {
   --content-width: 704px;
   --rd-edge: clamp(16px, 1.55vw, 30px);
@@ -44,19 +44,17 @@ html.rd-page {
   }
 
   .vp-page [vp-content]:not(.custom) {
-    max-width: 1160px;
+    max-width: var(--content-width);
+    margin-inline: auto;
     padding-inline: 0;
     font: 400 18px/1.84 var(--font-reading);
     color: var(--ink-2);
 
     #markdown-content > * {
       box-sizing: border-box;
-      max-width: var(--content-width);
+      max-width: 100%;
       margin-inline: auto;
     }
-    #markdown-content > .katex-block { max-width: 960px; }
-    #markdown-content > table { max-width: min(100%, 1080px); }
-    #markdown-content > .rd-lab { max-width: 100%; }
 
     .katex-display, table {
       overflow: auto hidden;
@@ -87,7 +85,9 @@ html.rd-page {
     table {
       display: block;
       width: fit-content;
+      max-width: 100%;
       margin-block: 1.4em;
+      margin-inline: auto;
       border-collapse: collapse;
       font-size: .89em;
       tr, td, th { border: 0; }
