@@ -1,6 +1,7 @@
-// 正文、独立公式、三线表与文内实验统一对齐同一版心宽度；实验仍可通过「专注展开」弹窗使用宽屏空间。
+// 正文保持 704px 黄金行宽；表格、独立公式与文内实验允许适度外扩至固定上限 820px（左右各约 +58px），收起侧栏也不无限拉宽、不碰旁注。
 html.rd-page {
   --content-width: 704px;
+  --rd-wide: 820px;
   --rd-edge: clamp(16px, 1.55vw, 30px);
   --rd-rail: clamp(204px, 16.5vw, 256px);
   --rd-gap: clamp(18px, 1.8vw, 32px);
@@ -44,7 +45,7 @@ html.rd-page {
   }
 
   .vp-page [vp-content]:not(.custom) {
-    max-width: var(--content-width);
+    max-width: var(--rd-wide);
     margin-inline: auto;
     padding-inline: 0;
     font: 400 18px/1.84 var(--font-reading);
@@ -52,8 +53,11 @@ html.rd-page {
 
     #markdown-content > * {
       box-sizing: border-box;
-      max-width: 100%;
+      max-width: var(--content-width);
       margin-inline: auto;
+    }
+    #markdown-content > :is(table, .katex-block, .rd-lab) {
+      max-width: min(100%, var(--rd-wide));
     }
 
     .katex-display, table {

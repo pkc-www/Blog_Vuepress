@@ -276,7 +276,7 @@ test("宽屏旁注卡片与右侧此页内容目录纵轴精确对齐，不偏�
   expect(metrics.maxRightDiff).toBeLessThanOrEqual(2);
   expect(metrics.gapBelowToc).toBeGreaterThanOrEqual(12);
 
-  // 表格与独立公式边界严格对齐正文版心（含收起左侧栏后也不外扩撞到旁注）
+  // 表格与独立公式保持固定上限 820px（适度宽于 704px 正文、收起侧栏也不再无限拉宽且不撞旁注）
   const checkBounds = () => page.evaluate(() => {
     const content = document.querySelector("[vp-content]").getBoundingClientRect();
     const blocks = [...document.querySelectorAll("#markdown-content > table, #markdown-content > .katex-block")];
@@ -284,6 +284,7 @@ test("宽屏旁注卡片与右侧此页内容目录纵轴精确对齐，不偏�
     return {
       contentWidth: Math.round(content.width),
       blockCount: blocks.length,
+      maxBlockWidth: Math.round(Math.max(0, ...blocks.map((el) => el.getBoundingClientRect().width))),
       maxLeftOverflow: Math.max(0, ...blocks.map((el) => content.left - el.getBoundingClientRect().left)),
       maxRightOverflow: Math.max(0, ...blocks.map((el) => el.getBoundingClientRect().right - content.right)),
       gapToTocRail: Math.round(tocRail.left - content.right),
@@ -291,19 +292,21 @@ test("宽屏旁注卡片与右侧此页内容目录纵轴精确对齐，不偏�
   });
   const openBounds = await checkBounds();
   expect(openBounds.blockCount).toBeGreaterThan(0);
-  expect(openBounds.contentWidth).toBeLessThanOrEqual(705);
+  expect(openBounds.contentWidth).toBeLessThanOrEqual(821);
+  expect(openBounds.maxBlockWidth).toBeLessThanOrEqual(821);
   expect(openBounds.maxLeftOverflow).toBeLessThanOrEqual(1);
   expect(openBounds.maxRightOverflow).toBeLessThanOrEqual(1);
-  expect(openBounds.gapToTocRail).toBeGreaterThan(16);
+  expect(openBounds.gapToTocRail).toBeGreaterThan(20);
 
   await page.locator(".rd-sb-toggle").click();
   await expect(page.locator(".vp-sidebar")).toBeHidden();
   await page.waitForTimeout(150);
   const collapsedBounds = await checkBounds();
-  expect(collapsedBounds.contentWidth).toBeLessThanOrEqual(705);
+  expect(collapsedBounds.contentWidth).toBe(openBounds.contentWidth);
+  expect(collapsedBounds.maxBlockWidth).toBeLessThanOrEqual(821);
   expect(collapsedBounds.maxLeftOverflow).toBeLessThanOrEqual(1);
   expect(collapsedBounds.maxRightOverflow).toBeLessThanOrEqual(1);
-  expect(collapsedBounds.gapToTocRail).toBeGreaterThan(16);
+  expect(collapsedBounds.gapToTocRail).toBeGreaterThan(20);
 });
 
 for (const width of [1363, 1440, 390]) {
