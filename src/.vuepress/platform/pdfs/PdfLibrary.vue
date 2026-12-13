@@ -52,7 +52,7 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
 </script>
 
 <template>
-  <section class="pdf-library" aria-label="课程 PDF 资料">
+  <section class="pdf-library" :class="{ 'is-reader': !!selected }" aria-label="课程 PDF 资料">
     <!-- 站内 PDF 阅读视图 -->
     <template v-if="selected">
       <div class="library-back">
@@ -220,6 +220,9 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
 .note-tool-page.pdf-library-page {
   --content-width: 76rem;
 }
+.note-tool-page.pdf-library-page:has(.pdf-library.is-reader) {
+  --content-width: 88rem;
+}
 .pdf-library-page .vp-page-title {
   display: none;
 }
@@ -235,6 +238,10 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
 
   &, * { box-sizing: border-box; }
   h1, h2, h3, p, ul, li, dl, dt, dd { margin: 0; padding: 0; border: 0; list-style: none; }
+
+  &.is-reader {
+    padding: clamp(12px, 1.6vw, 20px) 0 16px;
+  }
 }
 
 /* 顶部排印页头（与博文大全统一视觉节奏） */
@@ -619,6 +626,21 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
     height: 9px;
     border-radius: 2px;
     background: var(--doc-cloth);
+  }
+}
+
+.pdf-library.is-reader .library-back {
+  margin-bottom: 10px;
+}
+
+.pdf-library.is-reader .reader-heading {
+  gap: 12px 20px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+
+  h1 {
+    margin-top: 4px;
+    font-size: clamp(22px, 2.5vw, 30px);
   }
 }
 

@@ -37,7 +37,8 @@ onBeforeUnmount(() => themeObserver?.disconnect());
   --epdf-font: var(--font-ui, sans-serif);
   --epdf-radius: 8px;
   overflow: clip;
-  height: clamp(24rem, 73dvh, 63rem);
+  height: calc(100dvh - var(--navbar-height, 3.75rem) - 1.5rem);
+  min-height: 36rem;
   background: var(--bg-2);
   border: 1px solid var(--rule-strong);
   border-radius: 12px;
@@ -45,6 +46,9 @@ onBeforeUnmount(() => themeObserver?.disconnect());
 }
 .pdf-viewer { display: block; width: 100%; height: 100%; }
 @media (max-width: 645px) {
-  .pdf-reader { height: 70dvh; min-height: 21rem; }
+  .pdf-reader {
+    height: calc(100dvh - var(--navbar-height, 3.5rem) - 1rem);
+    min-height: 28rem;
+  }
 }
 </style>

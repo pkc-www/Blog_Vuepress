@@ -229,6 +229,8 @@ test("提示框内公式无黑色背景块、行内短公式无桌面滚动条�
   await page.locator(".pdf-row .pdf-open-btn").first().click();
   await expect(page.locator(".reader-heading h1")).toBeVisible();
   await expect(page.locator(".pdf-reader")).toBeVisible();
+  const readerBox = await page.locator(".pdf-reader").boundingBox();
+  expect(readerBox.height).toBeGreaterThanOrEqual(800);
 });
 
 test("宽屏旁注卡片与右侧此页内容目录纵轴精确对齐，不偏移且不撞栏", async ({ page }) => {
