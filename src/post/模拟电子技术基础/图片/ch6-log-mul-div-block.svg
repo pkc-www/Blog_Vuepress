@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 146" width="760.0" height="292.0">
+  
+  <rect width="380" height="146" fill="#ffffff"/>
+  <line x1="46.00" y1="40.00" x2="81.78" y2="40.00" stroke="#181a1f" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="88.00" y="23.00" width="64.00" height="34.00" rx="4" fill="#f8fafc" stroke="#181a1f" stroke-width="1.7"/>
+  <line x1="46.00" y1="106.00" x2="81.78" y2="106.00" stroke="#181a1f" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="88.00" y="89.00" width="64.00" height="34.00" rx="4" fill="#f8fafc" stroke="#181a1f" stroke-width="1.7"/>
+  <polyline points="152.00,40.00 174.00,40.00 174.00,64.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="174.00" y1="64.00" x2="193.97" y2="64.00" stroke="#181a1f" stroke-width="1.55" stroke-linecap="round"/>
+  <polyline points="152.00,106.00 174.00,106.00 174.00,82.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="174.00" y1="82.00" x2="193.97" y2="82.00" stroke="#181a1f" stroke-width="1.55" stroke-linecap="round"/>
+  <rect x="200.00" y="54.00" width="76.00" height="38.00" rx="4" fill="#f8fafc" stroke="#181a1f" stroke-width="1.7"/>
+  <line x1="276.00" y1="73.00" x2="299.77" y2="73.00" stroke="#181a1f" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="306.00" y="56.00" width="60.00" height="34.00" rx="4" fill="#f8fafc" stroke="#181a1f" stroke-width="1.7"/>
+  <text x="28.00" y="40.00" font-size="14" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">u</tspan><tspan dy="3.5" font-size="10.1" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">I1</tspan><tspan dy="-3.5" font-size="14">​</tspan></text>
+  <polygon points="86.00,40.00 79.50,42.73 79.50,37.27" fill="#181a1f"/>
+  <text x="120.00" y="40.00" font-size="13.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.4">对数</tspan></text>
+  <text x="28.00" y="106.00" font-size="14" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">u</tspan><tspan dy="3.5" font-size="10.1" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">I2</tspan><tspan dy="-3.5" font-size="14">​</tspan></text>
+  <polygon points="86.00,106.00 79.50,108.73 79.50,103.27" fill="#181a1f"/>
+  <text x="120.00" y="106.00" font-size="13.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.4">对数</tspan></text>
+  <polygon points="198.00,64.00 191.80,66.60 191.80,61.40" fill="#181a1f"/>
+  <polygon points="198.00,82.00 191.80,84.60 191.80,79.40" fill="#181a1f"/>
+  <text x="238.00" y="73.00" font-size="13.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.4">求和 </tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">/ </tspan><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.4">差</tspan></text>
+  <polygon points="304.00,73.00 297.50,75.73 297.50,70.27" fill="#181a1f"/>
+  <text x="336.00" y="73.00" font-size="13.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.4">指数</tspan></text>
+</svg>

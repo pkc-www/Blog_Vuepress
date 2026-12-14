@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 130" width="720.0" height="260.0">
+  
+  <rect width="360" height="130" fill="#ffffff"/>
+  <line x1="18.00" y1="40.00" x2="66.45" y2="40.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <circle cx="82.00" cy="40.00" r="10.50" fill="#ffffff" stroke="#181a1f" stroke-width="1.7"/>
+  <line x1="76.22" y1="40.00" x2="87.78" y2="40.00" stroke="#181a1f" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="82.00" y1="34.23" x2="82.00" y2="45.77" stroke="#181a1f" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="93.00" y1="40.00" x2="161.45" y2="40.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <rect x="166.00" y="22.00" width="68.00" height="36.00" rx="3" fill="#f8fafc" stroke="#181a1f" stroke-width="1.75"/>
+  <line x1="234.00" y1="40.00" x2="321.45" y2="40.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <rect x="166.00" y="80.00" width="68.00" height="36.00" rx="3" fill="#f8fafc" stroke="#181a1f" stroke-width="1.75"/>
+  <polyline points="280.00,40.00 280.00,98.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="280.00" y1="98.00" x2="238.55" y2="98.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <polyline points="166.00,98.00 82.00,98.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="82.00" y1="98.00" x2="82.00" y2="55.55" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <polygon points="71.00,40.00 64.00,42.94 64.00,37.06" fill="#181a1f"/>
+  <text x="44.00" y="25.00" font-size="14.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">Ẋ</tspan><tspan dy="3.6" font-size="10.4" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">i</tspan><tspan dy="-3.6" font-size="14.5">​</tspan></text>
+  <text x="65.50" y="32.00" font-size="12" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan></text>
+  <text x="72.00" y="58.50" font-size="12" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">−</tspan></text>
+  <polygon points="166.00,40.00 159.00,42.94 159.00,37.06" fill="#181a1f"/>
+  <text x="128.00" y="25.00" font-size="14.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">Ẋ</tspan><tspan dy="3.6" font-size="10.4" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">i</tspan><tspan dy="-3.6" font-size="14.5">​</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">'</tspan></text>
+  <text x="200.00" y="40.00" font-size="15.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">Ȧ</tspan></text>
+  <polygon points="326.00,40.00 319.00,42.94 319.00,37.06" fill="#181a1f"/>
+  <circle cx="280.00" cy="40.00" r="2.60" fill="#181a1f"/>
+  <text x="334.00" y="40.00" font-size="14.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">Ẋ</tspan><tspan dy="3.6" font-size="10.4" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">o</tspan><tspan dy="-3.6" font-size="14.5">​</tspan></text>
+  <text x="200.00" y="98.00" font-size="15.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">Ḟ</tspan></text>
+  <polygon points="234.00,98.00 241.00,95.06 241.00,100.94" fill="#181a1f"/>
+  <polygon points="82.00,51.00 84.94,58.00 79.06,58.00" fill="#181a1f"/>
+  <text x="100.00" y="71.00" font-size="14.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">Ẋ</tspan><tspan dy="3.6" font-size="10.4" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">f</tspan><tspan dy="-3.6" font-size="14.5">​</tspan></text>
+</svg>

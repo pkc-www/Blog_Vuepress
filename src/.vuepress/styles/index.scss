@@ -454,6 +454,8 @@ $prose: ":where(.theme-container:not(.post-index-page, .labs-index-page, .anno-r
   img,
   figure img {
     display: block;
+    max-width: 100%;
+    height: auto;
     margin: 16px auto !important;
     border-radius: 6px;
   }
@@ -486,9 +488,9 @@ html:not([data-theme="dark"]) [vp-content] p:has(> img:only-child) {
 /* =========================================
    4. 深色模式 - 智能反色与 Hover 恢复
    ========================================= */
-/* [深色模式下] + [非SVG] + [非头像] + [非书封与实景图] 的图片 */
-html.dark [vp-content] img:not([src$=".svg"]):not([src*="ava"]):not(.avatar):not(.sp-cover-art):not(.sp-scene-photo),
-[data-theme="dark"] [vp-content] img:not([src$=".svg"]):not([src*="ava"]):not(.avatar):not(.sp-cover-art):not(.sp-scene-photo) {
+/* [深色模式下] + [非历史暗底drawio SVG] + [非头像] + [非书封与实景图] 的图片（含白底矢量 SVG） */
+html.dark [vp-content] img:not([src*="drawio"]):not([src*="ava"]):not(.avatar):not(.sp-cover-art):not(.sp-scene-photo),
+[data-theme="dark"] [vp-content] img:not([src*="drawio"]):not([src*="ava"]):not(.avatar):not(.sp-cover-art):not(.sp-scene-photo) {
   filter: invert(1) hue-rotate(180deg) !important; /* 使用 invert(1) 彻底消除灰底和褪色边框 */
   mix-blend-mode: screen !important; /* screen 混合模式更干净，消除底色更平滑 */
   box-shadow: none !important; /* 消除暗色阴影被反相后产生的白色褪色感光晕 */
@@ -498,8 +500,8 @@ html.dark [vp-content] img:not([src$=".svg"]):not([src*="ava"]):not(.avatar):not
 }
 
 /* hover 必须包含同样的 :not 条件，确保优先级胜出 */
-html.dark [vp-content] img:not([src$=".svg"]):not([src*="ava"]):not(.avatar):not(.sp-cover-art):not(.sp-scene-photo):hover,
-[data-theme="dark"] [vp-content] img:not([src$=".svg"]):not([src*="ava"]):not(.avatar):not(.sp-cover-art):not(.sp-scene-photo):hover {
+html.dark [vp-content] img:not([src*="drawio"]):not([src*="ava"]):not(.avatar):not(.sp-cover-art):not(.sp-scene-photo):hover,
+[data-theme="dark"] [vp-content] img:not([src*="drawio"]):not([src*="ava"]):not(.avatar):not(.sp-cover-art):not(.sp-scene-photo):hover {
   filter: none !important; /* 强制清除滤镜 */
   mix-blend-mode: normal !important; /* 强制恢复正常混合模式 */
   box-shadow: 0 8px 24px rgb(0 0 0 / 60%) !important; /* 深色阴影突出原图质感 */
@@ -545,9 +547,9 @@ img.avatar {
 }
 
 /* =========================================
-   6. 浅色模式 - SVG 反色处理
+   6. 浅色模式 - 历史暗底 draw.io SVG 反色处理
    ========================================= */
-html:not([data-theme="dark"]) [vp-content] img[src$=".svg"] {
+html:not([data-theme="dark"]) [vp-content] img[src*="drawio"][src$=".svg"] {
   filter: invert(1) hue-rotate(180deg) !important;
 }
 

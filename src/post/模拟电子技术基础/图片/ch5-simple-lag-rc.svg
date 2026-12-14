@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 148" width="520.0" height="296.0">
+  
+  <rect width="260" height="148" fill="#ffffff"/>
+  <rect x="104.00" y="18.00" width="126.00" height="114.00" rx="3" fill="none" stroke="#5c6472" stroke-width="1.35" stroke-dasharray="5,4"/>
+  <line x1="32.00" y1="36.00" x2="194.00" y2="36.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="32.00" y1="114.00" x2="194.00" y2="114.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="74.00" y1="36.00" x2="74.00" y2="71.75" stroke="#1d4ed8" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="74.00" y1="78.25" x2="74.00" y2="114.00" stroke="#1d4ed8" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="85.00" y1="71.75" x2="63.00" y2="71.75" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="85.00" y1="78.25" x2="63.00" y2="78.25" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="128.00" y1="36.00" x2="128.00" y2="59.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="128.00" y1="91.00" x2="128.00" y2="114.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="-16.00" y="-5.25" width="32.00" height="10.50" fill="#ffffff" stroke="#181a1f" stroke-width="1.7" transform="translate(128.00,75.00) rotate(90.00)"/>
+  <line x1="194.00" y1="36.00" x2="194.00" y2="71.75" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="194.00" y1="78.25" x2="194.00" y2="114.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="205.00" y1="71.75" x2="183.00" y2="71.75" stroke="#181a1f" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="205.00" y1="78.25" x2="183.00" y2="78.25" stroke="#181a1f" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="32.00" cy="36.00" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="32.00" cy="114.00" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="74.00" cy="36.00" r="2.60" fill="#181a1f"/>
+  <circle cx="74.00" cy="114.00" r="2.60" fill="#181a1f"/>
+  <circle cx="128.00" cy="36.00" r="2.60" fill="#181a1f"/>
+  <circle cx="128.00" cy="114.00" r="2.60" fill="#181a1f"/>
+  <text x="58.00" y="75.00" font-size="13.5" fill="#1d4ed8" text-anchor="end" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">C</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">'</tspan></text>
+  <text x="140.00" y="75.00" font-size="13.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan></text>
+  <text x="210.00" y="75.00" font-size="13.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">C</tspan></text>
+</svg>

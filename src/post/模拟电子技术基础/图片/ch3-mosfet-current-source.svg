@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" width="480.0" height="400.0">
+  
+  <rect width="240" height="200" fill="#ffffff"/>
+  <polyline points="108.00,92.00 122.00,92.00 122.00,70.00" fill="none" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="128.00" y1="68.00" x2="128.00" y2="76.00" stroke="#181a1f" stroke-width="2.05" stroke-linecap="round"/>
+  <line x1="128.00" y1="79.00" x2="128.00" y2="86.00" stroke="#181a1f" stroke-width="2.05" stroke-linecap="round"/>
+  <line x1="128.00" y1="89.00" x2="128.00" y2="97.00" stroke="#181a1f" stroke-width="2.05" stroke-linecap="round"/>
+  <polyline points="128.00,72.00 146.00,72.00 146.00,60.00" fill="none" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="128.00,93.00 146.00,93.00 146.00,104.00" fill="none" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="128.00,82.00 146.00,82.00 146.00,93.00" fill="none" stroke="#181a1f" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="139.00" y1="82.00" x2="133.40" y2="82.00" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="146.00" y1="26.00" x2="146.00" y2="60.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="162.00" y1="26.00" x2="162.00" y2="51.77" stroke="#181a1f" stroke-width="1.35" stroke-linecap="round"/>
+  <polyline points="108.00,92.00 78.00,92.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="78.00" y1="92.00" x2="78.00" y2="118.80" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="78.00" y1="125.20" x2="78.00" y2="152.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="89.00" y1="118.80" x2="67.00" y2="118.80" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="84.00" y1="125.20" x2="72.00" y2="125.20" stroke="#181a1f" stroke-width="2.6" stroke-linecap="round"/>
+  <polyline points="78.00,152.00 146.00,152.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="146.00" y1="104.00" x2="146.00" y2="178.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="146.00" cy="93.00" r="2.30" fill="#181a1f"/>
+  <polygon points="129.50,82.00 135.50,79.48 135.50,84.52" fill="#181a1f"/>
+  <circle cx="146.00" cy="26.00" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <polygon points="162.00,56.00 159.27,49.50 164.73,49.50" fill="#181a1f"/>
+  <text x="169.00" y="41.00" font-size="13.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">I</tspan><tspan dy="3.4" font-size="9.7" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">D</tspan><tspan dy="-3.4" font-size="13.5">​</tspan></text>
+  <text x="61.00" y="122.00" font-size="13.5" fill="#181a1f" text-anchor="end" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">V</tspan><tspan dy="3.4" font-size="9.7" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">GG</tspan><tspan dy="-3.4" font-size="13.5">​</tspan></text>
+  <circle cx="146.00" cy="152.00" r="2.60" fill="#181a1f"/>
+  <circle cx="146.00" cy="178.00" r="3.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <text x="154.00" y="178.00" font-size="13.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">−</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">V</tspan><tspan dy="3.4" font-size="9.7" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">SS</tspan><tspan dy="-3.4" font-size="13.5">​</tspan></text>
+</svg>

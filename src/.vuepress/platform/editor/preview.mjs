@@ -1,15 +1,19 @@
 import MarkdownIt from "markdown-it";
+import { imgSize } from "@mdit/plugin-img-size";
 import { tex } from "@mdit/plugin-tex";
 import katex from "katex";
 
-const md = new MarkdownIt({ html: false }).use(tex, {
+const md = new MarkdownIt({ html: false }).use(imgSize).use(tex, {
   render: (math, displayMode) => katex.renderToString(math, { displayMode, trust: false, throwOnError: false, strict: "ignore" }),
 });
 const escape = md.utils.escapeHtml;
 md.renderer.rules.image = (tokens, i, options, env) => {
   const image = tokens[i];
   const src = env.image?.(md.utils.unescapeAll(image.attrGet("src") ?? ""));
-  return src ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + escape(src) + '" alt="' + escape(image.content) + '">'
+  const w = image.attrGet("width");
+  const h = image.attrGet("height");
+  const dims = (w ? ' width="' + escape(w) + '"' : "") + (h ? ' height="' + escape(h) + '"' : "");
+  return src ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + escape(src) + '" alt="' + escape(image.content) + '"' + dims + '>'
     : '<span>〔图片 · ' + escape(image.content || "未载入") + '〕</span>';
 };
 // Links in the manuscript are text while editing. Clicking a paragraph opens its source.

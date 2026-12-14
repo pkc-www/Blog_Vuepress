@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 165" width="500.0" height="330.0">
+  
+  <rect width="250" height="165" fill="#ffffff"/>
+  <polyline points="26.00,26.00 144.00,26.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="26.00,138.00 144.00,138.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="82.00" y1="26.00" x2="82.00" y2="78.75" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="82.00" y1="85.25" x2="82.00" y2="138.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="93.00" y1="78.75" x2="71.00" y2="78.75" stroke="#181a1f" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="93.00" y1="85.25" x2="71.00" y2="85.25" stroke="#181a1f" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="144.00" y1="26.00" x2="144.00" y2="46.20" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="144.00" y1="87.80" x2="144.00" y2="108.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M 144.00,46.20 A 5.20,5.20 0 0,1 144.00,56.60 A 5.20,5.20 0 0,1 144.00,67.00 A 5.20,5.20 0 0,1 144.00,77.40 A 5.20,5.20 0 0,1 144.00,87.80" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="144.00,108.00 144.00,138.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="182.00" y1="122.00" x2="155.90" y2="122.00" stroke="#5c6472" stroke-width="1.35" stroke-linecap="round"/>
+  <rect x="188.00" y="92.00" width="46.00" height="58.00" rx="2" fill="none" stroke="#5c6472" stroke-width="1.25" stroke-dasharray="4,3"/>
+  <line x1="206.00" y1="98.00" x2="206.00" y2="109.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="206.00" y1="133.00" x2="206.00" y2="144.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="-12.00" y="-4.25" width="24.00" height="8.50" fill="#ffffff" stroke="#181a1f" stroke-width="1.7" transform="translate(206.00,121.00) rotate(90.00)"/>
+  <circle cx="26.00" cy="26.00" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="26.00" cy="138.00" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="82.00" cy="26.00" r="2.60" fill="#181a1f"/>
+  <circle cx="82.00" cy="138.00" r="2.60" fill="#181a1f"/>
+  <text x="64.00" y="82.00" font-size="13.5" fill="#181a1f" text-anchor="end" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">C</tspan></text>
+  <text x="158.00" y="67.00" font-size="14" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">L</tspan></text>
+  <polygon points="152.00,122.00 158.00,119.48 158.00,124.52" fill="#5c6472"/>
+  <text x="217.00" y="121.00" font-size="13" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan></text>
+</svg>

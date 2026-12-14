@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 128" width="920.0" height="256.0">
+  
+  <rect width="460" height="128" fill="#ffffff"/>
+  <line x1="16.00" y1="40.00" x2="66.45" y2="40.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="82.00" cy="40.00" r="10.50" fill="#ffffff" stroke="#181a1f" stroke-width="1.65"/>
+  <line x1="76.22" y1="40.00" x2="87.78" y2="40.00" stroke="#181a1f" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="82.00" y1="34.23" x2="82.00" y2="45.77" stroke="#181a1f" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="93.00" y1="40.00" x2="181.45" y2="40.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="186.00" y="22.00" width="128.00" height="36.00" rx="3" fill="#f8fafc" stroke="#181a1f" stroke-width="1.65"/>
+  <line x1="314.00" y1="40.00" x2="391.45" y2="40.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="206.00" y="81.00" width="94.00" height="34.00" rx="3" fill="#f8fafc" stroke="#181a1f" stroke-width="1.65"/>
+  <polyline points="358.00,40.00 358.00,98.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="358.00" y1="98.00" x2="304.55" y2="98.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <polyline points="206.00,98.00 82.00,98.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="82.00" y1="98.00" x2="82.00" y2="55.55" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <polygon points="71.00,40.00 64.00,42.94 64.00,37.06" fill="#181a1f"/>
+  <text x="44.00" y="25.00" font-size="13" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.0">输入量</tspan></text>
+  <polygon points="186.00,40.00 179.00,42.94 179.00,37.06" fill="#181a1f"/>
+  <text x="138.00" y="25.00" font-size="13" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.0">净输入量</tspan></text>
+  <text x="250.00" y="40.00" font-size="14" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.9">基本放大电路</tspan></text>
+  <polygon points="396.00,40.00 389.00,42.94 389.00,37.06" fill="#181a1f"/>
+  <circle cx="358.00" cy="40.00" r="2.60" fill="#181a1f"/>
+  <text x="404.00" y="40.00" font-size="13.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.4">输出量</tspan></text>
+  <text x="253.00" y="98.00" font-size="14" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.9">反馈网络</tspan></text>
+  <polygon points="300.00,98.00 307.00,95.06 307.00,100.94" fill="#181a1f"/>
+  <polygon points="82.00,51.00 84.94,58.00 79.06,58.00" fill="#181a1f"/>
+  <text x="144.00" y="84.00" font-size="13" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.0">反馈量</tspan></text>
+</svg>

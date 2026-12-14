@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 156" width="1080.0" height="312.0">
+  
+  <rect width="540" height="156" fill="#ffffff"/>
+  <line x1="48.00" y1="41.00" x2="48.00" y2="71.00" stroke="#181a1f" stroke-width="2.25" stroke-linecap="round"/>
+  <polyline points="48.00,47.00 66.00,47.00 66.00,33.00" fill="none" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="48.00,65.00 66.00,65.00 66.00,79.00" fill="none" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="28.00" y1="65.00" x2="48.00" y2="65.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <line x1="35.00" y1="65.00" x2="42.57" y2="65.00" stroke="#181a1f" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="108.00" y1="67.00" x2="108.00" y2="97.00" stroke="#181a1f" stroke-width="2.25" stroke-linecap="round"/>
+  <polyline points="108.00,73.00 126.00,73.00 126.00,59.00" fill="none" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="108.00,91.00 126.00,91.00 126.00,105.00" fill="none" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="88.00" y1="91.00" x2="108.00" y2="91.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <line x1="95.00" y1="91.00" x2="102.58" y2="91.00" stroke="#181a1f" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="20.00" y1="65.00" x2="28.00" y2="65.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <polyline points="66.00,33.00 126.00,33.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="126.00" y1="59.00" x2="126.00" y2="18.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <polyline points="66.00,79.00 66.00,91.00 88.00,91.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="126.00" y1="105.00" x2="126.00" y2="128.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <line x1="62.00" y1="102.00" x2="88.62" y2="102.00" stroke="#b91c1c" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="86.00" y1="114.00" x2="64.81" y2="126.36" stroke="#b91c1c" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="114.00" y1="106.00" x2="114.00" y2="120.88" stroke="#181a1f" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="148.50" y1="58.50" x2="167.50" y2="77.50" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="167.50" y1="58.50" x2="148.50" y2="77.50" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="292.00" y1="56.00" x2="308.00" y2="56.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <line x1="308.00" y1="43.00" x2="308.00" y2="69.00" stroke="#181a1f" stroke-width="2.35" stroke-linecap="round"/>
+  <line x1="308.00" y1="51.00" x2="326.00" y2="41.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <line x1="326.00" y1="41.00" x2="326.00" y2="34.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <line x1="308.00" y1="61.00" x2="326.00" y2="71.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <line x1="326.00" y1="71.00" x2="326.00" y2="78.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <line x1="317.52" y1="66.29" x2="318.78" y2="66.99" stroke="#181a1f" stroke-width="1.2" stroke-linecap="round"/>
+  <polyline points="356.00,88.00 370.00,88.00 370.00,66.00" fill="none" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="376.00" y1="64.00" x2="376.00" y2="72.00" stroke="#181a1f" stroke-width="2.05" stroke-linecap="round"/>
+  <line x1="376.00" y1="75.00" x2="376.00" y2="82.00" stroke="#181a1f" stroke-width="2.05" stroke-linecap="round"/>
+  <line x1="376.00" y1="85.00" x2="376.00" y2="93.00" stroke="#181a1f" stroke-width="2.05" stroke-linecap="round"/>
+  <polyline points="376.00,68.00 394.00,68.00 394.00,56.00" fill="none" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="376.00,89.00 394.00,89.00 394.00,100.00" fill="none" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="376.00,78.00 394.00,78.00 394.00,89.00" fill="none" stroke="#181a1f" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="387.00" y1="78.00" x2="381.40" y2="78.00" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="284.00" y1="56.00" x2="292.00" y2="56.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <polyline points="326.00,34.00 394.00,34.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="394.00" y1="56.00" x2="394.00" y2="18.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <polyline points="326.00,78.00 326.00,88.00 356.00,88.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="394.00" y1="100.00" x2="394.00" y2="128.00" stroke="#181a1f" stroke-width="1.75" stroke-linecap="round"/>
+  <line x1="320.00" y1="100.00" x2="350.62" y2="100.00" stroke="#b91c1c" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="356.00" y1="112.00" x2="338.54" y2="125.97" stroke="#b91c1c" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="382.00" y1="106.00" x2="382.00" y2="120.88" stroke="#181a1f" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="414.50" y1="58.50" x2="433.50" y2="77.50" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="433.50" y1="58.50" x2="414.50" y2="77.50" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="46.80,65.00 40.30,67.73 40.30,62.27" fill="#181a1f"/>
+  <polygon points="106.80,91.00 100.30,93.73 100.30,88.27" fill="#181a1f"/>
+  <circle cx="20.00" cy="65.00" r="2.90" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="126.00" cy="33.00" r="2.60" fill="#181a1f"/>
+  <circle cx="126.00" cy="18.00" r="2.90" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="126.00" cy="128.00" r="2.90" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <polygon points="92.00,102.00 86.80,104.18 86.80,99.82" fill="#b91c1c"/>
+  <polygon points="62.00,128.00 65.26,123.67 67.38,127.29" fill="#b91c1c"/>
+  <text x="58.00" y="132.00" font-size="12" fill="#b91c1c" text-anchor="end" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal"> = ∞</tspan></text>
+  <polygon points="114.00,124.00 111.98,119.20 116.02,119.20" fill="#181a1f"/>
+  <text x="180.00" y="48.00" font-size="12.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="11.5">第二个管子</tspan></text>
+  <text x="180.00" y="70.00" font-size="12.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">g</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">-</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">s</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal"> </tspan><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="11.5">阻断</tspan></text>
+  <text x="180.00" y="92.00" font-size="12.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="11.5">了通路</tspan></text>
+  <polygon points="322.76,69.20 315.21,68.37 318.07,63.23" fill="#181a1f"/>
+  <circle cx="394.00" cy="89.00" r="2.30" fill="#181a1f"/>
+  <polygon points="377.50,78.00 383.50,75.48 383.50,80.52" fill="#181a1f"/>
+  <circle cx="284.00" cy="56.00" r="2.90" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="394.00" cy="34.00" r="2.60" fill="#181a1f"/>
+  <circle cx="394.00" cy="18.00" r="2.90" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="394.00" cy="128.00" r="2.90" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <polygon points="354.00,100.00 348.80,102.18 348.80,97.82" fill="#b91c1c"/>
+  <polygon points="336.00,128.00 338.59,123.24 341.22,126.52" fill="#b91c1c"/>
+  <text x="332.00" y="132.00" font-size="12" fill="#b91c1c" text-anchor="end" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal"> = +∞</tspan></text>
+  <polygon points="382.00,124.00 379.98,119.20 384.02,119.20" fill="#181a1f"/>
+  <text x="446.00" y="48.00" font-size="12.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="11.5">第二个管子</tspan></text>
+  <text x="446.00" y="70.00" font-size="12.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">g</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">-</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">s</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal"> </tspan><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="11.5">阻断</tspan></text>
+  <text x="446.00" y="92.00" font-size="12.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="11.5">了通路</tspan></text>
+</svg>

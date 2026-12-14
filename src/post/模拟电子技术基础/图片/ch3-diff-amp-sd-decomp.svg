@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="1400.0" height="520.0">
+  
+  <rect width="700" height="260" fill="#ffffff"/>
+  <line x1="78.00" y1="122.00" x2="94.00" y2="122.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="94.00" y1="109.00" x2="94.00" y2="135.00" stroke="#181a1f" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="94.00" y1="117.00" x2="112.00" y2="107.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="112.00" y1="107.00" x2="112.00" y2="100.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="94.00" y1="127.00" x2="112.00" y2="137.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="112.00" y1="137.00" x2="112.00" y2="144.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="103.52" y1="132.29" x2="104.78" y2="132.99" stroke="#181a1f" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="230.00" y1="122.00" x2="214.00" y2="122.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="214.00" y1="109.00" x2="214.00" y2="135.00" stroke="#181a1f" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="214.00" y1="117.00" x2="196.00" y2="107.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="196.00" y1="107.00" x2="196.00" y2="100.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="214.00" y1="127.00" x2="196.00" y2="137.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="196.00" y1="137.00" x2="196.00" y2="144.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="204.48" y1="132.29" x2="203.22" y2="132.99" stroke="#181a1f" stroke-width="1.2" stroke-linecap="round"/>
+  <polyline points="112.00,24.00 232.00,24.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="112.00" y1="24.00" x2="112.00" y2="44.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="112.00" y1="70.00" x2="112.00" y2="90.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="-13.00" y="-5.50" width="26.00" height="11.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.7" transform="translate(112.00,57.00) rotate(90.00)"/>
+  <line x1="112.00" y1="90.00" x2="112.00" y2="100.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="196.00" y1="24.00" x2="196.00" y2="44.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="196.00" y1="70.00" x2="196.00" y2="90.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="-13.00" y="-5.50" width="26.00" height="11.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.7" transform="translate(196.00,57.00) rotate(90.00)"/>
+  <line x1="196.00" y1="90.00" x2="196.00" y2="100.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="36.00" y1="122.00" x2="45.00" y2="122.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="69.00" y1="122.00" x2="78.00" y2="122.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="-12.00" y="-5.50" width="24.00" height="11.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.7" transform="translate(57.00,122.00) rotate(0.00)"/>
+  <line x1="230.00" y1="122.00" x2="239.00" y2="122.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="263.00" y1="122.00" x2="272.00" y2="122.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="-12.00" y="-5.50" width="24.00" height="11.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.7" transform="translate(251.00,122.00) rotate(0.00)"/>
+  <line x1="112.00" y1="90.00" x2="130.00" y2="90.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="196.00" y1="90.00" x2="178.00" y2="90.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="130.00" y1="90.00" x2="142.00" y2="90.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="166.00" y1="90.00" x2="178.00" y2="90.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="-12.00" y="-4.50" width="24.00" height="9.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.7" transform="translate(154.00,90.00) rotate(0.00)"/>
+  <line x1="112.00" y1="144.00" x2="112.00" y2="148.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="196.00" y1="144.00" x2="196.00" y2="148.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="112.00" y1="148.00" x2="196.00" y2="148.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="154.00" y1="148.00" x2="154.00" y2="165.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="154.00" y1="191.00" x2="154.00" y2="208.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="-13.00" y="-5.50" width="26.00" height="11.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.7" transform="translate(154.00,178.00) rotate(90.00)"/>
+  <line x1="36.00" y1="122.00" x2="36.00" y2="165.50" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="36.00" y1="184.50" x2="36.00" y2="228.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="36.00" cy="175.00" r="9.50" fill="#ffffff" stroke="#181a1f" stroke-width="1.7"/>
+  <line x1="36.00" y1="165.50" x2="36.00" y2="184.50" stroke="#181a1f" stroke-width="1.4" stroke-linecap="round"/>
+  <polyline points="36.00,228.00 272.00,228.00 272.00,122.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="36.00" y1="228.00" x2="36.00" y2="238.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="26.00" y1="238.00" x2="46.00" y2="238.00" stroke="#181a1f" stroke-width="2.1" stroke-linecap="round"/>
+  <line x1="290.00" y1="134.60" x2="332.75" y2="134.60" stroke="#181a1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="290.00" y1="129.40" x2="332.75" y2="129.40" stroke="#181a1f" stroke-width="1.4" stroke-linecap="round"/>
+  <polyline points="330.50,137.80 338.00,132.00 330.50,126.20" fill="none" stroke="#181a1f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="432.00" y1="122.00" x2="448.00" y2="122.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="448.00" y1="109.00" x2="448.00" y2="135.00" stroke="#181a1f" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="448.00" y1="117.00" x2="466.00" y2="107.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="466.00" y1="107.00" x2="466.00" y2="100.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="448.00" y1="127.00" x2="466.00" y2="137.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="466.00" y1="137.00" x2="466.00" y2="144.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="457.52" y1="132.29" x2="458.78" y2="132.99" stroke="#181a1f" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="584.00" y1="122.00" x2="568.00" y2="122.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="568.00" y1="109.00" x2="568.00" y2="135.00" stroke="#181a1f" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="568.00" y1="117.00" x2="550.00" y2="107.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="550.00" y1="107.00" x2="550.00" y2="100.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="568.00" y1="127.00" x2="550.00" y2="137.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="550.00" y1="137.00" x2="550.00" y2="144.00" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="558.48" y1="132.29" x2="557.22" y2="132.99" stroke="#181a1f" stroke-width="1.2" stroke-linecap="round"/>
+  <polyline points="466.00,24.00 586.00,24.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="466.00" y1="24.00" x2="466.00" y2="44.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="466.00" y1="70.00" x2="466.00" y2="90.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="-13.00" y="-5.50" width="26.00" height="11.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.7" transform="translate(466.00,57.00) rotate(90.00)"/>
+  <line x1="466.00" y1="90.00" x2="466.00" y2="100.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="550.00" y1="24.00" x2="550.00" y2="44.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="550.00" y1="70.00" x2="550.00" y2="90.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="-13.00" y="-5.50" width="26.00" height="11.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.7" transform="translate(550.00,57.00) rotate(90.00)"/>
+  <line x1="550.00" y1="90.00" x2="550.00" y2="100.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="390.00" y1="122.00" x2="399.00" y2="122.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="423.00" y1="122.00" x2="432.00" y2="122.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="-12.00" y="-5.50" width="24.00" height="11.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.7" transform="translate(411.00,122.00) rotate(0.00)"/>
+  <line x1="584.00" y1="122.00" x2="593.00" y2="122.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="617.00" y1="122.00" x2="626.00" y2="122.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="-12.00" y="-5.50" width="24.00" height="11.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.7" transform="translate(605.00,122.00) rotate(0.00)"/>
+  <line x1="466.00" y1="90.00" x2="484.00" y2="90.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="550.00" y1="90.00" x2="532.00" y2="90.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="484.00" y1="90.00" x2="496.00" y2="90.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="520.00" y1="90.00" x2="532.00" y2="90.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="-12.00" y="-4.50" width="24.00" height="9.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.7" transform="translate(508.00,90.00) rotate(0.00)"/>
+  <line x1="466.00" y1="144.00" x2="466.00" y2="148.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="550.00" y1="144.00" x2="550.00" y2="148.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="466.00" y1="148.00" x2="550.00" y2="148.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="508.00" y1="148.00" x2="508.00" y2="165.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="508.00" y1="191.00" x2="508.00" y2="208.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="-13.00" y="-5.50" width="26.00" height="11.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.7" transform="translate(508.00,178.00) rotate(90.00)"/>
+  <line x1="390.00" y1="122.00" x2="390.00" y2="141.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="390.00" y1="159.00" x2="390.00" y2="178.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="390.00" cy="150.00" r="9.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <line x1="390.00" y1="141.00" x2="390.00" y2="159.00" stroke="#181a1f" stroke-width="1.35" stroke-linecap="round"/>
+  <line x1="406.00" y1="149.50" x2="418.00" y2="149.50" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="390.00" y1="178.00" x2="390.00" y2="197.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="390.00" y1="215.00" x2="390.00" y2="234.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="390.00" cy="206.00" r="9.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <line x1="390.00" y1="197.00" x2="390.00" y2="215.00" stroke="#181a1f" stroke-width="1.35" stroke-linecap="round"/>
+  <line x1="406.00" y1="205.50" x2="418.00" y2="205.50" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="390.00" y1="234.00" x2="390.00" y2="244.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="380.00" y1="244.00" x2="400.00" y2="244.00" stroke="#181a1f" stroke-width="2.1" stroke-linecap="round"/>
+  <line x1="626.00" y1="122.00" x2="626.00" y2="141.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="626.00" y1="159.00" x2="626.00" y2="178.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="626.00" cy="150.00" r="9.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <line x1="626.00" y1="141.00" x2="626.00" y2="159.00" stroke="#181a1f" stroke-width="1.35" stroke-linecap="round"/>
+  <line x1="642.00" y1="149.50" x2="654.00" y2="149.50" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="626.00" y1="178.00" x2="626.00" y2="197.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="626.00" y1="215.00" x2="626.00" y2="234.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="626.00" cy="206.00" r="9.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <line x1="626.00" y1="197.00" x2="626.00" y2="215.00" stroke="#181a1f" stroke-width="1.35" stroke-linecap="round"/>
+  <line x1="642.00" y1="205.50" x2="654.00" y2="205.50" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="626.00" y1="234.00" x2="626.00" y2="244.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="616.00" y1="244.00" x2="636.00" y2="244.00" stroke="#181a1f" stroke-width="2.1" stroke-linecap="round"/>
+  <polygon points="108.76,135.20 101.21,134.37 104.07,129.23" fill="#181a1f"/>
+  <text x="120.00" y="122.00" font-size="13.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">T</tspan><tspan dy="3.4" font-size="9.7" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">1</tspan><tspan dy="-3.4" font-size="13.5">​</tspan></text>
+  <polygon points="199.24,135.20 203.93,129.23 206.79,134.37" fill="#181a1f"/>
+  <text x="188.00" y="122.00" font-size="13.5" fill="#181a1f" text-anchor="end" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">T</tspan><tspan dy="3.4" font-size="9.7" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">2</tspan><tspan dy="-3.4" font-size="13.5">​</tspan></text>
+  <circle cx="196.00" cy="24.00" r="2.60" fill="#181a1f"/>
+  <circle cx="232.00" cy="24.00" r="3.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <text x="239.00" y="24.00" font-size="12.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">V</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">CC</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <text x="100.00" y="57.00" font-size="12.5" fill="#181a1f" text-anchor="end" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">c</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <text x="208.00" y="57.00" font-size="12.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">c</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <text x="57.00" y="110.00" font-size="12.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">b</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <text x="251.00" y="110.00" font-size="12.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">b</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <circle cx="36.00" cy="122.00" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="272.00" cy="122.00" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="112.00" cy="90.00" r="2.60" fill="#181a1f"/>
+  <circle cx="196.00" cy="90.00" r="2.60" fill="#181a1f"/>
+  <text x="154.00" y="102.00" font-size="12" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan><tspan dy="3.0" font-size="8.6" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">L</tspan><tspan dy="-3.0" font-size="12">​</tspan></text>
+  <circle cx="130.00" cy="90.00" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="178.00" cy="90.00" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <text x="130.00" y="76.00" font-size="12" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan></text>
+  <text x="178.00" y="76.00" font-size="12" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">−</tspan></text>
+  <text x="154.00" y="76.00" font-size="13" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">u</tspan><tspan dy="3.2" font-size="9.4" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">o</tspan><tspan dy="-3.2" font-size="13">​</tspan></text>
+  <circle cx="154.00" cy="148.00" r="2.60" fill="#181a1f"/>
+  <text x="166.00" y="178.00" font-size="12.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">e</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <circle cx="154.00" cy="208.00" r="3.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <text x="161.00" y="208.00" font-size="12.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">−</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">V</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">EE</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <text x="43.00" y="158.50" font-size="11.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan></text>
+  <text x="43.00" y="191.50" font-size="11.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">-</tspan></text>
+  <text x="52.00" y="175.00" font-size="12.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">u</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">I</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <circle cx="36.00" cy="228.00" r="2.60" fill="#181a1f"/>
+  <text x="314.00" y="119.00" font-size="12" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="11.0">人为分解</tspan></text>
+  <polygon points="462.76,135.20 455.21,134.37 458.07,129.23" fill="#181a1f"/>
+  <text x="474.00" y="122.00" font-size="13.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">T</tspan><tspan dy="3.4" font-size="9.7" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">1</tspan><tspan dy="-3.4" font-size="13.5">​</tspan></text>
+  <polygon points="553.24,135.20 557.93,129.23 560.79,134.37" fill="#181a1f"/>
+  <text x="542.00" y="122.00" font-size="13.5" fill="#181a1f" text-anchor="end" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">T</tspan><tspan dy="3.4" font-size="9.7" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">2</tspan><tspan dy="-3.4" font-size="13.5">​</tspan></text>
+  <circle cx="550.00" cy="24.00" r="2.60" fill="#181a1f"/>
+  <circle cx="586.00" cy="24.00" r="3.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <text x="593.00" y="24.00" font-size="12.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">V</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">CC</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <text x="454.00" y="57.00" font-size="12.5" fill="#181a1f" text-anchor="end" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">c</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <text x="562.00" y="57.00" font-size="12.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">c</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <text x="411.00" y="110.00" font-size="12.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">b</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <text x="605.00" y="110.00" font-size="12.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">b</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <circle cx="390.00" cy="122.00" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="626.00" cy="122.00" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="466.00" cy="90.00" r="2.60" fill="#181a1f"/>
+  <circle cx="550.00" cy="90.00" r="2.60" fill="#181a1f"/>
+  <text x="508.00" y="102.00" font-size="12" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan><tspan dy="3.0" font-size="8.6" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">L</tspan><tspan dy="-3.0" font-size="12">​</tspan></text>
+  <circle cx="484.00" cy="90.00" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="532.00" cy="90.00" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <text x="484.00" y="76.00" font-size="12" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan></text>
+  <text x="532.00" y="76.00" font-size="12" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">−</tspan></text>
+  <text x="508.00" y="76.00" font-size="13" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">u</tspan><tspan dy="3.2" font-size="9.4" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">o</tspan><tspan dy="-3.2" font-size="13">​</tspan></text>
+  <circle cx="508.00" cy="148.00" r="2.60" fill="#181a1f"/>
+  <text x="520.00" y="178.00" font-size="12.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">R</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">e</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <circle cx="508.00" cy="208.00" r="3.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <text x="515.00" y="208.00" font-size="12.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">−</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">V</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">EE</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <text x="380.00" y="137.00" font-size="11" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan></text>
+  <text x="380.00" y="164.00" font-size="11" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">−</tspan></text>
+  <text x="412.00" y="141.50" font-size="9.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">1</tspan></text>
+  <text x="412.00" y="158.50" font-size="9.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">2</tspan></text>
+  <text x="421.00" y="150.00" font-size="11.0" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">u</tspan><tspan dy="2.8" font-size="8.5" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">I</tspan><tspan dy="-2.8" font-size="11.0">​</tspan></text>
+  <text x="380.00" y="193.00" font-size="11" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan></text>
+  <text x="380.00" y="220.00" font-size="11" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">−</tspan></text>
+  <text x="412.00" y="197.50" font-size="9.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">1</tspan></text>
+  <text x="412.00" y="214.50" font-size="9.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">2</tspan></text>
+  <text x="421.00" y="206.00" font-size="11.0" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">u</tspan><tspan dy="2.8" font-size="8.5" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">I</tspan><tspan dy="-2.8" font-size="11.0">​</tspan></text>
+  <text x="616.00" y="137.00" font-size="11" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan></text>
+  <text x="616.00" y="164.00" font-size="11" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">−</tspan></text>
+  <text x="648.00" y="141.50" font-size="9.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">1</tspan></text>
+  <text x="648.00" y="158.50" font-size="9.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">2</tspan></text>
+  <text x="657.00" y="150.00" font-size="11.0" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">u</tspan><tspan dy="2.8" font-size="8.5" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">I</tspan><tspan dy="-2.8" font-size="11.0">​</tspan></text>
+  <text x="616.00" y="193.00" font-size="11" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">−</tspan></text>
+  <text x="616.00" y="220.00" font-size="11" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan></text>
+  <text x="648.00" y="197.50" font-size="9.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">1</tspan></text>
+  <text x="648.00" y="214.50" font-size="9.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">2</tspan></text>
+  <text x="657.00" y="206.00" font-size="11.0" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">u</tspan><tspan dy="2.8" font-size="8.5" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">I</tspan><tspan dy="-2.8" font-size="11.0">​</tspan></text>
+</svg>
