@@ -46,10 +46,10 @@ test("首页整屏封面保留、滚入顺次流进 2D A4 讲义队列、高对�
   await expect(page.locator("#courses")).toHaveClass(/is-entered/);
   await expect(page.locator("#courses")).toHaveClass(/is-settled/, { timeout: 3000 });
 
-  // 10 张常驻 2D A4 讲义单页，每张仅保留艺术画作与书名，无多余公式/SVG
+  // 11 张常驻 2D A4 讲义单页，每张仅保留艺术画作与书名，无多余公式/SVG
   const tabs = page.locator(".sp-desk-2d [role='tab']");
-  await expect(tabs).toHaveCount(10);
-  await expect(page.locator(".sp-desk-2d .cs-sheet img.sp-cover-art")).toHaveCount(10);
+  await expect(tabs).toHaveCount(11);
+  await expect(page.locator(".sp-desk-2d .cs-sheet img.sp-cover-art")).toHaveCount(11);
   await expect(page.locator(".cs-formula")).toHaveCount(0);
   await expect(page.locator(".cs-svg")).toHaveCount(0);
   await expect(page.locator(".sp-marquee-item.is-active .sp-mq-title")).toHaveText("信号与系统");
@@ -91,9 +91,9 @@ test("首页整屏封面保留、滚入顺次流进 2D A4 讲义队列、高对�
   // 视图记忆：切换紧凑目录刷新后保留
   await page.getByRole("button", { name: "目录", exact: true }).click();
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(page.locator(".shelf-directory li")).toHaveCount(10);
+  await expect(page.locator(".shelf-directory li")).toHaveCount(11);
   await page.getByRole("button", { name: "讲义", exact: true }).click();
-  await expect(tabs).toHaveCount(10);
+  await expect(tabs).toHaveCount(11);
 
   // 深色切换与工具菜单
   await page.locator(".edition-scheme").click();
@@ -111,12 +111,12 @@ test("博文大全开篇目录、A4 平面讲义叠合实景背景、紧凑索�
   // 去除傅里叶波小组件与 3D 书组件，全面替换为 2D A4 讲义单页
   await expect(page.locator(".pi-wave")).toHaveCount(0);
   await expect(page.locator(".sp-book-scene")).toHaveCount(0);
-  await expect(page.locator(".pi-slide .cs-sheet")).toHaveCount(10);
+  await expect(page.locator(".pi-slide .cs-sheet")).toHaveCount(11);
 
-  // 开篇快速目录 10 门 + 10 屏独立实景展陈
-  await expect(page.locator(".pi-qd-item")).toHaveCount(10);
-  await expect(page.locator(".pi-slide")).toHaveCount(10);
-  await expect(page.locator(".pi-pdfs a")).toHaveCount(5);
+  // 开篇快速目录 11 门 + 11 屏独立实景展陈
+  await expect(page.locator(".pi-qd-item")).toHaveCount(11);
+  await expect(page.locator(".pi-slide")).toHaveCount(11);
+  await expect(page.locator(".pi-pdfs a")).toHaveCount(6);
 
   // 滚动切换实景背景（同时验证仅挂载 <= 3 张轻量背景图）与右侧进度轨可点击跳转
   await page.locator(".pi-slide").nth(2).scrollIntoViewIfNeeded();
@@ -142,9 +142,9 @@ test("博文大全开篇目录、A4 平面讲义叠合实景背景、紧凑索�
 
   // 切换紧凑索引模式
   await page.getByRole("button", { name: "索引", exact: true }).click();
-  await expect(page.locator(".pi-grid .pi-card")).toHaveCount(10);
+  await expect(page.locator(".pi-grid .pi-card")).toHaveCount(11);
   await page.getByRole("button", { name: "展陈", exact: true }).click();
-  await expect(page.locator(".pi-slide")).toHaveCount(10);
+  await expect(page.locator(".pi-slide")).toHaveCount(11);
 
   // 学科筛选与章节搜索
   await page.getByRole("button", { name: "信号与控制" }).click();
@@ -224,8 +224,8 @@ test("提示框内公式无黑色背景块、行内短公式无桌面滚动条�
   // PDF 资料库页：显示统一排印标题、课程缩略封面与阅读器
   await goto(page, pages.pdfs);
   await expect(page.locator(".pdf-title")).toHaveText("PDF 资料库");
-  await expect(page.locator(".pdf-row")).toHaveCount(5);
-  await expect(page.locator(".pdf-thumb img.sp-cover-art")).toHaveCount(5);
+  await expect(page.locator(".pdf-row")).toHaveCount(6);
+  await expect(page.locator(".pdf-thumb img.sp-cover-art")).toHaveCount(6);
   await page.locator(".pdf-row .pdf-open-btn").first().click();
   await expect(page.locator(".reader-heading h1")).toBeVisible();
   await expect(page.locator(".pdf-reader")).toBeVisible();

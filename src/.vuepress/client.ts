@@ -2,6 +2,11 @@ import { defineClientConfig } from "vuepress/client";
 import { defineAsyncComponent } from "vue";
 import NoteActions from "./platform/catalog/NoteActions.vue";
 
+import AeBodeMillerLab from "./components/AeBodeMillerLab.vue";
+import AeFeedbackEstimatorLab from "./components/AeFeedbackEstimatorLab.vue";
+import AeOpAmpFilterLab from "./components/AeOpAmpFilterLab.vue";
+import AeQPointLoadLineLab from "./components/AeQPointLoadLineLab.vue";
+import AeSchmittWaveGenLab from "./components/AeSchmittWaveGenLab.vue";
 import AnnotationLayer from "./components/AnnotationLayer.vue";
 import AnnotationReview from "./components/AnnotationReview.vue";
 import ControlBodeNyquistLab from "./components/ControlBodeNyquistLab.vue";
@@ -66,6 +71,7 @@ export default defineClientConfig({
     app.component("BlogAssistant", defineAsyncComponent(() => import("./platform/assistant/BlogAssistant.vue")));
     app.component("PdfLibrary", defineAsyncComponent(() => import("./platform/pdfs/PdfLibrary.vue")));
     const experiments = {
+      AeQPointLoadLineLab, AeBodeMillerLab, AeFeedbackEstimatorLab, AeOpAmpFilterLab, AeSchmittWaveGenLab,
       ControlSecondOrderLab, ControlRootLocusLab, ControlBodeNyquistLab,
       DeKmapLab, DeCmosInverterLab, DeTimingPipelineLab, De555TimerLab, DeAdcDacLab,
       PeRectifierLab, PeDcDcLab, PePwmBridgeLab,

@@ -43,5 +43,14 @@
     "sha256": "a43272ba0c06e8684d224651539f4b6afbb726ef5fac9426e4fecb14dc40bc2d",
     "url": "https://pub-5be94524085442d89656ee8b8315442c.r2.dev/course-pdfs/digital-electronics.pdf",
     "bytes": 95597252
+  },
+  {
+    "id": "analog-electronics",
+    "course": "模拟电子技术基础",
+    "title": "模拟电子技术基础手写笔记",
+    "type": "handwritten",
+    "sha256": "be4a73d7b7b9c92cd23d95182476bd4d0a695fb955c8404d47733eecb0792891",
+    "url": "https://pub-5be94524085442d89656ee8b8315442c.r2.dev/course-pdfs/analog-electronics.pdf",
+    "bytes": 41091521
   }
 ]

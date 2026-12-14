@@ -48,6 +48,18 @@ export const courseEditions = {
     scene: "/assets/scenes/digital.jpg",
     sceneCaption: "多晶硅晶圆表面",
   },
+  模拟电子技术基础: {
+    en: "Analog Electronics",
+    cloth: "#523663",
+    foil: "#F3E6CA",
+    lightFoil: false,
+    stageLight: "#ECE7F0",
+    stageDark: "#19141E",
+    stageGold: "#E6C986",
+    cover: "/assets/covers/analog.jpg",
+    scene: "/assets/scenes/analog.jpg",
+    sceneCaption: "模拟示波器余辉与李萨如图形",
+  },
   电机学: {
     en: "Electric Machinery",
     cloth: "#1E5263",

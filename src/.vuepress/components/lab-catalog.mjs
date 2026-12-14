@@ -164,6 +164,46 @@ const catalog = [
     parameters: ["模拟输入 vI", "分辨率位数 n", "基准电压 VREF", "量化方式"],
     chapters: ["第8章-数模与模数转换器"],
   },
+  {
+    course: "模拟电子技术基础",
+    component: "AeQPointLoadLineLab",
+    title: "共射放大电路静态工作点与失真",
+    description: "调节偏置电阻、负载与输入幅值，联动观察交直流负载线、静态工作点 Q 及截止/饱和削波失真波形。",
+    parameters: ["电源电压 VCC", "偏置电阻 Rb", "集电极电阻 Rc", "负载电阻 RL", "放大系数 β"],
+    chapters: ["第2章-基本放大电路"],
+  },
+  {
+    course: "模拟电子技术基础",
+    component: "AeBodeMillerLab",
+    title: "单管放大电路波特图与密勒效应",
+    description: "改变耦合电容、跨导与集电结电容 Cb'c，直观对比密勒倍增前后上限截止频率 fH 与增益带宽积。",
+    parameters: ["等效内阻 Rs′", "跨导 gm", "交流负载 RL′", "耦合电容 C1", "集电结电容 Cb′c"],
+    chapters: ["第4章-放大电路的频率响应"],
+  },
+  {
+    course: "模拟电子技术基础",
+    component: "AeFeedbackEstimatorLab",
+    title: "负反馈组态变换与深度负反馈估算",
+    description: "切换电压/电流与串联/并联四种组态，观察输入输出电阻按 (1+AF) 变换、带宽展宽与 1/F 估算误差。",
+    parameters: ["反馈组态", "开环增益 A", "反馈系数 F", "开环电阻 Ri/Ro"],
+    chapters: ["第5章-放大电路中的反馈"],
+  },
+  {
+    course: "模拟电子技术基础",
+    component: "AeOpAmpFilterLab",
+    title: "二阶压控电压源有源滤波器",
+    description: "调节通带增益 Aup 与 RC 参数，观察巴特沃斯最平响应、Q 值谐振尖峰以及 Aup≥3 时的自激边界。",
+    parameters: ["通带增益 Aup", "滤波电阻 R", "滤波电容 C", "品质因数 Q"],
+    chapters: ["第6章-信号的运算和处理"],
+  },
+  {
+    course: "模拟电子技术基础",
+    component: "AeSchmittWaveGenLab",
+    title: "滞回比较器与非正弦波发生器",
+    description: "切换对称矩形波、三角波发生器与占空比可调模式，实时观察滞回窗口平移、RC 充放电与双踪输出波形。",
+    parameters: ["反馈电阻 R1/R2", "定时电阻 R", "定时电容 C", "偏置电压 UREF"],
+    chapters: ["第7章-波形的发生和信号的转换"],
+  },
 ];
 
 export const labs = catalog.map((lab, index) => ({
@@ -196,6 +236,7 @@ export const labSearchTerms = [...new Set([
   "整流", "桥式整流", "逆变", "直流变换器", "导通模式", "CCM", "DCM", "PWM", "电流纹波",
   "旋转磁场", "功角特性", "转矩特性", "异步电机", "电压调整率",
   "卡诺图", "静态 1 冒险", "CMOS", "VTC", "噪声容限", "静态时序分析", "STA", "流水线", "555 定时器", "多谐振荡器", "单稳态", "SAR", "ADC", "量化误差",
+  "静态工作点", "Q 点", "负载线", "截止失真", "饱和失真", "密勒效应", "负反馈", "深度负反馈", "有源滤波器", "压控电压源", "Sallen-Key", "滞回比较器", "矩形波", "三角波",
   ...labs.flatMap((lab) => [
     lab.course, lab.title, ...lab.title.split("与"), lab.description, ...lab.parameters,
     ...(lab.modes ?? []).map((mode) => mode.label),
