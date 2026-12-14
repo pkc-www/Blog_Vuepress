@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 152" width="680.0" height="304.0">
+  
+  <rect width="340" height="152" fill="#ffffff"/>
+  <polygon points="147.20,70.00 147.20,126.00 211.20,98.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="46.00" y1="84.56" x2="147.20" y2="84.56" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="118.00" y1="74.56" x2="134.97" y2="74.56" stroke="#1d4ed8" stroke-width="1.35" stroke-linecap="round"/>
+  <line x1="46.00" y1="111.44" x2="147.20" y2="111.44" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="118.00" y1="121.44" x2="134.97" y2="121.44" stroke="#1d4ed8" stroke-width="1.35" stroke-linecap="round"/>
+  <line x1="211.20" y1="98.00" x2="292.00" y2="98.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <rect x="152.00" y="15.00" width="68.00" height="30.00" rx="3" fill="#f8fafc" stroke="#181a1f" stroke-width="1.65"/>
+  <polyline points="110.00,84.56 110.00,30.00 152.00,30.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="220.00,30.00 262.00,30.00 262.00,98.00" fill="none" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="156.20" y="84.56" font-size="13.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle" font-weight="600"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">−</tspan></text>
+  <text x="156.20" y="111.44" font-size="13.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle" font-weight="600"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan></text>
+  <text x="178.00" y="98.00" font-size="15.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">A</tspan></text>
+  <circle cx="46.00" cy="84.56" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="110.00" cy="84.56" r="2.60" fill="#181a1f"/>
+  <text x="36.00" y="84.56" font-size="13.5" fill="#181a1f" text-anchor="end" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">u</tspan><tspan dy="3.4" font-size="9.7" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">N</tspan><tspan dy="-3.4" font-size="13.5">​</tspan></text>
+  <text x="99.00" y="72.56" font-size="12.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">N</tspan></text>
+  <polygon points="139.20,74.56 132.70,77.29 132.70,71.83" fill="#1d4ed8"/>
+  <text x="128.60" y="64.56" font-size="12.5" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">i</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">N</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <circle cx="46.00" cy="111.44" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <circle cx="110.00" cy="111.44" r="2.60" fill="#181a1f"/>
+  <text x="36.00" y="111.44" font-size="13.5" fill="#181a1f" text-anchor="end" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">u</tspan><tspan dy="3.4" font-size="9.7" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">P</tspan><tspan dy="-3.4" font-size="13.5">​</tspan></text>
+  <text x="99.00" y="124.44" font-size="12.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">P</tspan></text>
+  <polygon points="139.20,121.44 132.70,124.17 132.70,118.71" fill="#1d4ed8"/>
+  <text x="128.60" y="132.44" font-size="12.5" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">i</tspan><tspan dy="3.1" font-size="9.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">P</tspan><tspan dy="-3.1" font-size="12.5">​</tspan></text>
+  <circle cx="262.00" cy="98.00" r="2.60" fill="#181a1f"/>
+  <circle cx="292.00" cy="98.00" r="3.10" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <text x="302.00" y="98.00" font-size="13.5" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">u</tspan><tspan dy="3.4" font-size="9.7" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">O</tspan><tspan dy="-3.4" font-size="13.5">​</tspan></text>
+  <text x="186.00" y="30.00" font-size="13.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.4">反馈</tspan></text>
+</svg>

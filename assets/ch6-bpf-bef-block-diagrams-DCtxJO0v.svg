@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 218" width="920.0" height="436.0">
+  
+  <rect width="460" height="218" fill="#ffffff"/>
+  <line x1="128.00" y1="36.00" x2="158.10" y2="36.00" stroke="#181a1f" stroke-width="1.55" stroke-linecap="round"/>
+  <rect x="164.00" y="22.00" width="52.00" height="28.00" rx="3" fill="#f8fafc" stroke="#181a1f" stroke-width="1.7"/>
+  <line x1="216.00" y1="36.00" x2="246.10" y2="36.00" stroke="#181a1f" stroke-width="1.55" stroke-linecap="round"/>
+  <rect x="252.00" y="22.00" width="52.00" height="28.00" rx="3" fill="#f8fafc" stroke="#181a1f" stroke-width="1.7"/>
+  <line x1="304.00" y1="36.00" x2="334.10" y2="36.00" stroke="#181a1f" stroke-width="1.55" stroke-linecap="round"/>
+  <line x1="214.00" y1="80.00" x2="247.27" y2="80.00" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="214.00" y1="80.00" x2="214.00" y2="63.73" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <polyline points="215.50,67.08 232.00,67.08 239.92,78.50" fill="none" stroke="#1d4ed8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="376.00" y1="46.00" x2="413.27" y2="46.00" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="376.00" y1="46.00" x2="376.00" y2="26.73" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <polyline points="382.40,44.50 388.80,31.04 400.80,31.04 407.20,44.50" fill="none" stroke="#1d4ed8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="16.00" y1="100.00" x2="444.00" y2="100.00" stroke="#e2e8f0" stroke-width="1.0" stroke-linecap="round"/>
+  <line x1="128.00" y1="160.00" x2="144.00" y2="160.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="144.00" y1="134.00" x2="144.00" y2="186.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="144.00" y1="134.00" x2="158.23" y2="134.00" stroke="#181a1f" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="144.00" y1="186.00" x2="158.23" y2="186.00" stroke="#181a1f" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="164.00" y="120.00" width="52.00" height="28.00" rx="3" fill="#f8fafc" stroke="#181a1f" stroke-width="1.7"/>
+  <line x1="224.00" y1="143.00" x2="255.27" y2="143.00" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="224.00" y1="143.00" x2="224.00" y2="127.73" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <polyline points="225.50,130.76 241.00,130.76 248.48,141.50" fill="none" stroke="#1d4ed8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="164.00" y="172.00" width="52.00" height="28.00" rx="3" fill="#f8fafc" stroke="#181a1f" stroke-width="1.7"/>
+  <line x1="224.00" y1="195.00" x2="255.27" y2="195.00" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="224.00" y1="195.00" x2="224.00" y2="179.73" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <polyline points="232.16,193.50 238.96,182.76 251.88,182.76" fill="none" stroke="#1d4ed8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="266.00" y1="134.00" x2="278.00" y2="134.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="266.00" y1="186.00" x2="278.00" y2="186.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="278.00" y1="134.00" x2="278.00" y2="186.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="278.00" y1="160.00" x2="296.10" y2="160.00" stroke="#181a1f" stroke-width="1.55" stroke-linecap="round"/>
+  <rect x="302.00" y="145.00" width="50.00" height="30.00" rx="3" fill="#f8fafc" stroke="#181a1f" stroke-width="1.7"/>
+  <line x1="352.00" y1="160.00" x2="374.10" y2="160.00" stroke="#181a1f" stroke-width="1.55" stroke-linecap="round"/>
+  <line x1="412.00" y1="170.00" x2="447.27" y2="170.00" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="412.00" y1="170.00" x2="412.00" y2="150.73" stroke="#181a1f" stroke-width="1.1" stroke-linecap="round"/>
+  <polyline points="413.50,155.04 421.50,155.04 426.44,168.50 434.04,168.50 438.98,155.04 445.44,155.04" fill="none" stroke="#1d4ed8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="14.00" y="36.00" font-size="13" fill="#181a1f" text-anchor="start" dominant-baseline="middle" font-weight="600"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.0">带通 (</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">BPF</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">) :</tspan></text>
+  <text x="112.00" y="36.00" font-size="14" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">U̇</tspan><tspan dy="3.5" font-size="10.1" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">i</tspan><tspan dy="-3.5" font-size="14">​</tspan></text>
+  <polygon points="162.00,36.00 156.00,38.52 156.00,33.48" fill="#181a1f"/>
+  <text x="190.00" y="36.00" font-size="13" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">LPF</tspan></text>
+  <polygon points="250.00,36.00 244.00,38.52 244.00,33.48" fill="#181a1f"/>
+  <text x="278.00" y="36.00" font-size="13" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">HPF</tspan></text>
+  <polygon points="338.00,36.00 332.00,38.52 332.00,33.48" fill="#181a1f"/>
+  <text x="352.00" y="36.00" font-size="14" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">U̇</tspan><tspan dy="3.5" font-size="10.1" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">o</tspan><tspan dy="-3.5" font-size="14">​</tspan></text>
+  <polygon points="250.00,80.00 245.80,81.76 245.80,78.24" fill="#181a1f"/>
+  <polygon points="214.00,61.00 215.76,65.20 212.24,65.20" fill="#181a1f"/>
+  <polygon points="416.00,46.00 411.80,47.76 411.80,44.24" fill="#181a1f"/>
+  <polygon points="376.00,24.00 377.76,28.20 374.24,28.20" fill="#181a1f"/>
+  <text x="14.00" y="136.00" font-size="13" fill="#181a1f" text-anchor="start" dominant-baseline="middle" font-weight="600"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.0">带阻 (</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">BEF</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">) :</tspan></text>
+  <text x="112.00" y="160.00" font-size="14" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">U̇</tspan><tspan dy="3.5" font-size="10.1" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">i</tspan><tspan dy="-3.5" font-size="14">​</tspan></text>
+  <polygon points="162.00,134.00 156.20,136.44 156.20,131.56" fill="#181a1f"/>
+  <polygon points="162.00,186.00 156.20,188.44 156.20,183.56" fill="#181a1f"/>
+  <text x="190.00" y="134.00" font-size="13" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">LPF</tspan></text>
+  <polygon points="258.00,143.00 253.80,144.76 253.80,141.24" fill="#181a1f"/>
+  <polygon points="224.00,125.00 225.76,129.20 222.24,129.20" fill="#181a1f"/>
+  <text x="190.00" y="186.00" font-size="13" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">HPF</tspan></text>
+  <polygon points="258.00,195.00 253.80,196.76 253.80,193.24" fill="#181a1f"/>
+  <polygon points="224.00,177.00 225.76,181.20 222.24,181.20" fill="#181a1f"/>
+  <polygon points="300.00,160.00 294.00,162.52 294.00,157.48" fill="#181a1f"/>
+  <text x="327.00" y="160.00" font-size="13" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.0">求和</tspan></text>
+  <polygon points="378.00,160.00 372.00,162.52 372.00,157.48" fill="#181a1f"/>
+  <text x="392.00" y="160.00" font-size="14" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">U̇</tspan><tspan dy="3.5" font-size="10.1" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">o</tspan><tspan dy="-3.5" font-size="14">​</tspan></text>
+  <polygon points="450.00,170.00 445.80,171.76 445.80,168.24" fill="#181a1f"/>
+  <polygon points="412.00,148.00 413.76,152.20 410.24,152.20" fill="#181a1f"/>
+</svg>

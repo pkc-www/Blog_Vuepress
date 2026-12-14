@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 200" width="730.0" height="400.0">
+  <defs><pattern id="h_sub" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6.5" height="6.5" fill="#f1f5f9"/><line x1="0" y1="0" x2="0" y2="6.5" stroke="#64748b" stroke-width="0.85"/></pattern><pattern id="h_pad" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4.5" height="4.5" fill="#e2e8f0"/><line x1="0" y1="0" x2="0" y2="4.5" stroke="#475569" stroke-width="0.85"/></pattern></defs>
+  <rect width="365" height="200" fill="#ffffff"/>
+  <path d="M 38,86 L 326,86 L 326,170 Q 278,176 230,166 Q 182,156 134,168 Q 86,176 38,168 Z" fill="url(#h_sub)" stroke="#181a1f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="130.00" y="86.00" width="104.00" height="22.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.5"/>
+  <rect x="130.00" y="108.00" width="104.00" height="22.00" fill="#dbeafe" stroke="#181a1f" stroke-width="1.5"/>
+  <rect x="56.00" y="86.00" width="74.00" height="58.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.8"/>
+  <rect x="234.00" y="86.00" width="74.00" height="58.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.8"/>
+  <rect x="72.00" y="73.00" width="44.00" height="13.00" fill="url(#h_pad)" stroke="#181a1f" stroke-width="1.5"/>
+  <rect x="150.00" y="73.00" width="64.00" height="13.00" fill="url(#h_pad)" stroke="#181a1f" stroke-width="1.5"/>
+  <rect x="248.00" y="73.00" width="44.00" height="13.00" fill="url(#h_pad)" stroke="#181a1f" stroke-width="1.5"/>
+  <line x1="140.00" y1="37.00" x2="140.00" y2="89.23" stroke="#b91c1c" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="144.00" y="97.00" font-size="12.5" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle" font-weight="600"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan></text>
+  <text x="163.00" y="97.00" font-size="12.5" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle" font-weight="600"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan></text>
+  <text x="182.00" y="97.00" font-size="12.5" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle" font-weight="600"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan></text>
+  <text x="201.00" y="97.00" font-size="12.5" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle" font-weight="600"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan></text>
+  <text x="220.00" y="97.00" font-size="12.5" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle" font-weight="600"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">+</tspan></text>
+  <text x="182.00" y="119.00" font-size="11" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="10.1">导电沟道</tspan></text>
+  <text x="93.00" y="116.00" font-size="15" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle" font-weight="600">N<tspan dy="-4.8" font-size="10.8" font-style="normal">+</tspan></text>
+  <text x="271.00" y="116.00" font-size="15" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle" font-weight="600">N<tspan dy="-4.8" font-size="10.8" font-style="normal">+</tspan></text>
+  <text x="94.00" y="62.00" font-size="13.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">s</tspan></text>
+  <text x="182.00" y="62.00" font-size="13.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">g</tspan></text>
+  <text x="270.00" y="62.00" font-size="13.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">d</tspan></text>
+  <text x="184.00" y="24.00" font-size="13" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">SiO</tspan><tspan dy="3.2" font-size="9.4" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">2</tspan><tspan dy="-3.2" font-size="13">​</tspan><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal"> </tspan><tspan font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-style="normal" font-size="12.0">中加正离子</tspan></text>
+  <polygon points="140.00,93.00 137.56,87.20 142.44,87.20" fill="#b91c1c"/>
+</svg>

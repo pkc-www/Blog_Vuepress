@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 255" width="620.0" height="510.0">
+  
+  <rect width="310" height="255" fill="#ffffff"/>
+  <rect x="88.00" y="42.00" width="130.00" height="56.00" fill="#f8fafc" stroke="#181a1f" stroke-width="1.6"/>
+  <rect x="88.00" y="98.00" width="130.00" height="56.00" fill="#ffffff" stroke="#181a1f" stroke-width="1.6"/>
+  <rect x="88.00" y="154.00" width="130.00" height="56.00" fill="#f8fafc" stroke="#181a1f" stroke-width="1.6"/>
+  <line x1="153.00" y1="32.00" x2="153.00" y2="42.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="74.00" y1="126.00" x2="88.00" y2="126.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="153.00" y1="210.00" x2="153.00" y2="220.00" stroke="#181a1f" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="114.00" y1="86.00" x2="114.00" y2="106.42" stroke="#181a1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="170.00" y1="190.00" x2="170.00" y2="65.90" stroke="#1d4ed8" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="188.00" y1="190.00" x2="188.00" y2="131.57" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="92.00" y1="126.00" x2="148.43" y2="126.00" stroke="#b91c1c" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="132.00" y1="146.00" x2="132.00" y2="184.43" stroke="#b91c1c" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="234.00" y="70.00" font-size="14" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">N</tspan></text>
+  <text x="234.00" y="126.00" font-size="14" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">P</tspan></text>
+  <text x="234.00" y="182.00" font-size="14" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">N</tspan></text>
+  <text x="153.00" y="22.00" font-size="14" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">C</tspan></text>
+  <text x="64.00" y="126.00" font-size="14" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">B</tspan></text>
+  <text x="153.00" y="232.00" font-size="14" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">E</tspan></text>
+  <polygon points="114.00,110.00 111.69,104.50 116.31,104.50" fill="#181a1f"/>
+  <text x="114.00" y="72.00" font-size="11.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">I</tspan><tspan dy="2.9" font-size="8.5" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">CBO</tspan><tspan dy="-2.9" font-size="11.5">​</tspan></text>
+  <polygon points="170.00,62.00 172.52,68.00 167.48,68.00" fill="#1d4ed8"/>
+  <text x="164.00" y="76.00" font-size="11.5" fill="#181a1f" text-anchor="end" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">I</tspan><tspan dy="2.9" font-size="8.5" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">CN</tspan><tspan dy="-2.9" font-size="11.5">​</tspan></text>
+  <polygon points="188.00,128.00 190.31,133.50 185.69,133.50" fill="#1d4ed8"/>
+  <text x="193.00" y="142.00" font-size="11" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">I</tspan><tspan dy="2.8" font-size="8.5" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">EN</tspan><tspan dy="-2.8" font-size="11">​</tspan></text>
+  <polygon points="152.00,126.00 146.50,128.31 146.50,123.69" fill="#b91c1c"/>
+  <text x="122.00" y="114.00" font-size="11.5" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">I</tspan><tspan dy="2.9" font-size="8.5" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">BN</tspan><tspan dy="-2.9" font-size="11.5">​</tspan></text>
+  <polygon points="132.00,188.00 129.69,182.50 134.31,182.50" fill="#b91c1c"/>
+  <text x="126.00" y="178.00" font-size="11.5" fill="#181a1f" text-anchor="end" dominant-baseline="middle"><tspan font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="italic">I</tspan><tspan dy="2.9" font-size="8.5" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-style="normal">EP</tspan><tspan dy="-2.9" font-size="11.5">​</tspan></text>
+</svg>
