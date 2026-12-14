@@ -4,6 +4,9 @@ export const pdfTypes = { slides: "课件", handwritten: "手写笔记" };
 
 export const pdfFilename = (id) => `${id}.pdf`;
 export const pdfPath = (id) => `/${pdfDirectory}/${pdfFilename(id)}`;
+export const isExternalPdf = (document) => typeof document?.url === "string" && /^https:\/\/[^\s]+$/u.test(document.url);
+export const pdfSourceUrl = (document, withBase = (path) => path) =>
+  (isExternalPdf(document) ? document.url : withBase(pdfPath(document.id)));
 
 export function chapterKey(path) {
   if (typeof path !== "string") return "";

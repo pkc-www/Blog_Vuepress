@@ -14,17 +14,27 @@ export async function readPdfCatalog(source) {
   if (!Array.isArray(documents)) throw Error("PDF 资料清单必须是数组。");
   const seen = new Set();
   for (const document of documents) {
-    const { id, course, type, title, chapter, sha256 } = document ?? {};
+    const { id, course, type, title, chapter, sha256, url, bytes } = document ?? {};
     if (typeof id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(id) || seen.has(id)) {
       throw Error("PDF 资料 ID 必须唯一，并使用小写字母、数字或连字符。");
     }
     if (typeof course !== "string" || !course.trim() || typeof title !== "string" || !title.trim() ||
         typeof type !== "string" || !Object.hasOwn(pdfTypes, type) || (chapter !== undefined && !chapterKey(chapter)) ||
-        Object.keys(document).some((key) => !["id", "course", "type", "title", "chapter", "sha256"].includes(key))) {
+        Object.keys(document).some((key) => !["id", "course", "type", "title", "chapter", "sha256", "url", "bytes"].includes(key))) {
       throw Error(`PDF 资料「${id}」的课程、标题、类型或章节路径无效。`);
     }
     if (typeof sha256 !== "string" || !/^[a-f0-9]{64}$/u.test(sha256)) {
       throw Error(`PDF 资料「${id}」缺少发布版校验值，请使用 npm run pdf:import 导入。`);
+    }
+    if (url !== undefined) {
+      if (typeof url !== "string" || !/^https:\/\/[^\s]+\.pdf$/iu.test(url)) {
+        throw Error(`PDF 资料「${id}」的外部链接必须为 HTTPS PDF 地址。`);
+      }
+      if (!Number.isInteger(bytes) || bytes <= 0) {
+        throw Error(`PDF 资料「${id}」使用外部链接时必须声明正整数文件大小（bytes）。`);
+      }
+    } else if (bytes !== undefined && (!Number.isInteger(bytes) || bytes <= 0)) {
+      throw Error(`PDF 资料「${id}」的文件大小（bytes）无效。`);
     }
     seen.add(id);
   }
@@ -57,7 +67,9 @@ export async function assertPublishedPdf(path, sha256) {
 }
 
 export async function checkPdfOutput(dist, documents) {
-  const expected = new Map(documents.map(({ id, sha256 }) => [`${pdfDirectory}/${pdfFilename(id)}`, sha256]));
+  const expected = new Map(
+    documents.filter(({ url }) => !url).map(({ id, sha256 }) => [`${pdfDirectory}/${pdfFilename(id)}`, sha256]),
+  );
   for (const entry of await readdir(dist, { recursive: true, withFileTypes: true })) {
     if (!/\.pdf$/iu.test(entry.name)) continue;
     const path = relative(dist, join(entry.parentPath, entry.name)).split(sep).join("/");

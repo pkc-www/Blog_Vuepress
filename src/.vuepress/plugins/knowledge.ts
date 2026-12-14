@@ -28,7 +28,9 @@ export function knowledgePlugin(): Plugin {
     const documents = resolvePdfChapters(await readPdfCatalog(app.dir.source()), result.chapters);
     pdfs = await Promise.all(documents.map(async (document) => ({
       ...document,
-      bytes: (await stat(app.dir.source(`.vuepress/public${pdfPath(document.id)}`))).size,
+      bytes: document.url
+        ? document.bytes
+        : (await stat(app.dir.source(`.vuepress/public${pdfPath(document.id)}`))).size,
     })));
     await app.writeTemp("pdf-library.js", `export default ${JSON.stringify(pdfs)};\n`);
   };

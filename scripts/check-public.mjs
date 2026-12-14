@@ -17,7 +17,9 @@ export async function checkPublic(source = resolve("src")) {
   const root = await realpath(source);
   if ((await lstat(source)).isSymbolicLink()) throw Error("src 必须是实体目录。");
   const pdfPrefix = `.vuepress/public/${pdfDirectory}/`;
-  const listedPdfs = new Map((await readPdfCatalog(root)).map(({ id, sha256 }) => [pdfPrefix + pdfFilename(id), sha256]));
+  const listedPdfs = new Map(
+    (await readPdfCatalog(root)).filter(({ url }) => !url).map(({ id, sha256 }) => [pdfPrefix + pdfFilename(id), sha256]),
+  );
   async function visit(dir, prefix = "") {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
       const file = `${prefix}${entry.name}`;

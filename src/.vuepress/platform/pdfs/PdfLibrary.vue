@@ -2,7 +2,7 @@
 import { computed, defineAsyncComponent, h, nextTick, onMounted, ref, watch } from "vue";
 import { RouteLink, useRoute, withBase } from "vuepress/client";
 import pdfs from "@temp/pdf-library.js";
-import { chapterKey, pdfLibraryLink, pdfPath, pdfsForChapter, pdfTypes } from "./library.mjs";
+import { chapterKey, isExternalPdf, pdfLibraryLink, pdfSourceUrl, pdfsForChapter, pdfTypes } from "./library.mjs";
 import { getCourseEdition } from "../../components/course-editions.mjs";
 import ActionMark from "../../components/ActionMark.vue";
 
@@ -90,10 +90,16 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
             <ActionMark kind="expand" />
             <span>全屏阅读</span>
           </button>
-          <a class="action-text" :href="withBase(pdfPath(selected.id))" target="_blank" rel="noopener noreferrer">
+          <a class="action-text" :href="pdfSourceUrl(selected, withBase)" target="_blank" rel="noopener noreferrer">
             新窗口打开 <ActionMark kind="external" />
           </a>
-          <a class="download action-primary" :href="withBase(pdfPath(selected.id))" :download="`${selected.title}.pdf`">
+          <a
+            class="download action-primary"
+            :href="pdfSourceUrl(selected, withBase)"
+            :download="`${selected.title}.pdf`"
+            :target="isExternalPdf(selected) ? '_blank' : undefined"
+            :rel="isExternalPdf(selected) ? 'noopener noreferrer' : undefined"
+          >
             下载 PDF <ActionMark kind="forward" />
           </a>
         </div>
@@ -103,7 +109,7 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
         <PdfReader
           :key="selected.id"
           v-model:expanded="readerExpanded"
-          :source="withBase(pdfPath(selected.id))"
+          :source="pdfSourceUrl(selected, withBase)"
           :title="selected.title"
           :course="selected.course"
           @close="restoreExpandFocus"
@@ -213,8 +219,10 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
             <div class="pdf-links">
               <a
                 class="action-text"
-                :href="withBase(pdfPath(document.id))"
+                :href="pdfSourceUrl(document, withBase)"
                 :download="`${document.title}.pdf`"
+                :target="isExternalPdf(document) ? '_blank' : undefined"
+                :rel="isExternalPdf(document) ? 'noopener noreferrer' : undefined"
                 :aria-label="`下载 ${document.title}`"
               >
                 下载 <ActionMark kind="external" />

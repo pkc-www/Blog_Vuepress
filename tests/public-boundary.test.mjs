@@ -6,7 +6,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { checkPublic, checkPublicDependencies } from "../scripts/check-public.mjs";
 import { checkPdfOutput, resolvePdfChapters } from "../scripts/check-pdf-library.mjs";
-import { pdfsForCourse } from "../src/.vuepress/platform/pdfs/library.mjs";
+import { pdfSourceUrl, pdfsForCourse } from "../src/.vuepress/platform/pdfs/library.mjs";
 import { buildKnowledge, importedImages, readSections } from "../src/.vuepress/platform/catalog/build.mjs";
 
 test("renders real anchors and TeX into the public index", () => {
@@ -77,4 +77,17 @@ test("only listed PDFs may enter the site and chapter references must match the 
   await assert.rejects(checkPublic(root), /必须为 PDF/);
   await rm(fixture);
   await assert.rejects(checkPublic(root), /缺少资料库文件/);
+
+  // External object-storage PDFs (e.g. Cloudflare R2) require HTTPS URL + positive bytes and must not ship local copies.
+  const external = { ...entry, url: "https://pub-example.r2.dev/course-pdfs/intro.pdf", bytes: sample.length };
+  await writeFile(join(manifest, "catalog.json"), JSON.stringify([external]));
+  await checkPublic(root);
+  await checkPdfOutput(join(root, ".vuepress/public"), [external]);
+  assert.equal(pdfSourceUrl(external, (p) => "/base" + p), external.url);
+  assert.equal(pdfSourceUrl(entry, (p) => "/base" + p), "/base/course-pdfs/intro.pdf");
+  await writeFile(fixture, sample);
+  await assert.rejects(checkPublic(root), /先将公开 PDF/);
+  await rm(fixture);
+  await writeFile(join(manifest, "catalog.json"), JSON.stringify([{ ...external, url: "http://insecure.example/a.pdf" }]));
+  await assert.rejects(checkPublic(root), /HTTPS PDF/);
 });
