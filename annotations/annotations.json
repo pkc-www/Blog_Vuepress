@@ -663,6 +663,19 @@
       "id": "mxxhc3vzt4d6",
       "created": 1797869929391,
       "updated": 1797869976378
+    },
+    {
+      "quote": "严格固定有功时 δ 也随状态变化，不能把两者都当作任意独立常量。",
+      "prefix": "Ecosδ 为近似常量，电源侧 Q–U 特性是开口向下的抛物线；",
+      "suffix": "运行点必须同时满足网络供给特性与负荷需求特性：Qsupply​(",
+      "pos": 870,
+      "page": "/post/电力系统分析/第10讲-无功功率与电压调节.html",
+      "pageTitle": "第10讲 无功功率与电压调节",
+      "color": "green",
+      "note": "",
+      "id": "mxxhfy7l4oy5",
+      "created": 1797870108657,
+      "updated": 1797870108657
     }
   ],
   "deleted": [
