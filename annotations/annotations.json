@@ -585,6 +585,19 @@
       "id": "mxgxzzgovsl4",
       "created": 1796869992264,
       "updated": 1796869992264
+    },
+    {
+      "quote": "对相邻节点取 cosδij​≈1、Gij​sinδij​≪Bij​cosδij​：Hij​≈Ui​Uj​Bij​,Lij​≈Ui​Uj​Bij​,i=j",
+      "prefix": "，不能直接推广到所有配电网络。颜色表示局部灵敏度，不是算法误差。",
+      "suffix": "这里要求的是支路两端相角差小，不是全网所有节点相角都必须接近零。",
+      "pos": 2253,
+      "page": "/post/电力系统分析/第9讲-极坐标牛顿法与PQ分解法.html",
+      "pageTitle": "第9讲 极坐标牛顿法与PQ分解法",
+      "color": "yellow",
+      "note": "",
+      "id": "mxwo65vg9252",
+      "created": 1797820943164,
+      "updated": 1797820943164
     }
   ],
   "deleted": [
