@@ -650,6 +650,19 @@
       "id": "mxxh5uxlly6n",
       "created": 1797869637849,
       "updated": 1797869673824
+    },
+    {
+      "quote": "Qnet→load​=XΣ​U(Ecosδ−U)​​",
+      "prefix": "inφ从相量图的实轴投影得 XΣ​Isinφ=Ecosδ−U，故",
+      "suffix": "此处 Q>0 表示网络向负荷端送入无功，与潮流方程中“负荷节点净",
+      "pos": 756,
+      "page": "/post/电力系统分析/第10讲-无功功率与电压调节.html",
+      "pageTitle": "第10讲 无功功率与电压调节",
+      "color": "yellow",
+      "note": "",
+      "id": "mxxhc3vzt4d6",
+      "created": 1797869929391,
+      "updated": 1797869929391
     }
   ],
   "deleted": [
