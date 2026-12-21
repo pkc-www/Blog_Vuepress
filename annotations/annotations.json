@@ -637,6 +637,19 @@
       "id": "mxwpgn04m9s0",
       "created": 1797823111540,
       "updated": 1797869479077
+    },
+    {
+      "quote": "E˙=U˙+jXΣ​I˙,Q=UIsinφ",
+      "prefix": "电。以负荷端电压为参考，令 δ 为 E˙ 超前 U˙ 的相角，则",
+      "suffix": "从相量图的实轴投影得 XΣ​Isinφ=Ecosδ−U，故Qne",
+      "pos": 706,
+      "page": "/post/电力系统分析/第10讲-无功功率与电压调节.html",
+      "pageTitle": "第10讲 无功功率与电压调节",
+      "color": "pink",
+      "note": "",
+      "id": "mxxh5uxlly6n",
+      "created": 1797869637849,
+      "updated": 1797869637849
     }
   ],
   "deleted": [
