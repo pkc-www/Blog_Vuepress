@@ -598,6 +598,19 @@
       "id": "mxwo65vg9252",
       "created": 1797820943164,
       "updated": 1797820943164
+    },
+    {
+      "quote": "Qi​ 是节点净无功注入，各支路项会相互抵消；Ui2​∣Bii​∣ 更接近该节点所有连接支路的电纳尺度，通常较大。这个近似必须比较绝对值：感性网络的 Bii​ 常为负。",
+      "prefix": "Qi​+Ui2​Bii​≈Ui2​Bii​为什么可以这样比较？ ",
+      "suffix": "令 DU​=diag(Ui​)，在相应节点集合上有H≈DU​B′",
+      "pos": 2447,
+      "page": "/post/电力系统分析/第9讲-极坐标牛顿法与PQ分解法.html",
+      "pageTitle": "第9讲 极坐标牛顿法与PQ分解法",
+      "color": "green",
+      "note": "",
+      "id": "mxwo6havjqfl",
+      "created": 1797820957975,
+      "updated": 1797820957975
     }
   ],
   "deleted": [
