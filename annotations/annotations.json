@@ -702,6 +702,19 @@
       "id": "mxy3wyke97ik",
       "created": 1797907853822,
       "updated": 1797907857981
+    },
+    {
+      "quote": "因此“无功不宜远距离传输”是损耗、电压约束下的工程原则，并非物理上不能传输。应同时满足全网容量充足与局部支撑充足。",
+      "prefix": "P≈U2P2+Q2​R,ΔU≈UPR+QX​≈UQX​(X≫R)",
+      "suffix": "English: Local compensation redu",
+      "pos": 1508,
+      "page": "/post/电力系统分析/第10讲-无功功率与电压调节.html",
+      "pageTitle": "第10讲 无功功率与电压调节",
+      "color": "green",
+      "note": "",
+      "id": "mxy4ablgxtm9",
+      "created": 1797908477236,
+      "updated": 1797908477236
     }
   ],
   "deleted": [
