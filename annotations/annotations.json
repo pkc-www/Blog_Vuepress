@@ -689,6 +689,19 @@
       "id": "mxxhjznvzwqf",
       "created": 1797870297163,
       "updated": 1797907780117
+    },
+    {
+      "quote": "任何实际稳态都满足无功平衡；“无功不足”是指在目标电压附近缺乏足够支撑能力，不表示系统可以在稳态长期不平衡。",
+      "prefix": "向较低电压移动。提高励磁等效电势 E，供给特性上移，可提高电压。",
+      "suffix": "English: Voltage is determined b",
+      "pos": 999,
+      "page": "/post/电力系统分析/第10讲-无功功率与电压调节.html",
+      "pageTitle": "第10讲 无功功率与电压调节",
+      "color": "yellow",
+      "note": "",
+      "id": "mxy3wyke97ik",
+      "created": 1797907853822,
+      "updated": 1797907853822
     }
   ],
   "deleted": [
