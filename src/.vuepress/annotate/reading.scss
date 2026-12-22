@@ -3,8 +3,12 @@ html.rd-page {
   --content-width: 704px;
   --rd-wide: 820px;
   --rd-edge: clamp(16px, 1.55vw, 30px);
-  --rd-rail: clamp(204px, 16.5vw, 256px);
-  --rd-gap: clamp(18px, 1.8vw, 32px);
+  --rd-rail: clamp(196px, 16vw, 252px);
+  --rd-gap: clamp(16px, 1.6vw, 30px);
+  --rd-fab-size: 42px;
+  --rd-fab-edge: 12px;
+  --rd-fab-gap: 16px;
+  --rd-rail-right: var(--rd-edge);
   --rd-start: var(--rd-edge);
   --rd-end: var(--rd-edge);
 
@@ -188,7 +192,17 @@ html.rd-page {
 
 @media (min-width: 1180px) {
   html.rd-page {
-    --rd-end: calc(var(--rd-edge) + var(--rd-rail) + var(--rd-gap));
+    // 宽屏右缘留出右下角悬浮按钮专属外缘通道（按钮 42px + 边距 12px + 间距 16px = 70px），确保任何视口下都不遮挡批注卡片
+    --rd-rail-right: max(var(--rd-edge), calc(var(--rd-fab-edge) + var(--rd-fab-size) + var(--rd-fab-gap)));
+    --rd-end: calc(var(--rd-rail-right) + var(--rd-rail) + var(--rd-gap));
+
+    .vp-back-to-top-button {
+      inset-inline-end: var(--rd-fab-edge);
+      bottom: 1.5rem;
+      transform: scale(0.875);
+      transform-origin: right bottom;
+      box-shadow: var(--anno-shadow, 0 8px 24px -8px rgb(0 0 0 / 28%));
+    }
   }
 }
 
@@ -224,7 +238,7 @@ html.rd-page {
     @media (max-width: 719px) { display: none; }
   }
   .rd-toc-card {
-    right: var(--rd-edge);
+    right: var(--rd-rail-right, var(--rd-edge));
     width: var(--rd-rail);
     box-sizing: border-box;
   }
@@ -233,7 +247,7 @@ html.rd-page {
     align-items: center;
     gap: .55rem;
     width: 100%;
-    min-height: 2.3rem;
+    min-height: 2rem;
     padding-inline: .5rem;
     color: var(--ink-1);
     font-weight: 600;
@@ -249,13 +263,20 @@ html.rd-page {
 
   .rd-toc {
     position: relative;
-    margin: .75rem 0 0 .4rem;
-    max-height: min(66vh, calc(100dvh - var(--navbar-height) - 8rem));
+    box-sizing: border-box;
+    margin: .45rem 0 0 .4rem;
+    padding-bottom: 4px;
+    max-height: min(36vh, 300px);
     overflow: hidden auto;
     overscroll-behavior: contain;
+    scroll-padding-block: 10px;
     scrollbar-width: thin;
     scrollbar-color: var(--rule) transparent;
     background: linear-gradient(var(--rule), var(--rule)) left top / 1px 100% no-repeat;
+    &.has-more {
+      mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 20px), transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 20px), transparent 100%);
+    }
     &::before {
       content: "";
       position: absolute;
@@ -272,10 +293,10 @@ html.rd-page {
     }
     a {
       display: block;
-      padding: .48rem .4rem .48rem .9rem;
+      padding: .34rem .4rem .34rem .85rem;
       border-radius: 0 6px 6px 0;
       color: var(--ink-2);
-      line-height: 1.5;
+      line-height: 1.42;
       text-decoration: none;
       span {
         display: block;
@@ -284,7 +305,7 @@ html.rd-page {
         white-space: nowrap;
       }
       &.lv2 { font-weight: 600; }
-      &.lv3 { padding-inline-start: 1.65rem; color: var(--ink-3); }
+      &.lv3 { padding-inline-start: 1.55rem; color: var(--ink-3); }
       &:hover { color: var(--ink-1); background: var(--surface-hover); }
       &:focus-visible { outline-offset: -2px; }
       &.active { color: var(--accent); font-weight: 600; }
@@ -310,11 +331,19 @@ html.rd-page {
         .rd-toc-head > :not(:first-child) { display: none; }
       }
     }
+    .rd-toc {
+      max-height: min(56vh, calc(100dvh - var(--navbar-height) - 9rem));
+    }
     .rd-toc a { padding-block: .7rem; }
   }
 }
 
-html:has(.anno-side) .rd-toc { max-height: min(40vh, 360px); }
+@media (min-width: 1180px) {
+  html.anno-margin .rd-toc,
+  html:has(.anno-side) .rd-toc {
+    max-height: clamp(160px, 23vh, 216px);
+  }
+}
 
 .rd-ui .rd-math-copy {
   position: fixed;

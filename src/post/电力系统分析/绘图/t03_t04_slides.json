@@ -1,0 +1,184 @@
+[
+  {
+    "image": "t03-01-machine-terminal-fault.png",
+    "lecture": "暂态03",
+    "source_pdf": "暂态03-EN同步发电机机端三相短路分析.pdf",
+    "pdf_page": 2,
+    "printed_page": 2
+  },
+  {
+    "image": "t03-02-methods-hierarchy.png",
+    "lecture": "暂态03",
+    "source_pdf": "暂态03-EN同步发电机机端三相短路分析.pdf",
+    "pdf_page": 3,
+    "printed_page": 3
+  },
+  {
+    "image": "t03-03-matlab-waveforms.png",
+    "lecture": "暂态03",
+    "source_pdf": "暂态03-EN同步发电机机端三相短路分析.pdf",
+    "pdf_page": 11,
+    "printed_page": 11
+  },
+  {
+    "image": "t03-04-three-stages-envelope.png",
+    "lecture": "暂态03",
+    "source_pdf": "暂态03-EN同步发电机机端三相短路分析.pdf",
+    "pdf_page": 13,
+    "printed_page": 13
+  },
+  {
+    "image": "t03-05-dq0-currents.png",
+    "lecture": "暂态03",
+    "source_pdf": "暂态03-EN同步发电机机端三相短路分析.pdf",
+    "pdf_page": 14,
+    "printed_page": 14
+  },
+  {
+    "image": "t03-06-subtransient-three-winding.png",
+    "lecture": "暂态03",
+    "source_pdf": "暂态03-EN同步发电机机端三相短路分析.pdf",
+    "pdf_page": 22,
+    "printed_page": 22
+  },
+  {
+    "image": "t03-07-subtransient-reactances.png",
+    "lecture": "暂态03",
+    "source_pdf": "暂态03-EN同步发电机机端三相短路分析.pdf",
+    "pdf_page": 23,
+    "printed_page": 23
+  },
+  {
+    "image": "t03-08-transient-two-winding.png",
+    "lecture": "暂态03",
+    "source_pdf": "暂态03-EN同步发电机机端三相短路分析.pdf",
+    "pdf_page": 29,
+    "printed_page": 29
+  },
+  {
+    "image": "t03-09-d-axis-general-decay.png",
+    "lecture": "暂态03",
+    "source_pdf": "暂态03-EN同步发电机机端三相短路分析.pdf",
+    "pdf_page": 34,
+    "printed_page": 34
+  },
+  {
+    "image": "t03-10-emf-physical-meaning.png",
+    "lecture": "暂态03",
+    "source_pdf": "暂态03-EN同步发电机机端三相短路分析.pdf",
+    "pdf_page": 37,
+    "printed_page": 37
+  },
+  {
+    "image": "t03-11-practical-network-example.png",
+    "lecture": "暂态03",
+    "source_pdf": "暂态03-EN同步发电机机端三相短路分析.pdf",
+    "pdf_page": 45,
+    "printed_page": 45
+  },
+  {
+    "image": "t03-12-impulse-current.png",
+    "lecture": "暂态03",
+    "source_pdf": "暂态03-EN同步发电机机端三相短路分析.pdf",
+    "pdf_page": 48,
+    "printed_page": 48
+  },
+  {
+    "image": "t04-01-sequence-definitions.png",
+    "lecture": "暂态04",
+    "source_pdf": "暂态04-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 4,
+    "printed_page": 4
+  },
+  {
+    "image": "t04-02-superposition-principle.png",
+    "lecture": "暂态04",
+    "source_pdf": "暂态04-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 9,
+    "printed_page": 9
+  },
+  {
+    "image": "t04-03-gen-positive-seq.png",
+    "lecture": "暂态04",
+    "source_pdf": "暂态04-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 11,
+    "printed_page": 11
+  },
+  {
+    "image": "t04-04-gen-negative-seq.png",
+    "lecture": "暂态04",
+    "source_pdf": "暂态04-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 12,
+    "printed_page": 12
+  },
+  {
+    "image": "t04-05-gen-zero-seq.png",
+    "lecture": "暂态04",
+    "source_pdf": "暂态04-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 14,
+    "printed_page": 14
+  },
+  {
+    "image": "t04-06-line-sequence-circuits.png",
+    "lecture": "暂态04",
+    "source_pdf": "暂态04-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 16,
+    "printed_page": 16
+  },
+  {
+    "image": "t04-07-transformer-core-structures.png",
+    "lecture": "暂态04",
+    "source_pdf": "暂态04-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 22,
+    "printed_page": 22
+  },
+  {
+    "image": "t04-08-transformer-yn-delta-derivation.png",
+    "lecture": "暂态04",
+    "source_pdf": "暂态04-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 27,
+    "printed_page": 27
+  },
+  {
+    "image": "t04-09-transformer-zero-seq-table.png",
+    "lecture": "暂态04",
+    "source_pdf": "暂态04-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 28,
+    "printed_page": 28
+  },
+  {
+    "image": "t04-10-transformer-unified-switches.png",
+    "lecture": "暂态04",
+    "source_pdf": "暂态04-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 29,
+    "printed_page": 29
+  },
+  {
+    "image": "t04-11-three-winding-switches.png",
+    "lecture": "暂态04",
+    "source_pdf": "暂态04-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 31,
+    "printed_page": 31
+  },
+  {
+    "image": "t04-12-zero-seq-network-example.png",
+    "lecture": "暂态04",
+    "source_pdf": "暂态04-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 34,
+    "printed_page": 34
+  },
+  {
+    "image": "t04-13-slg-compound-network.png",
+    "lecture": "暂态04",
+    "source_pdf": "暂态04-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 42,
+    "printed_page": 42
+  },
+  {
+    "image": "t04-14-slg-phasors.png",
+    "lecture": "暂态04",
+    "source_pdf": "暂态04-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 44,
+    "printed_page": 44
+  }
+]

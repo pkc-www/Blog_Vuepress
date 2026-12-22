@@ -5,6 +5,7 @@ import { test, expect } from "@playwright/test";
 const chapter = "post/自动控制原理/第3章-控制系统的时域分析.html";
 const thermoChapter = "post/热力学与传热学/第1章-基本概念.html";
 const annoChapter = "post/电力系统分析/第8讲-实数潮流方程与求解方法.html";
+const annoLongChapter = "post/电力系统分析/第10讲-无功功率与电压调节.html";
 const annoFixture = readFileSync(resolve("annotations/annotations.json"), "utf8");
 const pages = {
   home: "./",
@@ -307,6 +308,167 @@ test("宽屏旁注卡片与右侧此页内容目录纵轴精确对齐，不偏�
   expect(collapsedBounds.maxLeftOverflow).toBeLessThanOrEqual(1);
   expect(collapsedBounds.maxRightOverflow).toBeLessThanOrEqual(1);
   expect(collapsedBounds.gapToTocRail).toBeGreaterThan(20);
+});
+
+test("旁注布局回归：右下角悬浮圆标绝不遮挡批注、左侧色条与连线稳定可见、此页内容紧凑留白充足", async ({ page }) => {
+  test.setTimeout(90000);
+  // 直接使用仓库内真实的 59 条批注（含第10讲 12 条黄/绿/蓝/粉批注），覆盖暗/亮主题与多视口回归
+  await page.addInitScript((raw) => {
+    localStorage.setItem("anno:v1", raw);
+    localStorage.setItem("anno:owner", "1");
+  }, annoFixture);
+
+  const inspectLayout = () => page.evaluate(() => {
+    const intersects = (a, b) =>
+      a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    const tocCard = document.querySelector(".rd-toc-card")?.getBoundingClientRect();
+    const tocNav = document.querySelector(".rd-toc")?.getBoundingClientRect();
+    const fab = document.querySelector(".anno-fab")?.getBoundingClientRect() ?? null;
+    const btt = document.querySelector(".vp-back-to-top-button")?.getBoundingClientRect() ?? null;
+    const sides = [...document.querySelectorAll(".anno-side")].filter((el) => {
+      const cs = getComputedStyle(el);
+      return cs.display !== "none" && !el.classList.contains("gone") && Number(cs.opacity) > 0.2;
+    });
+    const cards = sides.map((el) => {
+      const r = el.getBoundingClientRect();
+      const before = getComputedStyle(el, "::before");
+      return {
+        cls: el.className,
+        rect: r.toJSON(),
+        beforeWidth: parseFloat(before.width) || 0,
+        beforeBg: before.backgroundColor,
+      };
+    });
+    const overlaps = [];
+    for (const c of cards) {
+      if (fab && intersects(c.rect, fab)) overlaps.push({ btn: "fab", card: c.cls, cardRight: c.rect.right, btnLeft: fab.left });
+      if (btt && intersects(c.rect, btt)) overlaps.push({ btn: "btt", card: c.cls, cardRight: c.rect.right, btnLeft: btt.left });
+    }
+    const svg = document.querySelector(".anno-links");
+    const svgStyle = svg ? getComputedStyle(svg) : null;
+    const svgRect = svg?.getBoundingClientRect() ?? null;
+    const paths = svg
+      ? [...svg.querySelectorAll("g")].map((g) => {
+          const p = g.querySelector("path");
+          const c = g.querySelector("circle");
+          const pb = p?.getBoundingClientRect();
+          return {
+            cls: g.getAttribute("class") || "",
+            opacity: parseFloat(getComputedStyle(g).opacity) || 0,
+            d: p?.getAttribute("d") || "",
+            width: pb?.width ?? 0,
+            height: pb?.height ?? 0,
+            cx: Number(c?.getAttribute("cx") ?? 0),
+            cy: Number(c?.getAttribute("cy") ?? 0),
+          };
+        })
+      : [];
+    const inViewportCards = cards.filter((c) => c.rect.bottom > 64 && c.rect.top < window.innerHeight);
+    return {
+      innerWidth: window.innerWidth,
+      innerHeight: window.innerHeight,
+      scrollHeight: document.documentElement.scrollHeight,
+      tocBottom: tocCard?.bottom ?? 0,
+      tocNavHeight: tocNav?.height ?? 0,
+      headroomForAnnos: tocCard ? window.innerHeight - tocCard.bottom : 0,
+      minCardTop: inViewportCards.length ? Math.min(...inViewportCards.map((c) => c.rect.top)) : 0,
+      fab: fab?.toJSON() ?? null,
+      btt: btt?.toJSON() ?? null,
+      cards,
+      inViewportCount: inViewportCards.length,
+      overlaps,
+      svgPosition: svgStyle?.position ?? null,
+      svgHeight: svgRect?.height ?? 0,
+      paths,
+    };
+  });
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await goto(page, annoLongChapter);
+  await expect(page.locator(".anno-side").first()).toBeVisible();
+  await page.waitForTimeout(300);
+
+  // 1. 验证「此页内容」在有批注时显著缩短，为旁注卡片留出充裕竖向空间
+  const topMetrics = await inspectLayout();
+  expect(topMetrics.tocNavHeight).toBeLessThanOrEqual(220);
+  expect(topMetrics.headroomForAnnos).toBeGreaterThanOrEqual(520);
+
+  // 2. 滚到正文中部（确保返回顶部按钮与批注悬浮按钮同时可见），激活绿色卡片并验证暗/亮主题与多视口宽度
+  for (const theme of ["dark", "light"]) {
+    if ((await page.locator("html").getAttribute("data-theme")) !== theme) {
+      await page.locator(".edition-scheme").click();
+    }
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+
+    for (const vp of [
+      { width: 1280, height: 800 },
+      { width: 1440, height: 900 },
+      { width: 1600, height: 960 },
+      { width: 1920, height: 1080 },
+    ]) {
+      await page.setViewportSize(vp);
+      await page.evaluate(() => {
+        document.querySelector('[data-anno-id="mxy4ablgxtm9"]')?.scrollIntoView({ block: "center", behavior: "instant" });
+      });
+      await page.waitForTimeout(350);
+      await page.locator(".anno-side.anno-c-green", { hasText: "由于高压线路通常" }).click();
+      await page.waitForTimeout(350);
+
+      const m = await inspectLayout();
+      // 两个右下角圆形悬浮按钮都可见且与任何旁注卡片零重叠
+      expect(m.fab, `${theme} ${vp.width} fab visible`).not.toBeNull();
+      expect(m.btt, `${theme} ${vp.width} back-to-top visible`).not.toBeNull();
+      expect(m.overlaps, `${theme} ${vp.width} zero overlap`).toEqual([]);
+      // 两个圆形按钮同轴对齐且位于卡片右缘之外
+      expect(Math.abs((m.fab.left + m.fab.right) / 2 - (m.btt.left + m.btt.right) / 2)).toBeLessThanOrEqual(2);
+      const maxCardRight = Math.max(...m.cards.map((c) => c.rect.right));
+      expect(m.fab.left - maxCardRight, `${theme} ${vp.width} fab clear of cards`).toBeGreaterThanOrEqual(10);
+      expect(m.btt.left - maxCardRight, `${theme} ${vp.width} btt clear of cards`).toBeGreaterThanOrEqual(10);
+
+      // 每张可见卡片左侧色条（::before）完整渲染且具备非零实色宽度
+      expect(m.inViewportCount).toBeGreaterThanOrEqual(2);
+      for (const c of m.cards) {
+        expect(c.beforeWidth, `${theme} ${vp.width} left accent bar`).toBeGreaterThanOrEqual(2.5);
+        expect(c.beforeBg).not.toBe("rgba(0, 0, 0, 0)");
+      }
+
+      // 左侧连线 SVG 使用视口级 fixed 尺寸（绝不膨胀到整页 18000px 触发 GPU 裁切）且所有可见批注均有清晰连线
+      expect(m.svgPosition).toBe("fixed");
+      expect(m.svgHeight).toBeLessThanOrEqual(vp.height + 2);
+      expect(m.paths.length).toBeGreaterThanOrEqual(m.inViewportCount);
+      for (const p of m.paths) {
+        expect(p.d).toMatch(/^M[\d.-]+,[\d.-]+ C/);
+        expect(p.width).toBeGreaterThan(8);
+        expect(p.opacity).toBeGreaterThanOrEqual(0.28);
+      }
+      const activeLink = m.paths.find((p) => p.cls.includes("active"));
+      expect(activeLink, `${theme} ${vp.width} active green connector`).toBeDefined();
+      expect(activeLink.opacity).toBeGreaterThanOrEqual(0.9);
+
+      // 目录紧凑，旁注卡片紧跟其下方获得宽敞空间
+      expect(m.tocNavHeight).toBeLessThanOrEqual(220);
+      expect(m.minCardTop - m.tocBottom).toBeGreaterThanOrEqual(12);
+    }
+  }
+
+  // 3. 验证滚动到页面底部与跨章节 SPA 切换后连线与左侧色条仍稳定渲染
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  await page.waitForTimeout(300);
+  const bottomMetrics = await inspectLayout();
+  expect(bottomMetrics.overlaps).toEqual([]);
+
+  await page.locator(".vp-sidebar a", { hasText: "第8讲" }).click();
+  await expect(page.locator(".vp-page-title h1")).toContainText("第8讲", { timeout: 5000 });
+  await expect(page.locator('[vp-content] [data-anno-id="mxakxof33npo"]').first()).toBeVisible({ timeout: 5000 });
+  await page.evaluate(() => {
+    document.querySelector('[vp-content] [data-anno-id="mxakxof33npo"]')?.scrollIntoView({ block: "center", behavior: "instant" });
+  });
+  await page.waitForTimeout(450);
+  const spaMetrics = await inspectLayout();
+  expect(spaMetrics.svgPosition).toBe("fixed");
+  expect(spaMetrics.paths.length).toBeGreaterThan(0);
+  expect(spaMetrics.overlaps).toEqual([]);
 });
 
 for (const width of [1363, 1440, 390]) {

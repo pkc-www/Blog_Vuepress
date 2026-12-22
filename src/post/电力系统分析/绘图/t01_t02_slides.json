@@ -1,0 +1,212 @@
+[
+  {
+    "image": "t01-01-blackout-frequency.png",
+    "lecture": "t01",
+    "source_pdf": "暂态01-EN电力系统暂态概述与同步发电机模型.pdf",
+    "pdf_page": 6,
+    "printed_page": 6
+  },
+  {
+    "image": "t01-02-blackout-voltage.png",
+    "lecture": "t01",
+    "source_pdf": "暂态01-EN电力系统暂态概述与同步发电机模型.pdf",
+    "pdf_page": 7,
+    "printed_page": 7
+  },
+  {
+    "image": "t01-03-three-transient-types.png",
+    "lecture": "t01",
+    "source_pdf": "暂态01-EN电力系统暂态概述与同步发电机模型.pdf",
+    "pdf_page": 8,
+    "printed_page": 8
+  },
+  {
+    "image": "t01-04-transient-models-timeline.png",
+    "lecture": "t01",
+    "source_pdf": "暂态01-EN电力系统暂态概述与同步发电机模型.pdf",
+    "pdf_page": 12,
+    "printed_page": 12
+  },
+  {
+    "image": "t01-05-machine-structure.png",
+    "lecture": "t01",
+    "source_pdf": "暂态01-EN电力系统暂态概述与同步发电机模型.pdf",
+    "pdf_page": 14,
+    "printed_page": 14
+  },
+  {
+    "image": "t01-06-six-winding-diagram.png",
+    "lecture": "t01",
+    "source_pdf": "暂态01-EN电力系统暂态概述与同步发电机模型.pdf",
+    "pdf_page": 16,
+    "printed_page": 16
+  },
+  {
+    "image": "t01-07-ideal-machine-hypotheses.png",
+    "lecture": "t01",
+    "source_pdf": "暂态01-EN电力系统暂态概述与同步发电机模型.pdf",
+    "pdf_page": 19,
+    "printed_page": 19
+  },
+  {
+    "image": "t01-08-stator-rotor-reference-directions.png",
+    "lecture": "t01",
+    "source_pdf": "暂态01-EN电力系统暂态概述与同步发电机模型.pdf",
+    "pdf_page": 25,
+    "printed_page": 25
+  },
+  {
+    "image": "t01-09-flux-linkage-matrix.png",
+    "lecture": "t01",
+    "source_pdf": "暂态01-EN电力系统暂态概述与同步发电机模型.pdf",
+    "pdf_page": 32,
+    "printed_page": 32
+  },
+  {
+    "image": "t01-10-stator-self-inductance.png",
+    "lecture": "t01",
+    "source_pdf": "暂态01-EN电力系统暂态概述与同步发电机模型.pdf",
+    "pdf_page": 34,
+    "printed_page": 34
+  },
+  {
+    "image": "t01-11-stator-mutual-inductance.png",
+    "lecture": "t01",
+    "source_pdf": "暂态01-EN电力系统暂态概述与同步发电机模型.pdf",
+    "pdf_page": 38,
+    "printed_page": 38
+  },
+  {
+    "image": "t01-12-abc-model-summary.png",
+    "lecture": "t01",
+    "source_pdf": "暂态01-EN电力系统暂态概述与同步发电机模型.pdf",
+    "pdf_page": 44,
+    "printed_page": 44
+  },
+  {
+    "image": "t01-13-rotor-motion-equation.png",
+    "lecture": "t01",
+    "source_pdf": "暂态01-EN电力系统暂态概述与同步发电机模型.pdf",
+    "pdf_page": 45,
+    "printed_page": 45
+  },
+  {
+    "image": "t01-14-swing-equation-per-unit.png",
+    "lecture": "t01",
+    "source_pdf": "暂态01-EN电力系统暂态概述与同步发电机模型.pdf",
+    "pdf_page": 50,
+    "printed_page": 50
+  },
+  {
+    "image": "t02-01-abc-difficulties.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 2,
+    "printed_page": 2
+  },
+  {
+    "image": "t02-02-classical-park-transform.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 6,
+    "printed_page": 6
+  },
+  {
+    "image": "t02-03-dq0-equivalent-windings.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 10,
+    "printed_page": 10
+  },
+  {
+    "image": "t02-04-orthogonal-park-transform.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 12,
+    "printed_page": 12
+  },
+  {
+    "image": "t02-05-speed-transformer-emf.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 16,
+    "printed_page": 16
+  },
+  {
+    "image": "t02-06-flux-asymmetry.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 20,
+    "printed_page": 20
+  },
+  {
+    "image": "t02-07-per-unit-park-equations.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 23,
+    "printed_page": 23
+  },
+  {
+    "image": "t02-08-standard-parameters-table.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 26,
+    "printed_page": 26
+  },
+  {
+    "image": "t02-09-5th-order-model.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 29,
+    "printed_page": 29
+  },
+  {
+    "image": "t02-10-3rd-order-model.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 30,
+    "printed_page": 30
+  },
+  {
+    "image": "t02-11-2nd-order-classical.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 32,
+    "printed_page": 32
+  },
+  {
+    "image": "t02-12-generator-phasor-diagram.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 37,
+    "printed_page": 37
+  },
+  {
+    "image": "t02-13-smib-phasor-diagram.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 40,
+    "printed_page": 40
+  },
+  {
+    "image": "t02-14-power-angle-Eq.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 41,
+    "printed_page": 41
+  },
+  {
+    "image": "t02-15-power-angle-Eq-prime.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 42,
+    "printed_page": 42
+  },
+  {
+    "image": "t02-16-other-components-models.png",
+    "lecture": "t02",
+    "source_pdf": "暂态02-EN同步发电机的派克方程模型及模型简化.pdf",
+    "pdf_page": 46,
+    "printed_page": 46
+  }
+]

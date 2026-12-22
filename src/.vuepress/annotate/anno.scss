@@ -328,7 +328,7 @@ mark.anno-hl.anno-new,
 
 /* ---------- 批注栏开关 ---------- */
 .anno-fab {
-  // 与主题「返回顶部」按钮同轴居中对齐（right: 1rem, 48x48）
+  // 与主题「返回顶部」按钮同轴居中对齐
   position: fixed;
   right: 1rem;
   bottom: 7.75rem;
@@ -348,7 +348,7 @@ mark.anno-hl.anno-new,
     color 0.2s;
 
   &:hover {
-    transform: translateY(-3px) scale(1.04);
+    transform: translateY(-2px) scale(1.04);
   }
 
   &.open {
@@ -370,6 +370,19 @@ mark.anno-hl.anno-new,
     font-weight: 600;
     line-height: 18px;
     box-shadow: 0 0 0 2px var(--vp-c-bg);
+  }
+
+  @media (min-width: 1180px) {
+    // 宽屏阅读页落在右缘独立通道（与 .vp-back-to-top-button 严格同轴 42x42），绝不压盖旁注卡片
+    right: var(--rd-fab-edge, 12px);
+    bottom: 5rem;
+    width: var(--rd-fab-size, 42px);
+    height: var(--rd-fab-size, 42px);
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
   }
 
   @media (max-width: 719px) {
@@ -724,29 +737,30 @@ mark.anno-hl.anno-new,
 /* ---------- 旁注（宽屏） ---------- */
 // 右侧栏的留白由 reading.scss 统一处理
 
-// 连线：从正文右缘的小圆点指向卡片
+// 连线：视口级 fixed SVG（尺寸恒为视口大小，彻底规避长文章/高分屏下超大 SVG 触发 GPU 纹理上限导致整层消失的问题）
 .anno-links {
-  position: absolute;
-  top: 0;
-  left: 0;
+  position: fixed;
+  inset: 0;
   z-index: 55;
+  width: 100%;
+  height: 100%;
   overflow: visible;
   pointer-events: none;
 
   g {
-    color: var(--anno-solid);
-    opacity: 0.34;
-    transition: opacity 0.25s ease;
+    color: var(--anno-solid, var(--vp-c-accent));
+    opacity: 0.48;
+    transition: opacity 0.22s ease;
 
     &.far {
-      opacity: 0.12;
+      opacity: 0.3;
     }
 
     &.active {
-      opacity: 0.94;
+      opacity: 0.96;
 
       path {
-        stroke-width: 1.5;
+        stroke-width: 1.7;
       }
     }
   }
@@ -754,8 +768,9 @@ mark.anno-hl.anno-new,
   path {
     fill: none;
     stroke: currentcolor;
-    stroke-width: 1.15;
+    stroke-width: 1.25;
     stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
   }
 
   circle {
@@ -841,6 +856,7 @@ mark.anno-hl.anno-hover {
   position: absolute;
   z-index: 60;
   box-sizing: border-box;
+  overflow: visible;
   padding: 9px 12px 8px 13px;
   border: 1px solid var(--rule, var(--vp-c-divider));
   border-radius: 2px 8px 8px 2px;
@@ -853,14 +869,18 @@ mark.anno-hl.anno-hover {
     box-shadow 0.3s,
     border-color 0.3s;
 
-  // 左侧色条：直接落座在右侧目录栏（.rd-toc）的同一条竖直基准线上
+  // 左侧色条：使用整数像素宽度与独立层级，稳定落座在右侧目录栏（.rd-toc）的同一条竖直基准线上，避免子像素裁切或闪烁
   &::before {
     content: "";
     position: absolute;
-    inset: -1px auto -1px -1px;
-    width: 2.5px;
+    top: -1px;
+    bottom: -1px;
+    left: -1px;
+    z-index: 1;
+    width: 3px;
     border-radius: 2px 0 0 2px;
-    background: var(--anno-solid);
+    background: var(--anno-solid, var(--vp-c-accent));
+    pointer-events: none;
   }
 
   &:hover {
@@ -869,7 +889,7 @@ mark.anno-hl.anno-hover {
   }
 
   &.active {
-    border-color: var(--anno-solid);
+    border-color: var(--anno-solid, var(--vp-c-accent));
     box-shadow: var(--anno-shadow);
     transform: translateX(-4px);
     cursor: default;
@@ -884,14 +904,17 @@ mark.anno-hl.anno-hover {
     pointer-events: none;
   }
 
-  // 只高亮、没写批注：缩成一个沿目录轴线对齐的精炼小标签
+  // 只高亮、没写批注：缩成一个沿目录轴线对齐的精炼小标签，悬停展开工具按钮时也不超出旁注栏右缘
   &.bare {
     width: auto !important;
+    max-width: var(--anno-col-w, 236px);
     padding: 4px 12px 4px 12px;
     border-radius: 2px 7px 7px 2px;
 
     &::before {
-      inset: -1px auto -1px -1px;
+      top: -1px;
+      bottom: -1px;
+      left: -1px;
     }
 
     .anno-side-meta {

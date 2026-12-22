@@ -22,6 +22,7 @@ const wide = ref(false);
 const tocOpen = ref(false);
 const card = ref<HTMLElement>();
 const panel = ref<HTMLElement>();
+const tocHasMore = ref(false);
 const tocButton = ref<HTMLButtonElement>();
 const headings = ref<Heading[]>([]);
 const current = ref("");
@@ -199,13 +200,28 @@ function go(heading: Heading) {
   history.replaceState(history.state, "", "#" + encodeURIComponent(heading.slug));
 }
 
+// 判断目录是否还可继续向下滚动，决定是否展示底部柔和渐隐提示
+function syncTocFade() {
+  const box = panel.value;
+  if (!box || !tocOpen.value) {
+    tocHasMore.value = false;
+    return;
+  }
+  tocHasMore.value = box.scrollHeight > box.clientHeight + 2
+    && box.scrollTop + box.clientHeight < box.scrollHeight - 4;
+}
+
 // 沿目录自身的滚动坐标移动细线，避免 scrollIntoView 同时带动正文。
 function alignMarker() {
   const box = panel.value;
-  if (!box || !tocOpen.value) return;
+  if (!box || !tocOpen.value) {
+    tocHasMore.value = false;
+    return;
+  }
   const active = box.querySelector<HTMLElement>(".active");
   if (!active) {
     box.style.setProperty("--marker-height", "0px");
+    syncTocFade();
     return;
   }
   const top = active.offsetTop;
@@ -214,6 +230,7 @@ function alignMarker() {
   box.style.setProperty("--marker-height", active.offsetHeight - 8 + "px");
   if (top < box.scrollTop) box.scrollTop = top;
   else if (bottom > box.scrollTop + box.clientHeight) box.scrollTop = bottom - box.clientHeight;
+  syncTocFade();
 }
 
 let observer: ResizeObserver | undefined;
@@ -374,7 +391,7 @@ onBeforeUnmount(() => {
           <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
-      <nav v-show="tocOpen" id="rd-toc" ref="panel" class="rd-toc" aria-label="此页内容">
+      <nav v-show="tocOpen" id="rd-toc" ref="panel" class="rd-toc" :class="{ 'has-more': tocHasMore }" aria-label="此页内容" @scroll.passive="syncTocFade">
         <a
           v-for="h in headings" :key="h.slug" :href="'#' + h.slug" :title="h.title"
           :class="['lv' + h.level, { active: h.slug === current }]"

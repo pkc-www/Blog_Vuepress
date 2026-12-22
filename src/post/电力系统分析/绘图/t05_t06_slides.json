@@ -1,0 +1,282 @@
+[
+  {
+    "image": "t05-01-sequence-superposition.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 3,
+    "printed_page": 3
+  },
+  {
+    "image": "t05-02-ll-fault-boundary.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 4,
+    "printed_page": 4
+  },
+  {
+    "image": "t05-03-ll-composite-network.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 6,
+    "printed_page": 6
+  },
+  {
+    "image": "t05-04-ll-solution.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 7,
+    "printed_page": 7
+  },
+  {
+    "image": "t05-05-dlg-fault-boundary.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 8,
+    "printed_page": 8
+  },
+  {
+    "image": "t05-06-dlg-composite-network.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 10,
+    "printed_page": 10
+  },
+  {
+    "image": "t05-07-dlg-solution.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 11,
+    "printed_page": 11
+  },
+  {
+    "image": "t05-08-positive-seq-equiv-table.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 13,
+    "printed_page": 13
+  },
+  {
+    "image": "t05-09-slg-impedance.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 15,
+    "printed_page": 15
+  },
+  {
+    "image": "t05-10-ll-impedance.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 16,
+    "printed_page": 16
+  },
+  {
+    "image": "t05-11-dlg-impedance.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 17,
+    "printed_page": 17
+  },
+  {
+    "image": "t05-12-complex-workflow.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 18,
+    "printed_page": 18
+  },
+  {
+    "image": "t05-13-example-system.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 20,
+    "printed_page": 20
+  },
+  {
+    "image": "t05-14-example-pos-net.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 24,
+    "printed_page": 24
+  },
+  {
+    "image": "t05-15-example-neg-net.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 25,
+    "printed_page": 25
+  },
+  {
+    "image": "t05-16-example-zero-net.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 26,
+    "printed_page": 26
+  },
+  {
+    "image": "t05-17-example-reduction.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 27,
+    "printed_page": 27
+  },
+  {
+    "image": "t05-18-example-solution.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 28,
+    "printed_page": 28
+  },
+  {
+    "image": "t05-19-open-conductor-nets.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 31,
+    "printed_page": 31
+  },
+  {
+    "image": "t05-20-single-phase-break.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 32,
+    "printed_page": 32
+  },
+  {
+    "image": "t05-21-two-phase-break.png",
+    "lecture": "t05",
+    "source_pdf": "暂态05-EN电力系统对称分量法及非对称故障电流分析.pdf",
+    "pdf_page": 33,
+    "printed_page": 33
+  },
+  {
+    "image": "t06-01-mechanical-equilibrium.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 3,
+    "printed_page": 3
+  },
+  {
+    "image": "t06-02-math-stability-def.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 5,
+    "printed_page": 5
+  },
+  {
+    "image": "t06-03-dae-model.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 8,
+    "printed_page": 8
+  },
+  {
+    "image": "t06-04-stability-return-xe.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 10,
+    "printed_page": 10
+  },
+  {
+    "image": "t06-05-stability-new-xe2.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 11,
+    "printed_page": 11
+  },
+  {
+    "image": "t06-06-lyapunov-linearization.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 15,
+    "printed_page": 15
+  },
+  {
+    "image": "t06-07-general-workflow.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 17,
+    "printed_page": 17
+  },
+  {
+    "image": "t06-08-smib-model.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 19,
+    "printed_page": 19
+  },
+  {
+    "image": "t06-09-smib-equilibria.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 21,
+    "printed_page": 21
+  },
+  {
+    "image": "t06-10-point-a-physical.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 22,
+    "printed_page": 22
+  },
+  {
+    "image": "t06-11-point-a-undamped.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 25,
+    "printed_page": 25
+  },
+  {
+    "image": "t06-12-point-a-damped.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 26,
+    "printed_page": 26
+  },
+  {
+    "image": "t06-13-point-b-physical.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 27,
+    "printed_page": 27
+  },
+  {
+    "image": "t06-14-point-b-curves.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 29,
+    "printed_page": 29
+  },
+  {
+    "image": "t06-15-stability-criterion.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 31,
+    "printed_page": 31
+  },
+  {
+    "image": "t06-16-reserve-coefficient.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 32,
+    "printed_page": 32
+  },
+  {
+    "image": "t06-17-eigenvalue-point-a.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 35,
+    "printed_page": 35
+  },
+  {
+    "image": "t06-18-eigenvalue-point-b.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 37,
+    "printed_page": 37
+  },
+  {
+    "image": "t06-19-multimachine-model.png",
+    "lecture": "t06",
+    "source_pdf": "暂态06-EN静态稳定分析.pdf",
+    "pdf_page": 39,
+    "printed_page": 39
+  }
+]

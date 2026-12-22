@@ -9,13 +9,13 @@ const GENERIC_TAGS = ["课程笔记", "习题", "中英双语", "英文"];
 const HUES = [248, 178, 33, 86, 223, 356, 275, 150, 55, 246];
 
 // 封底短介供书架和总目录共用。新课程默认显示 README 的首段。
-const BLURBS: Record<string, string> = {
+export const BLURBS: Record<string, string> = {
   复变函数: "从复平面上的解析函数出发，理解复积分、级数展开与留数计算。",
   信号与系统: "从时域卷积到频域分析，用傅里叶、拉普拉斯与 Z 变换描述连续和离散系统。",
   电磁场: "从静电场、恒定电流场和恒定磁场，走向时变电磁场与准静态场。",
   数字电子技术基础: "从数制与信息编码入手，用逻辑代数分析和设计组合电路与时序电路。",
   电机学: "从磁路和电磁感应出发，分析变压器、同步电机、感应电机与直流电机。",
-  电力系统分析: "建立电网稳态模型，计算潮流，分析电压调节、频率控制和经济调度。",
+  电力系统分析: "建立电网稳态与暂态模型，计算潮流与短路故障，分析电压、频率调节与静态稳定。",
   电力电子基础: "从功率器件到整流桥，分析二极管整流、晶闸管相控整流与直流变换。",
   电力电子进阶: "从 Buck 和 Boost 到双有源桥，结合 MATLAB 仿真研究隔离变换与移相控制。",
   热力学与传热学: "从热力学基本定律推导理想气体和水蒸气的性质，分析实际动力循环。",
@@ -37,12 +37,20 @@ const firstParagraph = (content: string): string =>
     .find((line) => line && !/^[#<\-*>|!\[]/.test(line)) ?? "";
 
 // “第2章 连续时间系统的时域分析” → { no: "2", name: "连续时间系统的时域分析" }
-const splitTitle = (title: string): { no: string | null; name: string } => {
-  const match = title.match(/^第\s*([\d\-–]+)\s*[章讲节]\s*/);
+// “暂态01 电力系统暂态基础与同步发电机电磁暂态” → { no: "暂态01", name: "电力系统暂态基础与同步发电机电磁暂态" }
+export const splitTitle = (title: string): { no: string | null; name: string } => {
+  const lecture = title.match(/^第\s*([\d\-–]+)\s*[章讲节]\s*/);
+  const transient = !lecture ? title.match(/^(暂态)\s*([\d\-–]+)\s*[讲章]?\s*/) : null;
+  const match = lecture ?? transient;
   const name = match ? title.slice(match[0].length) : title;
   // 中英并列的标题只保留中文部分，如“变压器 Transformers” → “变压器”
   const short = name.match(/^(.*[\u4e00-\u9fa5）)])\s+[A-Za-z][\w\s,&-]*$/)?.[1] ?? name;
-  return { no: match ? match[1] : null, name: short };
+  const no = lecture
+    ? lecture[1]
+    : transient
+      ? `${transient[1]}${transient[2].padStart(2, "0")}`
+      : null;
+  return { no, name: short };
 };
 
 const buildIndex = (pages: Page[]) => {

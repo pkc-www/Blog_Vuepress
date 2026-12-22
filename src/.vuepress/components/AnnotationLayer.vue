@@ -64,19 +64,32 @@ const apply = (): void => {
   if (!root) return;
   unwrapAll(root);
   const missing = new Set<string>();
+  const validIds = new Set<string>();
   if (active.value)
     for (const anno of annos.value) {
+      validIds.add(anno.id);
       const index = buildIndex(root);
       const at = locate(index, anno);
       if (at) wrapRange(index, at[0], at[1], anno);
       else missing.add(anno.id);
     }
+  // 清理已不存在的批注状态，防止切页或删除后残留 gone / place 导致连线被跳过
+  for (const id of [...gone]) if (!validIds.has(id)) gone.delete(id);
+  for (const id of [...still]) if (!validIds.has(id)) still.delete(id);
+  for (const id of Object.keys(place)) if (!validIds.has(id)) delete place[id];
   orphans.value = missing;
   alignMathBands(root);
   markActive();
-  void nextTick(relayout);
+  observeToc();
+  void nextTick(() => {
+    relayout();
+    animateLinks(420);
+  });
   if (!mathReady.value && annos.value.some((anno) => hasMath(anno.note)))
-    void loadKatex().then(() => (mathReady.value = true));
+    void loadKatex().then(() => {
+      mathReady.value = true;
+      void nextTick(scheduleRelayout);
+    });
 };
 
 let applyTimer = 0;
@@ -236,18 +249,69 @@ const gone = reactive(new Set<string>());
 const cardEls = new Map<string, HTMLElement>();
 
 const setCardEl = (id: string, el: unknown): void => {
+  const prev = cardEls.get(id);
   if (el instanceof HTMLElement) {
-    if (cardEls.get(id) !== el) cardResize?.observe(el);
-    cardEls.set(id, el);
-  } else cardEls.delete(id);
+    if (prev !== el) {
+      if (prev) cardResize?.unobserve(prev);
+      cardResize?.observe(el);
+      cardEls.set(id, el);
+      scheduleRelayout();
+    }
+  } else {
+    if (prev) cardResize?.unobserve(prev);
+    cardEls.delete(id);
+  }
 };
 
 const navbarBottom = (): number =>
   document.querySelector(".vp-navbar")?.getBoundingClientRect().bottom ?? 64;
 
+// 采集一条批注全部有效高亮矩形，避免首段为空矩形或跨行高亮仅首行滚出导航栏时就提前隐藏
+const markBounds = (id: string, nav: number): { anchor: DOMRect; out: boolean } | null => {
+  const rects: DOMRect[] = [];
+  for (const el of marksOf(id)) {
+    for (const r of el.getClientRects()) {
+      if (r.width > 0 && r.height > 0) rects.push(r);
+    }
+    if (!rects.length) {
+      const box = el.getBoundingClientRect();
+      if (box.width > 0 && box.height > 0) rects.push(box);
+    }
+  }
+  if (!rects.length) return null;
+  const visible = rects.find((r) => r.bottom >= nav);
+  return {
+    anchor: visible ?? rects[0],
+    out: rects.every((r) => r.bottom < nav),
+  };
+};
+
+let moveFrame1 = 0;
+let moveFrame2 = 0;
+const cancelMoves = (): void => {
+  cancelAnimationFrame(moveFrame1);
+  cancelAnimationFrame(moveFrame2);
+  moveFrame1 = 0;
+  moveFrame2 = 0;
+};
+
+let observedToc: HTMLElement | null = null;
+const observeToc = (): void => {
+  const toc = document.querySelector<HTMLElement>(".rd-toc-card");
+  if (toc === observedToc) return;
+  if (observedToc) contentResize?.unobserve(observedToc);
+  observedToc = toc;
+  if (toc) contentResize?.observe(toc);
+};
+
 // 卡片与右侧「此页内容」纵轴完全对齐；被目录挡住的排到目录下方；挤在一起时依次往下排
 const relayout = (): void => {
-  if (!margin.value) return;
+  if (!margin.value) {
+    links.value = [];
+    return;
+  }
+  cancelMoves();
+  observeToc();
   const sy = window.scrollY;
   const nav = navbarBottom();
   const toc = document.querySelector<HTMLElement>(".rd-toc-card");
@@ -258,30 +322,31 @@ const relayout = (): void => {
     ? railRect.left
     : tocRect
       ? tocRect.left + 6.4
-      : document.documentElement.clientWidth - EDGE - COLUMN;
+      : document.documentElement.clientWidth - 70 - COLUMN;
   const axisRight = tocRect
     ? tocRect.right
-    : document.documentElement.clientWidth - EDGE;
+    : document.documentElement.clientWidth - 70;
   gutter.left = Math.round(axisLeft);
-  gutter.width = Math.max(180, Math.round(axisRight - axisLeft));
-  const floorView = (tocRect ? tocRect.bottom : nav) + 16;
+  gutter.width = Math.max(176, Math.round(axisRight - axisLeft));
+  const floorView = (tocRect ? tocRect.bottom : nav) + 14;
   const items = annos.value
     .filter((anno) => !orphans.value.has(anno.id))
     .flatMap((anno) => {
-      const rect = marksOf(anno.id)[0]?.getClientRects()[0];
-      if (!rect) return [];
+      const bounds = markBounds(anno.id, nav);
+      if (!bounds) return [];
       return [{
         id: anno.id,
-        want: sy + rect.top - 6,
+        want: sy + bounds.anchor.top - 6,
         floor: sy + floorView,
-        out: rect.bottom < nav,
-        h: cardEls.get(anno.id)?.offsetHeight ?? 60,
+        out: bounds.out,
+        h: cardEls.get(anno.id)?.offsetHeight || 60,
       }];
     })
     .sort((a, b) => a.want - b.want);
 
   const moves: [string, { y: number; fixed: boolean }][] = [];
   let prev: { y: number; h: number; fixed: boolean } | null = null;
+  let shifted = false;
   for (const item of items) {
     const el = cardEls.get(item.id);
     if (item.out) {
@@ -316,38 +381,56 @@ const relayout = (): void => {
       place[item.id] = target;
       still.add(item.id);
       moves.push([item.id, target]);
+      shifted = true;
     } else if (old && el && old.fixed !== fixed) {
       // 换定位方式时先原地切换（不动画），下一帧再滑到目标位置
       const top = el.getBoundingClientRect().top;
       place[item.id] = { y: fixed ? top : top + sy, fixed };
       still.add(item.id);
       moves.push([item.id, target]);
-    } else place[item.id] = target;
+      shifted = true;
+    } else {
+      if (!old || Math.abs(old.y - target.y) > 0.5 || old.fixed !== target.fixed) shifted = true;
+      place[item.id] = target;
+    }
   }
-  if (moves.length)
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
+  if (moves.length) {
+    moveFrame1 = requestAnimationFrame(() => {
+      moveFrame1 = 0;
+      moveFrame2 = requestAnimationFrame(() => {
+        moveFrame2 = 0;
         still.clear();
         for (const [id, target] of moves) place[id] = target;
-        animateLinks();
-      }),
-    );
+        void nextTick(() => {
+          drawLinks();
+          animateLinks();
+        });
+      });
+    });
+  } else {
+    still.clear();
+  }
   drawLinks();
+  void nextTick(() => {
+    drawLinks();
+    if (shifted) animateLinks(450);
+  });
 };
 
 let frame = 0;
 const scheduleRelayout = (): void => {
   cancelAnimationFrame(frame);
   frame = requestAnimationFrame(() => {
+    frame = 0;
     relayout();
     animateLinks();
   });
 };
 
-/* ---------- 连线：从正文右缘指向批注卡片 ---------- */
+/* ---------- 连线：从正文右缘指向批注卡片（视口坐标系 fixed SVG） ---------- */
 
 const links = ref<{ id: string; d: string; x: number; y: number; color: AnnoColor; far: boolean }[]>([]);
-const linkBox = reactive({ w: 0, h: 0 });
+const linkBox = reactive({ w: 0, h: 0, nav: 0 });
 
 const drawLinks = (): void => {
   const root = contentRoot();
@@ -355,21 +438,28 @@ const drawLinks = (): void => {
     links.value = [];
     return;
   }
-  const sy = window.scrollY;
+  const vw = document.documentElement.clientWidth;
+  const vh = window.innerHeight;
+  const nav = navbarBottom();
   const rawX0 = root.getBoundingClientRect().right + 6;
-  linkBox.w = document.documentElement.clientWidth;
-  linkBox.h = document.documentElement.scrollHeight;
+  linkBox.w = vw;
+  linkBox.h = vh;
+  linkBox.nav = Math.max(0, Math.round(nav));
   const out: typeof links.value = [];
   for (const anno of annos.value) {
     const card = cardEls.get(anno.id);
-    const rect = marksOf(anno.id)[0]?.getClientRects()[0];
-    if (!card || !rect || orphans.value.has(anno.id) || gone.has(anno.id)) continue;
+    if (!card || orphans.value.has(anno.id) || gone.has(anno.id)) continue;
+    const bounds = markBounds(anno.id, nav);
+    if (!bounds || bounds.out) continue;
     const box = card.getBoundingClientRect();
+    if (box.width <= 0 || box.height <= 0) continue;
+    const y0 = Math.max(nav + 4, bounds.anchor.top + bounds.anchor.height / 2);
+    const y1 = box.top + Math.min(18, box.height / 2);
+    // 仅绘制落入当前视口及缓冲区的连线，保持 SVG 极轻量且绝不超限
+    if (Math.max(y0, y1) < nav - 60 || Math.min(y0, y1) > vh + 80) continue;
     const x1 = box.left - 2;
-    const x0 = Math.min(rawX0, x1 - 16);
-    const y0 = rect.top + rect.height / 2 + sy;
-    const y1 = box.top + Math.min(18, box.height / 2) + sy;
-    const dx = Math.max(12, Math.min(64, (x1 - x0) * 0.45));
+    const x0 = Math.min(rawX0, x1 - 14);
+    const dx = Math.max(10, Math.min(64, (x1 - x0) * 0.45));
     out.push({
       id: anno.id,
       d: `M${x0},${y0} C${x0 + dx},${y0} ${x1 - dx},${y1} ${x1},${y1}`,
@@ -398,8 +488,12 @@ const animateLinks = (ms = 560): void => {
 let scrollFrame = 0;
 const onScroll = (): void => {
   if (!margin.value) return;
+  drawLinks();
   cancelAnimationFrame(scrollFrame);
-  scrollFrame = requestAnimationFrame(relayout);
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = 0;
+    relayout();
+  });
 };
 
 let contentResize: ResizeObserver | null = null;
@@ -544,9 +638,15 @@ onContentUpdated((reason) => {
 });
 
 watch(() => route.path, () => {
+  cancelMoves();
   closeBubble();
   bar.show = false;
   filter.value = "all";
+  hovered.value = "";
+  gone.clear();
+  still.clear();
+  for (const id of Object.keys(place)) delete place[id];
+  links.value = [];
 });
 watch(() => state.owner, scheduleApply);
 // 从仓库同步下来新数据时重画
@@ -558,8 +658,15 @@ watch(() => bubble.id, () => {
 watch(() => bubble.editing, scheduleRelayout);
 watch(margin, (on) => {
   document.documentElement.classList.toggle("anno-margin", on);
-  // 版心宽度变化后重新对齐
-  void nextTick(() => window.setTimeout(relayout, 50));
+  if (!on) {
+    links.value = [];
+    return;
+  }
+  // 版心宽度与目录高度变化后重新对齐
+  void nextTick(() => window.setTimeout(() => {
+    relayout();
+    animateLinks(420);
+  }, 50));
 });
 
 onMounted(async () => {
@@ -585,8 +692,16 @@ onMounted(async () => {
 });
 
 onBeforeUnmount(() => {
+  cancelMoves();
+  cancelAnimationFrame(frame);
+  cancelAnimationFrame(scrollFrame);
+  cancelAnimationFrame(linkFrame);
+  window.clearTimeout(applyTimer);
+  window.clearTimeout(hideTimer);
+  window.clearTimeout(selTimer);
   contentResize?.disconnect();
   cardResize?.disconnect();
+  observedToc = null;
   window.removeEventListener("resize", scheduleRelayout);
   window.removeEventListener("rd-toc-resize", scheduleRelayout);
   window.removeEventListener("scroll", onScroll);
@@ -673,13 +788,14 @@ onBeforeUnmount(() => {
       </div>
     </Transition>
 
-    <!-- 旁注：宽屏时批注卡片排在正文右侧，和高亮对齐，用细线连到原文 -->
+    <!-- 旁注：宽屏时批注卡片排在正文右侧，和高亮对齐，用细线连到原文（视口级 fixed SVG，避免超长页面触发 GPU 裁切） -->
     <svg
-      v-if="margin && links.length"
+      v-if="margin"
       class="anno-links"
       :width="linkBox.w"
       :height="linkBox.h"
       :viewBox="`0 0 ${linkBox.w} ${linkBox.h}`"
+      :style="linkBox.nav ? { clipPath: `inset(${linkBox.nav}px 0 0 0)` } : undefined"
       aria-hidden="true"
     >
       <g
@@ -691,7 +807,7 @@ onBeforeUnmount(() => {
         <circle :cx="link.x" :cy="link.y" r="2.6" />
       </g>
     </svg>
-    <div v-if="margin" class="anno-margin-col">
+    <div v-if="margin" class="anno-margin-col" @transitionend="drawLinks">
       <TransitionGroup name="anno-side">
         <article
           v-for="anno in annos"
@@ -705,6 +821,7 @@ onBeforeUnmount(() => {
             top: `${place[anno.id]?.y ?? 0}px`,
             left: `${gutter.left}px`,
             width: `${gutter.width}px`,
+            '--anno-col-w': `${gutter.width}px`,
           }"
           @click="onCardClick(anno)"
           @mouseenter="hovered = anno.id; marksOf(anno.id).forEach((el) => el.classList.add('anno-hover'))"
