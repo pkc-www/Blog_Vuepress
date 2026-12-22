@@ -684,11 +684,11 @@
       "pos": 902,
       "page": "/post/电力系统分析/第10讲-无功功率与电压调节.html",
       "pageTitle": "第10讲 无功功率与电压调节",
-      "color": "yellow",
+      "color": "blue",
       "note": "取非零电压解：\n$$\n\\boxed{U=\\frac{E\\cos\\delta}{1+X_\\Sigma B_D}}\n$$",
       "id": "mxxhjznvzwqf",
       "created": 1797870297163,
-      "updated": 1797907769331
+      "updated": 1797907780117
     }
   ],
   "deleted": [
