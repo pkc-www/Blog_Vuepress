@@ -728,6 +728,19 @@
       "id": "mxy4an2mjcbz",
       "created": 1797908492110,
       "updated": 1797908492110
+    },
+    {
+      "quote": "网络净无功损耗 QL",
+      "prefix": "QC​ 包括并联电容器及线路充电无功；也可将这些统一计入带符号的",
+      "suffix": "​，写成课件的 ∑QG​=∑QD​+∑QL​。净无功损耗不必总为",
+      "pos": 1418,
+      "page": "/post/电力系统分析/第10讲-无功功率与电压调节.html",
+      "pageTitle": "第10讲 无功功率与电压调节",
+      "color": "yellow",
+      "note": "",
+      "id": "mxy4mvg9ddxz",
+      "created": 1797909062841,
+      "updated": 1797909062841
     }
   ],
   "deleted": [
