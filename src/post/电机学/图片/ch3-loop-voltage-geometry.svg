@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 275" width="740" height="275">
+  <rect width="740" height="275" fill="#ffffff"/>
+  <line x1="238" y1="20" x2="238" y2="255" stroke="#e2e8f0" stroke-width="1.2"/>
+  <line x1="476" y1="20" x2="476" y2="255" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="119.0" y="24.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" font-style="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle">Segment ab (into page)</text>
+  <line x1="52.00" y1="168.00" x2="177.16" y2="168.00" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="184.00,168.00 174.50,171.80 174.50,164.20" fill="#b91c1c"/>
+  <line x1="52.00" y1="168.00" x2="106.57" y2="73.92" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="110.00,68.00 108.52,78.12 101.95,74.31" fill="#1d4ed8"/>
+  <path d="M 90.00 168.00 A 38.00 38.00 0 0 0 71.00 135.09" fill="none" stroke="#15803d" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="196.0" y="168.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="15" font-weight="bold" font-style="normal" fill="#b91c1c" text-anchor="start" dominant-baseline="middle">B</text>
+  <text x="120.0" y="68.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="15" font-weight="normal" fill="#1d4ed8" text-anchor="start" dominant-baseline="middle"><tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">ab</tspan></text>
+  <text x="110.0" y="144.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="14.5" font-weight="normal" fill="#15803d" text-anchor="middle" dominant-baseline="middle"><tspan font-style="italic">θ</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">ab</tspan></text>
+  <text x="119.0" y="224.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="14.5" font-weight="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-style="italic">e</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">ba</tspan> = <tspan font-style="italic">vBl</tspan> sin <tspan font-style="italic">θ</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">ab</tspan></text>
+  <text x="357.0" y="24.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" font-style="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle">Segment cd (out of page)</text>
+  <line x1="330.00" y1="102.00" x2="435.16" y2="102.00" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="442.00,102.00 432.50,105.80 432.50,98.20" fill="#b91c1c"/>
+  <line x1="330.00" y1="102.00" x2="283.44" y2="182.09" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="280.00,188.00 281.49,177.88 288.06,181.70" fill="#1d4ed8"/>
+  <path d="M 362.00 102.00 A 32.00 32.00 0 0 1 314.00 129.71" fill="none" stroke="#15803d" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="452.0" y="102.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="15" font-weight="bold" font-style="normal" fill="#b91c1c" text-anchor="start" dominant-baseline="middle">B</text>
+  <text x="274.0" y="196.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="15" font-weight="normal" fill="#1d4ed8" text-anchor="end" dominant-baseline="middle"><tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">cd</tspan></text>
+  <text x="364.0" y="140.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="14.5" font-weight="normal" fill="#15803d" text-anchor="middle" dominant-baseline="middle"><tspan font-style="italic">θ</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">cd</tspan></text>
+  <text x="357.0" y="224.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="14.5" font-weight="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-style="italic">e</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">dc</tspan> = <tspan font-style="italic">vBl</tspan> sin <tspan font-style="italic">θ</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">cd</tspan></text>
+  <text x="357.0" y="250.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="13" font-weight="normal" fill="#57606a" text-anchor="middle" dominant-baseline="middle"><tspan font-style="italic">θ</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">cd</tspan> = 180° − <tspan font-style="italic">θ</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">ab</tspan></text>
+  <text x="608.0" y="24.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" font-style="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle">Maximum Flux Area A = 2rl</text>
+  <polygon points="562,114 686,114 636,184 512,184" fill="#dbeafe" fill-opacity="0.48"/>
+  <polyline points="558,184 512,184 562,114 686,114 636,184 584,184" fill="none" stroke="#181a1f" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="558" y1="184" x2="544" y2="206" stroke="#181a1f" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="584" y1="184" x2="570" y2="206" stroke="#181a1f" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="560.00" y1="174.00" x2="560.00" y2="70.12" stroke="#b91c1c" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="560.00,64.00 563.40,72.50 556.60,72.50" fill="#b91c1c"/>
+  <line x1="600.00" y1="174.00" x2="600.00" y2="70.12" stroke="#b91c1c" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="600.00,64.00 603.40,72.50 596.60,72.50" fill="#b91c1c"/>
+  <line x1="640.00" y1="174.00" x2="640.00" y2="70.12" stroke="#b91c1c" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="640.00,64.00 643.40,72.50 636.60,72.50" fill="#b91c1c"/>
+  <text x="600.0" y="50.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="15.5" font-weight="bold" font-style="normal" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle">B</text>
+  <text x="662.0" y="100.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="14.5" font-weight="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle">2<tspan font-style="italic">r</tspan></text>
+  <text x="676.0" y="152.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="16" font-weight="normal" font-style="italic" fill="#181a1f" text-anchor="middle" dominant-baseline="middle">l</text>
+  <text x="608.0" y="232.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="14.5" font-weight="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-style="italic">Φ</tspan><tspan baseline-shift="sub" font-size="72%" font-style="normal">max</tspan> = 2<tspan font-style="italic">rBl</tspan> = <tspan font-style="italic">AB</tspan></text>
+</svg>

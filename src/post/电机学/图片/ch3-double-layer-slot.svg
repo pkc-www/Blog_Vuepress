@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 250" width="500" height="250">
+  <rect width="500" height="250" fill="#ffffff"/>
+  <text x="250.0" y="20.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" font-style="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle">Double-Layer Winding: Top-to-Bottom Slot Arrangement</text>
+  <path d="M 35 106 L 125 106 L 125 156 L 165 156 L 165 106 L 335 106 L 335 156 L 375 156 L 375 106 L 465 106" fill="none" stroke="#181a1f" stroke-width="2.2" stroke-linejoin="miter"/>
+  <line x1="180" y1="131" x2="320" y2="131" stroke="#57606a" stroke-width="1.2" stroke-dasharray="6,5"/>
+  <rect x="133" y="111" width="24" height="17" rx="2" fill="#fef08a" stroke="#b45309" stroke-width="2"/>
+  <rect x="133" y="133" width="24" height="17" rx="2" fill="#f1f5f9" stroke="#57606a" stroke-width="1.6"/>
+  <rect x="343" y="111" width="24" height="17" rx="2" fill="#f1f5f9" stroke="#57606a" stroke-width="1.6"/>
+  <rect x="343" y="133" width="24" height="17" rx="2" fill="#fef08a" stroke="#b45309" stroke-width="2"/>
+  <polyline points="145,111 180,64 260,44" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
+  <polyline points="260,44 392,76 355,133" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-dasharray="7,5" stroke-linecap="round"/>
+  <polyline points="145,128 96,178 175,212" fill="none" stroke="#1d4ed8" stroke-width="2.0"/>
+  <polyline points="355,150 404,186 225,212" fill="none" stroke="#1d4ed8" stroke-width="2.0" stroke-dasharray="7,5"/>
+  <circle cx="175" cy="212" r="3.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <circle cx="225" cy="212" r="3.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="86.0" y="119.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" font-style="normal" fill="#b45309" text-anchor="end" dominant-baseline="middle">Top layer</text>
+  <text x="86.0" y="142.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#57606a" text-anchor="end" dominant-baseline="middle">Bottom layer</text>
+  <text x="412.0" y="119.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#57606a" text-anchor="start" dominant-baseline="middle">Top layer</text>
+  <text x="412.0" y="142.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" font-style="normal" fill="#b45309" text-anchor="start" dominant-baseline="middle">Bottom layer</text>
+  <text x="148.0" y="173.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" font-style="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle">Slot 1</text>
+  <text x="322.0" y="174.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="13" font-weight="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600">Slot 1 + </tspan><tspan font-style="italic">y</tspan><tspan baseline-shift="sub" font-size="72%" font-style="normal">1</tspan></text>
+  <text x="250.0" y="234.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#57606a" text-anchor="middle" dominant-baseline="middle">One coil occupies the top of one slot and the bottom of another (enabling y &lt; 1)</text>
+</svg>

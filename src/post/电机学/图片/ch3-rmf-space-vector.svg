@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 310" width="780" height="310">
+  <rect width="780" height="310" fill="#ffffff"/>
+  <line x1="234" y1="18" x2="234" y2="292" stroke="#e2e8f0" stroke-width="1.2"/>
+  <line x1="526" y1="18" x2="526" y2="292" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="117.0" y="22.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" font-style="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle">1. Pulsating Space Vector</text>
+  <line x1="28" y1="192" x2="208" y2="192" stroke="#57606a" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="46.00" y1="192.00" x2="150.75" y2="104.39" stroke="#181a1f" stroke-width="2.4" stroke-linecap="round"/>
+  <polygon points="156.00,100.00 151.15,109.01 146.27,103.18" fill="#181a1f"/>
+  <line x1="46.00" y1="192.00" x2="71.93" y2="119.76" stroke="#1d4ed8" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="74.00,114.00 74.33,123.15 67.93,120.85" fill="#1d4ed8"/>
+  <line x1="46.00" y1="192.00" x2="119.97" y2="179.05" stroke="#b91c1c" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="126.00,178.00 118.21,182.81 117.04,176.12" fill="#b91c1c"/>
+  <path d="M 93.56 149.18 A 64.00 64.00 0 0 0 72.03 133.53" fill="none" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="70.93,133.05 77.97,133.22 75.77,138.16" fill="#1d4ed8"/>
+  <path d="M 96.43 152.60 A 64.00 64.00 0 0 1 108.10 176.52" fill="none" stroke="#b91c1c" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="108.39,177.68 104.20,172.03 109.44,170.72" fill="#b91c1c"/>
+  <path d="M 78.00 192.00 A 32.00 32.00 0 0 0 70.51 171.43" fill="none" stroke="#15803d" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="91.0" y="179.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="13.5" font-weight="normal" font-style="italic" fill="#15803d" text-anchor="middle" dominant-baseline="middle">α</text>
+  <text x="160.0" y="86.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="13" font-weight="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle">|<tspan font-style="italic">A</tspan>| = <tspan font-style="italic">A</tspan> cos <tspan font-style="italic">ωt</tspan></text>
+  <text x="72.0" y="96.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="12" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">½ <tspan font-style="italic">A</tspan> (+<tspan font-style="italic">ωt</tspan>)</text>
+  <text x="171.0" y="170.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="12" font-weight="normal" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle">½ <tspan font-style="italic">A</tspan> (−<tspan font-style="italic">ωt</tspan>)</text>
+  <text x="117.0" y="252.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#57606a" text-anchor="middle" dominant-baseline="middle">Decomposed into forward</text>
+  <text x="117.0" y="270.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" font-style="normal" fill="#57606a" text-anchor="middle" dominant-baseline="middle">and backward waves</text>
+  <text x="380.0" y="22.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" font-style="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle">2. Three-Phase Decomposition (t = 0)</text>
+  <line x1="380.00" y1="190.00" x2="380.00" y2="74.84" stroke="#181a1f" stroke-width="2.3" stroke-linecap="round"/>
+  <polygon points="380.00,68.00 383.80,77.50 376.20,77.50" fill="#181a1f"/>
+  <line x1="380.00" y1="190.00" x2="295.92" y2="238.58" stroke="#181a1f" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="290.00,242.00 296.32,233.96 300.13,240.54" fill="#181a1f"/>
+  <line x1="380.00" y1="190.00" x2="464.08" y2="238.58" stroke="#181a1f" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="470.00,242.00 459.87,240.54 463.68,233.96" fill="#181a1f"/>
+  <circle cx="396.7" cy="61.4" r="1.45" fill="#181a1f"/>
+  <text x="392.0" y="70.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="13.5" font-weight="normal" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">aa′</tspan></text>
+  <circle cx="261.3" cy="243.4" r="1.45" fill="#181a1f"/>
+  <text x="282.0" y="252.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="13.5" font-weight="normal" fill="#181a1f" text-anchor="end" dominant-baseline="middle"><tspan font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">bb′</tspan></text>
+  <circle cx="482.7" cy="243.4" r="1.45" fill="#181a1f"/>
+  <text x="478.0" y="252.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="13.5" font-weight="normal" fill="#181a1f" text-anchor="start" dominant-baseline="middle"><tspan font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">cc′</tspan></text>
+  <line x1="354.00" y1="185.00" x2="354.00" y2="119.76" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="354.00,114.00 357.20,122.00 350.80,122.00" fill="#1d4ed8"/>
+  <line x1="369.00" y1="185.00" x2="369.00" y2="119.76" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="369.00,114.00 372.20,122.00 365.80,122.00" fill="#1d4ed8"/>
+  <line x1="406.00" y1="185.00" x2="406.00" y2="119.76" stroke="#1d4ed8" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="406.00,114.00 409.20,122.00 402.80,122.00" fill="#1d4ed8"/>
+  <path d="M 378.74 100.48 A 34.00 34.00 0 0 0 350.04 101.98" fill="none" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="348.98,102.54 353.45,97.11 355.99,101.88" fill="#1d4ed8"/>
+  <text x="308.0" y="136.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="12.5" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle"><tspan font-style="italic">H</tspan>′ (CCW)</text>
+  <text x="308.0" y="154.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="normal" font-style="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">A1, B1, C1</text>
+  <line x1="391.00" y1="185.00" x2="391.00" y2="119.76" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="391.00,114.00 394.20,122.00 387.80,122.00" fill="#b91c1c"/>
+  <line x1="375.00" y1="206.00" x2="336.98" y2="228.10" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="332.00,231.00 337.31,224.21 340.52,229.75" fill="#b91c1c"/>
+  <line x1="385.00" y1="206.00" x2="423.02" y2="228.10" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="428.00,231.00 419.48,229.75 422.69,224.21" fill="#b91c1c"/>
+  <path d="M 381.26 100.48 A 34.00 34.00 0 0 1 409.96 101.98" fill="none" stroke="#b91c1c" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="411.02,102.54 404.01,101.88 406.55,97.11" fill="#b91c1c"/>
+  <circle cx="440.3" cy="134.0" r="1.45" fill="#b91c1c"/>
+  <text x="436.0" y="142.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="12.5" font-weight="normal" fill="#b91c1c" text-anchor="start" dominant-baseline="middle"><tspan font-style="italic">H</tspan><tspan font-style="normal">″</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">A1</tspan></text>
+  <circle cx="327.7" cy="244.0" r="1.45" fill="#b91c1c"/>
+  <text x="334.0" y="252.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="12.5" font-weight="normal" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle"><tspan font-style="italic">H</tspan><tspan font-style="normal">″</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">C1</tspan></text>
+  <circle cx="419.7" cy="244.0" r="1.45" fill="#b91c1c"/>
+  <text x="426.0" y="252.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="12.5" font-weight="normal" fill="#b91c1c" text-anchor="middle" dominant-baseline="middle"><tspan font-style="italic">H</tspan><tspan font-style="normal">″</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">B1</tspan></text>
+  <text x="653.0" y="22.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" font-style="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle">3. Net Rotating Field</text>
+  <line x1="578.00" y1="134.00" x2="578.00" y2="67.20" stroke="#1d4ed8" stroke-width="2.8" stroke-linecap="round"/>
+  <polygon points="578.00,60.00 582.00,70.00 574.00,70.00" fill="#1d4ed8"/>
+  <path d="M 589.24 74.18 A 30.00 30.00 0 0 0 561.22 77.13" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round"/>
+  <polygon points="560.23,77.80 564.11,71.93 567.13,76.40" fill="#1d4ed8"/>
+  <text x="556.0" y="64.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="13.5" font-weight="normal" font-style="italic" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">ω</text>
+  <text x="600.0" y="82.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="13" font-weight="normal" fill="#1d4ed8" text-anchor="start" dominant-baseline="middle"><tspan font-style="italic">H</tspan>′ = <tspan font-style="italic">H</tspan>′<tspan baseline-shift="sub" font-size="72%" font-style="italic">A1</tspan> + <tspan font-style="italic">H</tspan>′<tspan baseline-shift="sub" font-size="72%" font-style="italic">B1</tspan> + <tspan font-style="italic">H</tspan>′<tspan baseline-shift="sub" font-size="72%" font-style="italic">C1</tspan></text>
+  <text x="600.0" y="110.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="14" font-weight="bold" fill="#1d4ed8" text-anchor="start" dominant-baseline="middle">= (3/2) <tspan font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">M</tspan> <tspan font-style="italic">e</tspan><tspan baseline-shift="super" font-size="72%" font-style="italic">jωt</tspan></text>
+  <line x1="578.00" y1="226.00" x2="578.00" y2="189.40" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="578.00,184.00 581.00,191.50 575.00,191.50" fill="#b91c1c"/>
+  <line x1="578.00" y1="226.00" x2="546.66" y2="244.28" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="542.00,247.00 546.97,240.63 549.99,245.81" fill="#b91c1c"/>
+  <line x1="578.00" y1="226.00" x2="609.34" y2="244.28" stroke="#b91c1c" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="614.00,247.00 606.01,245.81 609.03,240.63" fill="#b91c1c"/>
+  <path d="M 555.00 186.16 A 46.00 46.00 0 0 1 595.23 183.35" fill="none" stroke="#b91c1c" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="596.34,183.80 589.31,183.87 591.33,178.86" fill="#b91c1c"/>
+  <text x="632.0" y="226.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="14.5" font-weight="bold" fill="#b91c1c" text-anchor="start" dominant-baseline="middle">⇒  <tspan font-style="italic">H</tspan>″ = 0</text>
+  <text x="653.0" y="280.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" font-style="normal" fill="#15803d" text-anchor="middle" dominant-baseline="middle">Pure circular CCW field</text>
+</svg>
