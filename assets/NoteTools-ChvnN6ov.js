@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/NoteEditor-DOn1MD8I.js","assets/app-xgTEEVe9.js","assets/index-F4wOR0Xg.js","assets/katex-B6vPdZ0d.js"])))=>i.map(i=>d[i]);
+import{o as t,c as s,a,u as e,d as r,_ as c}from"./app-xgTEEVe9.js";import{c as _}from"./knowledge-catalog-CDG36KBt.js";const n={class:"note-tools"},u={__name:"NoteTools",setup(p){const o=r(()=>c(()=>import("./NoteEditor-DOn1MD8I.js"),__vite__mapDeps([0,1,2,3])));return(i,l)=>(t(),s("div",n,[a(e(o),{chapters:e(_)},null,8,["chapters"])]))}};export{u as default};

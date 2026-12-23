@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 496" width="740" height="496">
+  <rect width="740" height="496" fill="#ffffff"/>
+  <line x1="370.00" y1="14.00" x2="370.00" y2="486.00" stroke="#e5e7eb" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4,4"/>
+  <line x1="14.00" y1="250.00" x2="726.00" y2="250.00" stroke="#e5e7eb" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4,4"/>
+  <text x="40.00" y="20.00" font-size="13" fill="#181a1f" font-family="Inter, 'Segoe UI', Arial, sans-serif" text-anchor="start" dominant-baseline="central" font-weight="600">1. ψ = 0° (Cross-Magnetizing)</text>
+  <path d="M 226.91 138.00 A 26.00 26.00 0 0 1 226.91 166.00 L 215.00 166.00 L 215.00 159.00 L 195.00 159.00 L 195.00 166.00 L 183.09 166.00 A 26.00 26.00 0 0 1 183.09 138.00 L 195.00 138.00 L 195.00 145.00 L 215.00 145.00 L 215.00 138.00 Z" fill="#f3f4f6" stroke="#555b66" stroke-width="1.4"/>
+  <line x1="65.00" y1="152.00" x2="307.00" y2="152.00" stroke="#555b66" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <text x="66.84" y="169.00" font-size="12" fill="#555b66" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">d</text>
+  <text x="73.32" y="169.00" font-size="11.0" fill="#555b66" font-family="Inter, 'Segoe UI', Arial, sans-serif" text-anchor="start" dominant-baseline="central">-axis</text>
+  <line x1="205.00" y1="196.00" x2="205.00" y2="37.00" stroke="#555b66" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <text x="227.00" y="40.00" font-size="12" fill="#555b66" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">q</text>
+  <text x="233.48" y="40.00" font-size="11.0" fill="#555b66" font-family="Inter, 'Segoe UI', Arial, sans-serif" text-anchor="start" dominant-baseline="central">-axis (+A, +j)</text>
+  <path d="M 189.79 64.37 A 36.00 36.00 0 0 0 171.17 84.69" fill="none" stroke="#555b66" stroke-width="1.2" stroke-linecap="round"/>
+  <polygon points="171.17,84.69 170.87,78.19 175.57,79.90" fill="#555b66"/>
+  <text x="159.35" y="60.00" font-size="13.5" fill="#555b66" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">ω</text>
+  <line x1="205.00" y1="152.00" x2="205.00" y2="61.76" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="205.00,56.00 208.20,64.00 201.80,64.00" fill="#181a1f"/>
+  <text x="213.26" y="64.00" font-size="14" fill="#181a1f" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">E</text>
+  <circle cx="219.36" cy="53.64" r="1.4" fill="#181a1f"/>
+  <text x="223.28" y="68.20" font-size="9.5" fill="#181a1f" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">0</text>
+  <line x1="205.00" y1="152.00" x2="108.76" y2="152.00" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round"/>
+  <polygon points="103.00,152.00 111.00,148.80 111.00,155.20" fill="#2563eb"/>
+  <text x="131.55" y="169.00" font-size="14" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="141.57" y="173.20" font-size="9.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">f1</text>
+  <line x1="205.00" y1="152.00" x2="205.00" y2="95.76" stroke="#0f766e" stroke-width="2.1" stroke-linecap="round"/>
+  <polygon points="205.00,90.00 208.20,98.00 201.80,98.00" fill="#0f766e"/>
+  <line x1="205.00" y1="152.00" x2="205.00" y2="120.68" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="205.00,116.00 207.60,122.50 202.40,122.50" fill="#dc2626"/>
+  <text x="213.26" y="94.00" font-size="14" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="223.28" y="98.20" font-size="9.5" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">a</text>
+  <text x="216.57" y="120.00" font-size="13.5" fill="#dc2626" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">I</text>
+  <circle cx="219.68" cy="110.01" r="1.4" fill="#dc2626"/>
+  <line x1="103.00" y1="152.00" x2="103.00" y2="90.00" stroke="#555b66" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <line x1="205.00" y1="90.00" x2="103.00" y2="90.00" stroke="#555b66" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <line x1="205.00" y1="152.00" x2="107.92" y2="92.99" stroke="#d97706" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="103.00,90.00 111.50,91.42 108.17,96.89" fill="#d97706"/>
+  <text x="82.01" y="84.00" font-size="14.5" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="92.37" y="88.35" font-size="9.9" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">δ</text>
+  <text x="46.78" y="122.00" font-size="13" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="56.12" y="125.90" font-size="8.8" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">δ</text>
+  <text x="61.22" y="122.00" font-size="13" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central"> &gt; </text>
+  <text x="77.60" y="122.00" font-size="13" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="86.94" y="125.90" font-size="8.8" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">f1</text>
+  <path d="M 172.43 132.43 A 38.00 38.00 0 0 0 167.00 152.00" fill="none" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="151.15" y="140.00" font-size="13" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">θ′</text>
+  <text x="400.00" y="20.00" font-size="13" fill="#181a1f" font-family="Inter, 'Segoe UI', Arial, sans-serif" text-anchor="start" dominant-baseline="central" font-weight="600">2. ψ = 90° (Demagnetizing)</text>
+  <path d="M 586.91 138.00 A 26.00 26.00 0 0 1 586.91 166.00 L 575.00 166.00 L 575.00 159.00 L 555.00 159.00 L 555.00 166.00 L 543.09 166.00 A 26.00 26.00 0 0 1 543.09 138.00 L 555.00 138.00 L 555.00 145.00 L 575.00 145.00 L 575.00 138.00 Z" fill="#f3f4f6" stroke="#555b66" stroke-width="1.4"/>
+  <line x1="425.00" y1="152.00" x2="667.00" y2="152.00" stroke="#555b66" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <text x="426.84" y="169.00" font-size="12" fill="#555b66" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">d</text>
+  <text x="433.32" y="169.00" font-size="11.0" fill="#555b66" font-family="Inter, 'Segoe UI', Arial, sans-serif" text-anchor="start" dominant-baseline="central">-axis</text>
+  <line x1="565.00" y1="196.00" x2="565.00" y2="37.00" stroke="#555b66" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <text x="587.00" y="40.00" font-size="12" fill="#555b66" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">q</text>
+  <text x="593.48" y="40.00" font-size="11.0" fill="#555b66" font-family="Inter, 'Segoe UI', Arial, sans-serif" text-anchor="start" dominant-baseline="central">-axis (+A, +j)</text>
+  <path d="M 549.79 64.37 A 36.00 36.00 0 0 0 531.17 84.69" fill="none" stroke="#555b66" stroke-width="1.2" stroke-linecap="round"/>
+  <polygon points="531.17,84.69 530.87,78.19 535.57,79.90" fill="#555b66"/>
+  <text x="519.36" y="60.00" font-size="13.5" fill="#555b66" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">ω</text>
+  <line x1="565.00" y1="152.00" x2="565.00" y2="61.76" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="565.00,56.00 568.20,64.00 561.80,64.00" fill="#181a1f"/>
+  <text x="573.26" y="64.00" font-size="14" fill="#181a1f" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">E</text>
+  <circle cx="579.36" cy="53.64" r="1.4" fill="#181a1f"/>
+  <text x="583.28" y="68.20" font-size="9.5" fill="#181a1f" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">0</text>
+  <line x1="565.00" y1="152.00" x2="466.76" y2="152.00" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round"/>
+  <polygon points="461.00,152.00 469.00,148.80 469.00,155.20" fill="#2563eb"/>
+  <text x="461.55" y="169.00" font-size="14" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="471.57" y="173.20" font-size="9.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">f1</text>
+  <line x1="565.00" y1="152.00" x2="625.24" y2="152.00" stroke="#0f766e" stroke-width="2.1" stroke-linecap="round"/>
+  <polygon points="631.00,152.00 623.00,155.20 623.00,148.80" fill="#0f766e"/>
+  <line x1="565.00" y1="152.00" x2="598.32" y2="152.00" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="603.00,152.00 596.50,154.60 596.50,149.40" fill="#dc2626"/>
+  <text x="629.26" y="169.00" font-size="14" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="639.28" y="173.20" font-size="9.5" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">a</text>
+  <text x="598.57" y="169.00" font-size="13.5" fill="#dc2626" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">I</text>
+  <circle cx="601.68" cy="159.01" r="1.4" fill="#dc2626"/>
+  <line x1="565.00" y1="145.00" x2="526.04" y2="145.00" stroke="#d97706" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="521.00,145.00 528.00,142.20 528.00,147.80" fill="#d97706"/>
+  <text x="462.02" y="126.00" font-size="13" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="471.36" y="129.90" font-size="8.8" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">δ</text>
+  <text x="476.46" y="126.00" font-size="13" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central"> = </text>
+  <text x="492.84" y="126.00" font-size="13" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="502.18" y="129.90" font-size="8.8" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">f1</text>
+  <text x="510.46" y="126.00" font-size="13" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central"> − </text>
+  <text x="525.54" y="126.00" font-size="13" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="534.88" y="129.90" font-size="8.8" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">a</text>
+  <path d="M 589.00 152.00 A 24.00 24.00 0 0 0 565.00 128.00" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="588.00" y="126.00" font-size="12.5" fill="#dc2626" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">ψ</text>
+  <text x="594.75" y="126.00" font-size="12.5" fill="#dc2626" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central"> = 90°</text>
+  <text x="40.00" y="268.00" font-size="13" fill="#181a1f" font-family="Inter, 'Segoe UI', Arial, sans-serif" text-anchor="start" dominant-baseline="central" font-weight="600">3. ψ = −90° (Magnetizing)</text>
+  <path d="M 226.91 386.00 A 26.00 26.00 0 0 1 226.91 414.00 L 215.00 414.00 L 215.00 407.00 L 195.00 407.00 L 195.00 414.00 L 183.09 414.00 A 26.00 26.00 0 0 1 183.09 386.00 L 195.00 386.00 L 195.00 393.00 L 215.00 393.00 L 215.00 386.00 Z" fill="#f3f4f6" stroke="#555b66" stroke-width="1.4"/>
+  <line x1="65.00" y1="400.00" x2="307.00" y2="400.00" stroke="#555b66" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <text x="66.84" y="417.00" font-size="12" fill="#555b66" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">d</text>
+  <text x="73.32" y="417.00" font-size="11.0" fill="#555b66" font-family="Inter, 'Segoe UI', Arial, sans-serif" text-anchor="start" dominant-baseline="central">-axis</text>
+  <line x1="205.00" y1="444.00" x2="205.00" y2="285.00" stroke="#555b66" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <text x="227.00" y="288.00" font-size="12" fill="#555b66" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">q</text>
+  <text x="233.48" y="288.00" font-size="11.0" fill="#555b66" font-family="Inter, 'Segoe UI', Arial, sans-serif" text-anchor="start" dominant-baseline="central">-axis (+A, +j)</text>
+  <path d="M 189.79 312.37 A 36.00 36.00 0 0 0 171.17 332.69" fill="none" stroke="#555b66" stroke-width="1.2" stroke-linecap="round"/>
+  <polygon points="171.17,332.69 170.87,326.19 175.57,327.90" fill="#555b66"/>
+  <text x="159.35" y="308.00" font-size="13.5" fill="#555b66" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">ω</text>
+  <line x1="205.00" y1="400.00" x2="205.00" y2="309.76" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="205.00,304.00 208.20,312.00 201.80,312.00" fill="#181a1f"/>
+  <text x="213.26" y="312.00" font-size="14" fill="#181a1f" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">E</text>
+  <circle cx="219.36" cy="301.64" r="1.4" fill="#181a1f"/>
+  <text x="223.28" y="316.20" font-size="9.5" fill="#181a1f" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">0</text>
+  <line x1="205.00" y1="400.00" x2="130.76" y2="400.00" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round"/>
+  <polygon points="125.00,400.00 133.00,396.80 133.00,403.20" fill="#2563eb"/>
+  <text x="123.55" y="417.00" font-size="14" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="133.57" y="421.20" font-size="9.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">f1</text>
+  <line x1="205.00" y1="400.00" x2="159.68" y2="400.00" stroke="#0f766e" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="155.00,400.00 161.50,397.40 161.50,402.60" fill="#0f766e"/>
+  <line x1="205.00" y1="400.00" x2="181.32" y2="400.00" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="177.00,400.00 183.00,397.60 183.00,402.40" fill="#dc2626"/>
+  <text x="151.52" y="382.00" font-size="13.5" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="161.20" y="386.05" font-size="9.2" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">a</text>
+  <text x="178.57" y="425.00" font-size="13.5" fill="#dc2626" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">I</text>
+  <circle cx="181.68" cy="415.01" r="1.4" fill="#dc2626"/>
+  <line x1="205.00" y1="393.00" x2="84.76" y2="393.00" stroke="#d97706" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="79.00,393.00 87.00,389.80 87.00,396.20" fill="#d97706"/>
+  <text x="72.67" y="368.00" font-size="13" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="82.01" y="371.90" font-size="8.8" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">δ</text>
+  <text x="87.11" y="368.00" font-size="13" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central"> = </text>
+  <text x="103.49" y="368.00" font-size="13" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="112.83" y="371.90" font-size="8.8" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">f1</text>
+  <text x="121.11" y="368.00" font-size="13" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central"> + </text>
+  <text x="134.89" y="368.00" font-size="13" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="144.23" y="371.90" font-size="8.8" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">a</text>
+  <text x="400.00" y="268.00" font-size="13" fill="#181a1f" font-family="Inter, 'Segoe UI', Arial, sans-serif" text-anchor="start" dominant-baseline="central" font-weight="600">4. General ψ (0° &lt; ψ &lt; 90°)</text>
+  <path d="M 586.91 386.00 A 26.00 26.00 0 0 1 586.91 414.00 L 575.00 414.00 L 575.00 407.00 L 555.00 407.00 L 555.00 414.00 L 543.09 414.00 A 26.00 26.00 0 0 1 543.09 386.00 L 555.00 386.00 L 555.00 393.00 L 575.00 393.00 L 575.00 386.00 Z" fill="#f3f4f6" stroke="#555b66" stroke-width="1.4"/>
+  <line x1="425.00" y1="400.00" x2="667.00" y2="400.00" stroke="#555b66" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <text x="426.84" y="417.00" font-size="12" fill="#555b66" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">d</text>
+  <text x="433.32" y="417.00" font-size="11.0" fill="#555b66" font-family="Inter, 'Segoe UI', Arial, sans-serif" text-anchor="start" dominant-baseline="central">-axis</text>
+  <line x1="565.00" y1="444.00" x2="565.00" y2="285.00" stroke="#555b66" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <text x="587.00" y="288.00" font-size="12" fill="#555b66" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">q</text>
+  <text x="593.48" y="288.00" font-size="11.0" fill="#555b66" font-family="Inter, 'Segoe UI', Arial, sans-serif" text-anchor="start" dominant-baseline="central">-axis (+A, +j)</text>
+  <path d="M 549.79 312.37 A 36.00 36.00 0 0 0 531.17 332.69" fill="none" stroke="#555b66" stroke-width="1.2" stroke-linecap="round"/>
+  <polygon points="531.17,332.69 530.87,326.19 535.57,327.90" fill="#555b66"/>
+  <text x="519.36" y="308.00" font-size="13.5" fill="#555b66" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">ω</text>
+  <line x1="565.00" y1="400.00" x2="565.00" y2="309.76" stroke="#181a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="565.00,304.00 568.20,312.00 561.80,312.00" fill="#181a1f"/>
+  <text x="573.26" y="312.00" font-size="14" fill="#181a1f" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">E</text>
+  <circle cx="579.36" cy="301.64" r="1.4" fill="#181a1f"/>
+  <text x="583.28" y="316.20" font-size="9.5" fill="#181a1f" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">0</text>
+  <line x1="565.00" y1="400.00" x2="464.76" y2="400.00" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round"/>
+  <polygon points="459.00,400.00 467.00,396.80 467.00,403.20" fill="#2563eb"/>
+  <text x="469.55" y="417.00" font-size="14" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="479.57" y="421.20" font-size="9.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">f1</text>
+  <line x1="565.00" y1="400.00" x2="613.34" y2="346.32" stroke="#0f766e" stroke-width="2.1" stroke-linecap="round"/>
+  <polygon points="617.19,342.03 614.22,350.12 609.46,345.84" fill="#0f766e"/>
+  <line x1="565.00" y1="400.00" x2="594.23" y2="367.54" stroke="#dc2626" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="597.36,364.06 594.94,370.63 591.08,367.15" fill="#dc2626"/>
+  <text x="625.46" y="338.03" font-size="14" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="635.48" y="342.23" font-size="9.5" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">a</text>
+  <text x="608.93" y="372.06" font-size="13.5" fill="#dc2626" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">I</text>
+  <circle cx="612.04" cy="362.07" r="1.4" fill="#dc2626"/>
+  <line x1="565.00" y1="400.00" x2="612.87" y2="400.00" stroke="#0f766e" stroke-width="1.6" stroke-linecap="round"/>
+  <polygon points="617.19,400.00 611.19,402.40 611.19,397.60" fill="#0f766e"/>
+  <line x1="617.19" y1="400.00" x2="617.19" y2="342.03" stroke="#555b66" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <line x1="565.00" y1="342.03" x2="617.19" y2="342.03" stroke="#555b66" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <text x="617.33" y="417.00" font-size="13.5" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="627.01" y="421.05" font-size="9.2" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">ad</text>
+  <text x="537.14" y="330.03" font-size="13.5" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="546.82" y="334.08" font-size="9.2" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">aq</text>
+  <line x1="459.00" y1="400.00" x2="511.19" y2="342.03" stroke="#555b66" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <line x1="565.00" y1="342.03" x2="511.19" y2="342.03" stroke="#555b66" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="4,3"/>
+  <line x1="565.00" y1="400.00" x2="515.11" y2="346.26" stroke="#d97706" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="511.19,342.03 518.98,345.72 514.29,350.07" fill="#d97706"/>
+  <text x="487.20" y="336.03" font-size="14.5" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="497.56" y="340.38" font-size="9.9" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">δ</text>
+  <path d="M 587.75 374.73 A 34.00 34.00 0 0 0 565.00 366.00" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="576.36" y="358.00" font-size="13.5" fill="#dc2626" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">ψ</text>
+  <path d="M 535.07 367.75 A 44.00 44.00 0 0 0 521.00 400.00" fill="none" stroke="#d97706" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="506.15" y="378.00" font-size="13" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">θ′</text>
+
+</svg>

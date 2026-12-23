@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" width="520" height="340">
+  <rect width="520" height="340" fill="#ffffff"/>
+  <text x="260.0" y="22.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" font-style="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle">Phasor Polygon of a Distributed Coil Group (q = 3)</text>
+  <line x1="385.0" y1="178.0" x2="283.3" y2="291.0" stroke="#57606a" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="385.0" y1="178.0" x2="238.9" y2="219.9" stroke="#57606a" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="385.0" y1="178.0" x2="238.9" y2="136.1" stroke="#57606a" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="385.0" y1="178.0" x2="283.3" y2="65.0" stroke="#57606a" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="385.0" y1="178.0" x2="241.3" y2="178.0" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <circle cx="385" cy="178" r="3.4" fill="#181a1f"/>
+  <text x="401.0" y="178.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="15" font-weight="normal" font-style="italic" fill="#181a1f" text-anchor="middle" dominant-baseline="middle">O</text>
+  <line x1="283.29" y1="290.96" x2="242.32" y2="225.39" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/>
+  <polygon points="238.89,219.90 246.71,225.62 240.60,229.44" fill="#1d4ed8"/>
+  <circle cx="210.5" cy="256.1" r="1.45" fill="#1d4ed8"/>
+  <text x="219.1" y="265.4" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="14.5" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle"><tspan font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">K11</tspan></text>
+  <line x1="238.89" y1="219.90" x2="238.89" y2="142.58" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/>
+  <polygon points="238.89,136.10 242.49,145.10 235.29,145.10" fill="#1d4ed8"/>
+  <circle cx="188.3" cy="168.7" r="1.45" fill="#1d4ed8"/>
+  <text x="196.9" y="178.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="14.5" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle"><tspan font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">K12</tspan></text>
+  <line x1="238.89" y1="136.10" x2="279.86" y2="70.54" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/>
+  <polygon points="283.29,65.04 281.58,74.58 275.47,70.77" fill="#1d4ed8"/>
+  <circle cx="210.5" cy="81.3" r="1.45" fill="#1d4ed8"/>
+  <text x="219.1" y="90.6" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="14.5" font-weight="normal" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle"><tspan font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">K13</tspan></text>
+  <line x1="238.9" y1="219.9" x2="219.8" y2="189.4" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <path d="M 226.17 199.54 A 24.00 24.00 0 0 1 238.89 195.90" fill="none" stroke="#b45309" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="229.5" y="185.2" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="13.5" font-weight="normal" font-style="italic" fill="#b45309" text-anchor="middle" dominant-baseline="middle">α</text>
+  <line x1="238.9" y1="136.1" x2="238.9" y2="100.1" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <path d="M 238.89 112.10 A 24.00 24.00 0 0 1 251.61 115.75" fill="none" stroke="#b45309" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="248.3" y="101.4" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="13.5" font-weight="normal" font-style="italic" fill="#b45309" text-anchor="middle" dominant-baseline="middle">α</text>
+  <line x1="283.29" y1="290.96" x2="283.29" y2="72.60" stroke="#b91c1c" stroke-width="2.8" stroke-linecap="round"/>
+  <polygon points="283.29,65.04 287.49,75.54 279.09,75.54" fill="#b91c1c"/>
+  <circle cx="300.8" cy="115.8" r="1.45" fill="#b91c1c"/>
+  <text x="295.3" y="126.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="16" font-weight="normal" fill="#b91c1c" text-anchor="start" dominant-baseline="middle"><tspan font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">q1</tspan></text>
+  <path d="M 340.78 190.68 A 46.00 46.00 0 0 1 340.78 165.32" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="327.0" y="177.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="14" font-weight="normal" font-style="italic" fill="#1d4ed8" text-anchor="middle" dominant-baseline="middle">α</text>
+  <path d="M 334.15 234.48 A 76.00 76.00 0 0 1 309.00 178.00" fill="none" stroke="#15803d" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="297.0" y="232.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="14" font-weight="normal" fill="#15803d" text-anchor="middle" dominant-baseline="middle"><tspan font-style="italic">qα</tspan>/2</text>
+  <text x="348.0" y="104.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="14" font-weight="normal" font-style="italic" fill="#57606a" text-anchor="middle" dominant-baseline="middle">R</text>
+  <text x="260.0" y="318.0" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" font-size="14.5" font-weight="normal" fill="#181a1f" text-anchor="middle" dominant-baseline="middle"><tspan font-style="italic">E</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">q1</tspan> = 2<tspan font-style="italic">R</tspan> sin(<tspan font-style="italic">qα</tspan>/2) = <tspan font-style="italic">q E</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">K1</tspan> · <tspan font-style="italic">k</tspan><tspan baseline-shift="sub" font-size="72%" font-style="italic">b1</tspan></text>
+</svg>

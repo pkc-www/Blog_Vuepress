@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 188" width="530" height="188">
+  <rect width="530" height="188" fill="#ffffff"/>
+  <line x1="161.00" y1="148.00" x2="161.00" y2="83.76" stroke="#181a1f" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="161.00,78.00 164.20,86.00 157.80,86.00" fill="#181a1f"/>
+  <line x1="161.00" y1="78.00" x2="161.00" y2="33.76" stroke="#d97706" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="161.00,28.00 164.20,36.00 157.80,36.00" fill="#d97706"/>
+  <line x1="149.00" y1="148.00" x2="149.00" y2="33.76" stroke="#2563eb" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="149.00,28.00 152.20,36.00 145.80,36.00" fill="#2563eb"/>
+  <text x="174.07" y="110.00" font-size="14.5" fill="#181a1f" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">U</text>
+  <circle cx="180.38" cy="99.27" r="1.4" fill="#181a1f"/>
+  <text x="175.79" y="52.00" font-size="14.5" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">j</text>
+  <text x="181.01" y="52.00" font-size="14.5" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">I</text>
+  <circle cx="184.35" cy="41.27" r="1.4" fill="#d97706"/>
+  <text x="186.23" y="52.00" font-size="14.5" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">X</text>
+  <text x="196.59" y="56.35" font-size="9.9" fill="#d97706" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">σ</text>
+  <text x="120.75" y="56.00" font-size="15" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">E</text>
+  <circle cx="127.28" cy="44.90" r="1.4" fill="#2563eb"/>
+  <text x="131.45" y="60.50" font-size="10.2" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">δ</text>
+  <line x1="155.00" y1="148.00" x2="247.24" y2="148.00" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="253.00,148.00 245.00,151.20 245.00,144.80" fill="#dc2626"/>
+  <line x1="155.00" y1="148.00" x2="210.32" y2="148.00" stroke="#0f766e" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="215.00,148.00 208.50,150.60 208.50,145.40" fill="#0f766e"/>
+  <text x="262.39" y="148.00" font-size="14.5" fill="#dc2626" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">I</text>
+  <circle cx="265.73" cy="137.27" r="1.4" fill="#dc2626"/>
+  <text x="205.26" y="167.00" font-size="14" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="215.28" y="171.20" font-size="9.5" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">a</text>
+  <line x1="155.00" y1="148.00" x2="45.76" y2="148.00" stroke="#2563eb" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="40.00,148.00 48.00,144.80 48.00,151.20" fill="#2563eb"/>
+  <line x1="155.00" y1="148.00" x2="103.68" y2="148.00" stroke="#0f766e" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="99.00,148.00 105.50,145.40 105.50,150.60" fill="#0f766e"/>
+  <text x="35.55" y="167.00" font-size="14" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="45.57" y="171.20" font-size="9.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">f1</text>
+  <text x="93.26" y="167.00" font-size="14" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="103.28" y="171.20" font-size="9.5" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">δ</text>
+  <polyline points="161.00,140.00 169.00,140.00 169.00,148.00" fill="none" stroke="#555b66" stroke-width="1.1"/>
+  <text x="320.00" y="44.00" font-size="13" fill="#181a1f" font-family="Inter, 'Segoe UI', Arial, sans-serif" text-anchor="start" dominant-baseline="central" font-weight="600">Purely Inductive Load (ZPF)</text>
+  <text x="320.00" y="74.00" font-size="14" fill="#dc2626" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">cos </text>
+  <text x="346.32" y="74.00" font-size="14" fill="#dc2626" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">φ</text>
+  <text x="353.88" y="74.00" font-size="14" fill="#dc2626" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central"> = 0,   </text>
+  <text x="397.28" y="74.00" font-size="14" fill="#dc2626" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">φ</text>
+  <text x="404.84" y="74.00" font-size="14" fill="#dc2626" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central"> = 90°</text>
+  <text x="320.00" y="102.00" font-size="14" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="330.02" y="106.20" font-size="9.5" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">ad</text>
+  <text x="340.42" y="102.00" font-size="14" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central"> = </text>
+  <text x="358.06" y="102.00" font-size="14" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="368.08" y="106.20" font-size="9.5" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">a</text>
+  <text x="373.53" y="102.00" font-size="14" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">,   </text>
+  <text x="392.01" y="102.00" font-size="14" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="402.03" y="106.20" font-size="9.5" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">aq</text>
+  <text x="412.43" y="102.00" font-size="14" fill="#0f766e" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central"> = 0</text>
+  <text x="320.00" y="130.00" font-size="14.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">E</text>
+  <text x="330.36" y="134.35" font-size="9.9" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">δ</text>
+  <text x="335.99" y="130.00" font-size="14.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central"> = </text>
+  <text x="354.26" y="130.00" font-size="14.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">U</text>
+  <text x="364.12" y="130.00" font-size="14.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central"> + </text>
+  <text x="379.49" y="130.00" font-size="14.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">I</text>
+  <text x="384.71" y="130.00" font-size="14.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">X</text>
+  <text x="395.07" y="134.35" font-size="9.9" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">σ</text>
+  <text x="320.00" y="158.00" font-size="14.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="330.36" y="162.35" font-size="9.9" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">δ</text>
+  <text x="335.99" y="158.00" font-size="14.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central"> = </text>
+  <text x="354.26" y="158.00" font-size="14.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="364.62" y="162.35" font-size="9.9" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">f1</text>
+  <text x="373.79" y="158.00" font-size="14.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central"> − </text>
+  <text x="390.61" y="158.00" font-size="14.5" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central" font-style="italic">F</text>
+  <text x="400.97" y="162.35" font-size="9.9" fill="#2563eb" font-family="'Times New Roman', Georgia, 'STIX Two Text', serif" text-anchor="start" dominant-baseline="central">a</text>
+
+</svg>
