@@ -471,6 +471,126 @@ test("旁注布局回归：右下角悬浮圆标绝不遮挡批注、左侧色�
   expect(spaMetrics.overlaps).toEqual([]);
 });
 
+test("旁注远距连线回归：第10讲第1节被高卡片或此页内容挤远的卡片连线不与 Font Awesome 冲突且像素真实可见", async ({ page }) => {
+  test.setTimeout(60000);
+  await page.addInitScript((raw) => {
+    localStorage.setItem("anno:v1", raw);
+    localStorage.setItem("anno:owner", "1");
+    // 模拟主题在线加载的 Font Awesome 6 SVG+JS 监听：一旦任意非 .vp-icon 节点带裸类名 .far/.fas/.fab 等即清空其子节点
+    const faRe = /(?:^|\s)(?:fa|fas|far|fal|fat|fad|fab)(?:\s|$)/;
+    const hijack = (root) => {
+      if (!(root instanceof Element)) return;
+      const list = [root, ...root.querySelectorAll("*")];
+      for (const el of list) {
+        if (el.classList.contains("vp-icon")) continue;
+        const cls = el.getAttribute("class") || "";
+        if (faRe.test(cls)) {
+          el.setAttribute("data-fa-i2svg", "");
+          el.innerHTML = "<svg data-prefix=\"far\" data-icon=\"null\"><undefined></undefined></svg>";
+        }
+      }
+    };
+    new MutationObserver((records) => {
+      for (const r of records) {
+        if (r.type === "attributes") hijack(r.target);
+        for (const n of r.addedNodes) hijack(n);
+      }
+    }).observe(document.documentElement, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+  }, annoFixture);
+
+  await page.setViewportSize({ width: 1500, height: 920 });
+  await goto(page, annoLongChapter);
+  await expect(page.locator(".anno-side").first()).toBeVisible();
+  if ((await page.locator("html").getAttribute("data-theme")) !== "dark") {
+    await page.locator(".edition-scheme").click();
+  }
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+  // 滚到第10讲第1节（Card 1 高卡片 + 被挤远 350px+ 的 Card 2「恒功率」）
+  await page.evaluate(() => {
+    document.querySelector('[data-anno-id="mxwpg8il22r0"]')?.scrollIntoView({ block: "center", behavior: "instant" });
+    window.scrollBy(0, 120);
+  });
+  await page.waitForTimeout(450);
+
+  const checkSection1 = async (label) => {
+    const data = await page.evaluate(() => {
+      const svg = document.querySelector(".anno-links");
+      const faTrigger = /(?:^|\s)(?:fa|fas|far|fal|fat|fad|fab)(?:\s|$)/;
+      const badFaClasses = [...document.querySelectorAll(".anno-ui, .anno-ui *")]
+        .filter((el) => faTrigger.test(el.getAttribute("class") || ""))
+        .map((el) => `${el.tagName}.${el.getAttribute("class")}`);
+      const gs = svg ? [...svg.querySelectorAll("g")].map((g) => {
+        const p = g.querySelector("path");
+        const c = g.querySelector("circle");
+        const pb = p?.getBoundingClientRect();
+        return {
+          cls: g.getAttribute("class") || "",
+          hijacked: g.hasAttribute("data-fa-i2svg") || Boolean(g.querySelector("undefined")),
+          opacity: parseFloat(getComputedStyle(g).opacity) || 0,
+          hasPath: Boolean(p && p.getAttribute("d")),
+          hasCircle: Boolean(c),
+          pathBox: pb ? { x: pb.x, y: pb.y, width: pb.width, height: pb.height } : null,
+        };
+      }) : [];
+      return { badFaClasses, gs };
+    });
+
+    expect(data.badFaClasses, `${label}: zero FontAwesome prefix classes in .anno-ui`).toEqual([]);
+    expect(data.gs.length, `${label}: both Card 1 and Card 2 links present`).toBeGreaterThanOrEqual(2);
+    for (const g of data.gs) {
+      expect(g.hijacked, `${label}: link not hijacked by FA`).toBe(false);
+      expect(g.hasPath, `${label}: path exists`).toBe(true);
+      expect(g.hasCircle, `${label}: circle dot exists`).toBe(true);
+      expect(g.opacity, `${label}: clear visibility`).toBeGreaterThanOrEqual(0.32);
+    }
+
+    // 确认远距曲线（Card 2，高度 > 200px）存在，并在真实渲染帧缓冲中验证非背景亮色像素
+    const distant = data.gs.find((g) => g.cls.includes("anno-link-far") && g.pathBox && g.pathBox.height > 200);
+    expect(distant, `${label}: distant connector for Card 2 exists`).toBeDefined();
+
+    // 对 Card 2 曲线中部区域截屏，校验真实渲染像素（非纯黑背景）
+    const clip = {
+      x: Math.max(0, Math.floor(distant.pathBox.x - 4)),
+      y: Math.max(0, Math.floor(distant.pathBox.y + 40)),
+      width: Math.max(20, Math.ceil(distant.pathBox.width + 8)),
+      height: Math.max(40, Math.floor(distant.pathBox.height - 80)),
+    };
+    const pngBuf = await page.screenshot({ clip });
+    const pixelCount = await page.evaluate(async (b64) => {
+      const img = new Image();
+      img.src = "data:image/png;base64," + b64;
+      await img.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      const { data } = ctx.getImageData(0, 0, img.width, img.height);
+      let bright = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        // 深色背景约 (18,18,16)，黄色远距连线在 opacity>=0.36 下 R-B 与亮度差显著 > 35
+        if (data[i] - data[i + 2] > 30 && data[i] > 55) bright++;
+      }
+      return bright;
+    }, pngBuf.toString("base64"));
+    expect(pixelCount, `${label}: Card 2 distant curve has real rendered yellow pixels`).toBeGreaterThan(80);
+  };
+
+  // 场景 A：此页内容展开（挤推卡片）
+  await checkSection1("TOC expanded");
+
+  // 场景 B：收起此页内容（与用户反馈截图完全一致的场景）
+  await page.locator(".rd-toc-head").click();
+  await page.waitForTimeout(550);
+  await checkSection1("TOC collapsed");
+});
+
 for (const width of [1363, 1440, 390]) {
   test("多栏与窄屏零溢出 " + width, async ({ page }) => {
     test.setTimeout(90000);

@@ -749,11 +749,12 @@ mark.anno-hl.anno-new,
 
   g {
     color: var(--anno-solid, var(--vp-c-accent));
-    opacity: 0.48;
+    opacity: 0.52;
     transition: opacity 0.22s ease;
 
-    &.far {
-      opacity: 0.3;
+    // 避免使用裸类名 .far（与 Font Awesome 6 SVG+JS 的 regular 图标前缀冲突，会被自动替换为 <svg data-icon="null">）
+    &.anno-link-far {
+      opacity: 0.36;
     }
 
     &.active {

@@ -73,10 +73,11 @@ const apply = (): void => {
       if (at) wrapRange(index, at[0], at[1], anno);
       else missing.add(anno.id);
     }
-  // 清理已不存在的批注状态，防止切页或删除后残留 gone / place 导致连线被跳过
+  // 清理已不存在的批注状态，防止切页或删除后残留 gone / place / ref 回调
   for (const id of [...gone]) if (!validIds.has(id)) gone.delete(id);
   for (const id of [...still]) if (!validIds.has(id)) still.delete(id);
   for (const id of Object.keys(place)) if (!validIds.has(id)) delete place[id];
+  for (const id of [...cardRefFns.keys()]) if (!validIds.has(id)) cardRefFns.delete(id);
   orphans.value = missing;
   alignMathBands(root);
   markActive();
@@ -247,6 +248,7 @@ const still = reactive(new Set<string>());
 // 原文已经滚出导航栏的批注：卡片和连线原地淡出，不滑到目录后面
 const gone = reactive(new Set<string>());
 const cardEls = new Map<string, HTMLElement>();
+const cardRefFns = new Map<string, (el: unknown) => void>();
 
 const setCardEl = (id: string, el: unknown): void => {
   const prev = cardEls.get(id);
@@ -261,6 +263,16 @@ const setCardEl = (id: string, el: unknown): void => {
     if (prev) cardResize?.unobserve(prev);
     cardEls.delete(id);
   }
+};
+
+// 为每条批注复用稳定的 ref 回调，避免 Vue 每次重渲染时因函数引用变化先传 null 再重绑 ResizeObserver
+const cardRef = (id: string): ((el: unknown) => void) => {
+  let fn = cardRefFns.get(id);
+  if (!fn) {
+    fn = (el: unknown) => setCardEl(id, el);
+    cardRefFns.set(id, fn);
+  }
+  return fn;
 };
 
 const navbarBottom = (): number =>
@@ -429,7 +441,7 @@ const scheduleRelayout = (): void => {
 
 /* ---------- 连线：从正文右缘指向批注卡片（视口坐标系 fixed SVG） ---------- */
 
-const links = ref<{ id: string; d: string; x: number; y: number; color: AnnoColor; far: boolean }[]>([]);
+const links = ref<{ id: string; d: string; x: number; y: number; color: AnnoColor; distant: boolean }[]>([]);
 const linkBox = reactive({ w: 0, h: 0, nav: 0 });
 
 const drawLinks = (): void => {
@@ -466,7 +478,7 @@ const drawLinks = (): void => {
       x: x0,
       y: y0,
       color: anno.color,
-      far: Math.abs(y1 - y0) > 120,
+      distant: Math.abs(y1 - y0) > 120,
     });
   }
   links.value = out;
@@ -798,10 +810,11 @@ onBeforeUnmount(() => {
       :style="linkBox.nav ? { clipPath: `inset(${linkBox.nav}px 0 0 0)` } : undefined"
       aria-hidden="true"
     >
+      <!-- 注意：禁止使用裸类名 .far/.fas/.fab 等，主题加载的 Font Awesome 6 SVG+JS 会劫持匹配元素并清空子节点 -->
       <g
         v-for="link in links"
         :key="link.id"
-        :class="[`anno-c-${link.color}`, { active: bubble.id === link.id || hovered === link.id, far: link.far }]"
+        :class="[`anno-c-${link.color}`, { active: bubble.id === link.id || hovered === link.id, 'anno-link-far': link.distant }]"
       >
         <path :d="link.d" />
         <circle :cx="link.x" :cy="link.y" r="2.6" />
@@ -813,7 +826,7 @@ onBeforeUnmount(() => {
           v-for="anno in annos"
           v-show="!orphans.has(anno.id)"
           :key="anno.id"
-          :ref="(el) => setCardEl(anno.id, el)"
+          :ref="cardRef(anno.id)"
           class="anno-side"
           :class="[`anno-c-${anno.color}`, { active: bubble.id === anno.id, still: still.has(anno.id), gone: gone.has(anno.id), bare: !anno.note && !(bubble.editing && bubble.id === anno.id) }]"
           :style="{
