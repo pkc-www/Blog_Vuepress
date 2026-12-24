@@ -819,6 +819,19 @@
       "id": "my0thptepued",
       "created": 1798071745010,
       "updated": 1798071745010
+    },
+    {
+      "quote": "高电压、长线路的充电无功较大，轻载时可能使电压升高，需要并联电抗器吸收多余无功。",
+      "prefix": " 90%线路分布电容发出无功：Qcharging​=U2BL​。",
+      "suffix": "装置 / Device主要控制对象主要特点发电机励磁内电势、无功",
+      "pos": 3692,
+      "page": "/post/电力系统分析/第10讲-无功功率与电压调节.html",
+      "pageTitle": "第10讲 无功功率与电压调节",
+      "color": "yellow",
+      "note": "",
+      "id": "my0thzwu50ab",
+      "created": 1798071758094,
+      "updated": 1798071758094
     }
   ],
   "deleted": [
