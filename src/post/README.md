@@ -1,5 +1,5 @@
 ---
-title: 博文大全
+title: 全部笔记
 icon: book
 article: false
 index: false

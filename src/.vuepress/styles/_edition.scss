@@ -17,7 +17,7 @@
   --font-reading: "Source Serif 4", "Noto Serif SC", "Songti SC", SimSun, serif;
   --font-display: "Noto Serif Display Variable", "Noto Serif SC", "Songti SC", SimSun, serif;
   --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --edition-width: 1160px;
+  --edition-width: 1000px;
   --edition-gutter: clamp(1.25rem, 5.6vw, 5rem);
   --edition-size: min(var(--edition-width), 100% - 2 * var(--edition-gutter));
   // 供批注、资料和旧页面继续使用。

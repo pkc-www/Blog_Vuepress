@@ -53,7 +53,7 @@
   .vp-brand .vp-site-name {
     width: auto;
     color: var(--ink-1);
-    font: 700 1.48rem/1.4 "Playfair Display", var(--font-reading);
+    font: 700 1.38rem/1.4 "Playfair Display", var(--font-reading);
     letter-spacing: -.045em;
   }
   .edition-links {
@@ -88,20 +88,27 @@
   .slimsearch-button {
     box-sizing: border-box;
     gap: .625rem;
-    width: 10.25rem;
+    width: auto;
     height: 2.25rem;
     padding: 0 .55rem 0 .75rem;
-    border: 1px solid var(--rule);
+    border: none;
     border-radius: 6px;
-    background: var(--bg-2);
+    background: transparent;
     color: var(--ink-3);
     font-weight: 400;
     @media (min-width: 1081px) {
-      transition: background-color 180ms, border-color 180ms, color 180ms;
-      .search-icon { transition: transform 220ms cubic-bezier(.2,.8,.2,1); }
-      &:hover { background: var(--surface-hover); border-color: var(--rule-strong); color: var(--ink-1); }
-      &:hover .search-icon { transform: scale(1.09); }
-      &:active .search-icon { transform: scale(.94); }
+      transition: background-color 180ms, color 180ms;
+      &:is(:hover, :focus-visible) {
+        background: var(--surface-hover);
+        color: var(--ink-1);
+        .slimsearch-key-hints { border-color: var(--rule-strong); color: var(--accent); }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .search-icon { transition: transform 220ms cubic-bezier(.2,.8,.2,1); }
+        &:hover .search-icon { transform: scale(1.09); }
+        &:active .search-icon { transform: scale(.94); }
+        &:active .slimsearch-key-hints { transform: translateY(1px); }
+      }
     }
     .search-icon { width: 16px; height: 16px; }
     .slimsearch-placeholder { flex: auto; margin: 0; font-size: .875rem; text-align: left; }
@@ -113,6 +120,7 @@
       border-radius: 4px;
       background: var(--bg-1);
       font: 400 .75rem/1.25 var(--font-mono);
+      transition: color 160ms, border-color 160ms, transform 90ms;
     }
     .slimsearch-key {
       min-width: 0; margin: 0; padding: 0;

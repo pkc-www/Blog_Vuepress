@@ -194,3 +194,38 @@ test("展开途中缩放窗口与搜索面板键盘交互正常", async ({ page 
   await page.mouse.click(12, 12);
   await expect(modal).toHaveCount(0);
 });
+
+test("窄桌面能看到并选中书架两端的课程", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await visitShelf(page, page.locator("#sheet-1"), 1121);
+  const tabs = page.locator(".sp-desk-2d [role='tab']");
+  for (const width of [1121, 1210, 1280]) {
+    await page.setViewportSize({ width, height: 720 });
+    const desk = await page.locator(".sp-desk-2d").boundingBox();
+    const left = await tabs.first().boundingBox();
+    const right = await tabs.last().boundingBox();
+    expect(left.x).toBeGreaterThanOrEqual(desk.x);
+    expect(right.x + right.width).toBeLessThanOrEqual(desk.x + desk.width);
+    for (const tab of [tabs.last(), tabs.first()]) {
+      await tab.click({ position: { x: 24, y: 145 } });
+      await expect(tab).toHaveAttribute("aria-selected", "true");
+    }
+  }
+});
+
+test("窄屏可从书架目录进入全部笔记并筛选章节", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    localStorage.setItem("avalanche:catalog-view", "cinema");
+    localStorage.setItem("avalanche:course-view", "directory");
+  });
+  await page.goto("./");
+  await expect(page.locator(".shelf-directory li")).toHaveCount(11);
+  await page.locator("#latest").getByRole("link", { name: "全部笔记" }).click();
+  await page.getByRole("button", { name: "信号与控制" }).click();
+  await page.getByLabel("搜索课程或章节").fill("拉普拉斯");
+  await page.locator(".pi-chapters a").click();
+  await expect(page.locator(".vp-page-title h1")).toContainText("拉普拉斯变换");
+  await expect(page.locator(".mobile-editor")).toBeVisible();
+});

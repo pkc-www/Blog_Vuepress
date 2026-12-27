@@ -79,7 +79,7 @@ function slotTx(index: number): number {
   return Math.round(left + visualW / 2 - totalW / 2);
 }
 
-// 滚动进入视口时，十张 A4 讲义从右侧顺次丝滑流进成排，落定后切换为 0ms 即时交互响应
+// 滚动进入视口时，各门课程的 A4 讲义从右侧顺次丝滑流进成排，落定后切换为 0ms 即时交互响应
 const stageRef = ref<HTMLElement>();
 const entered = ref(false);
 const settled = ref(false);
@@ -280,7 +280,7 @@ function browse(event: KeyboardEvent) {
 }
 
 const sectionLinks = [
-  { label: "博文大全", sub: "全部课程与实景展陈", to: "/post/" },
+  { label: "全部笔记", sub: "课程目录与章节搜索", to: "/post/" },
   { label: "PDF 资料库", sub: "手写笔记与讲义", to: "/notes/pdfs.html" },
   { label: "知识助手", sub: "本地课程问答", to: "/notes/ask.html" },
   { label: "批注复习", sub: "划词高亮与回顾", to: "/review/" },
@@ -442,7 +442,7 @@ const sectionLinks = [
           ref="shelf"
           class="sp-desk-2d"
           role="tablist"
-          aria-label="十门课程 A4 讲义队列"
+          :aria-label="`${volumes.length} 门课程 A4 讲义队列`"
           @keydown="browse"
         >
           <div

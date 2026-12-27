@@ -117,7 +117,7 @@ function setSlideRef(el: unknown, index: number) {
   if (el instanceof HTMLElement) slideEls.value[index] = el;
 }
 
-function jumpToSlide(index: number) {
+function showPreviewSlide(index: number) {
   activeSlide.value = index;
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   slideEls.value[index]?.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
@@ -211,34 +211,12 @@ const recent = list
   .sort((a, b) => b.date.localeCompare(a.date))
   .slice(0, 5);
 
-const stats = [
-  { label: "课程", value: list.length, unit: "门" },
-  { label: "笔记", value: list.reduce((sum, course) => sum + course.chapters.length, 0), unit: "篇" },
-  { label: "总字数", value: (list.reduce((sum, course) => sum + course.words, 0) / 10000).toFixed(1), unit: "万字" },
-  { label: "最近更新", value: recent[0]?.date.slice(5) ?? "—", datetime: recent[0]?.date },
-];
 </script>
 
 <template>
   <div class="post-index">
-    <!-- 顶部总览与开篇目录（去除冗余傅里叶小组件） -->
-    <div class="pi-container">
-      <header class="pi-hero">
-        <div class="pi-hero-main">
-          <h1 class="pi-title">博文大全</h1>
-          <p class="pi-lead">清华大学电机系专业课程笔记、习题整理与手写 PDF 归档。向下滑动即可逐门浏览每门课的独立实景页，也可直接在下方目录跳转。</p>
-        </div>
-
-        <dl class="pi-stats">
-          <div v-for="item in stats" :key="item.label" class="pi-stat">
-            <dt>{{ item.label }}</dt>
-            <dd>
-              <time v-if="item.datetime" :datetime="item.datetime" :title="item.datetime">{{ item.value }}</time>
-              <template v-else>{{ item.value }}<small v-if="item.unit">{{ item.unit }}</small></template>
-            </dd>
-          </div>
-        </dl>
-      </header>
+    <div class="pi-container pi-overview">
+      <h1 class="pi-title">全部笔记</h1>
 
       <div class="pi-toolbar">
         <div
@@ -276,28 +254,25 @@ const stats = [
             aria-label="目录呈现方式"
             @keydown="changeCatalogView"
           >
-            <button type="button" :aria-pressed="!compact" @click="setCompact(false)">展陈</button>
+            <button type="button" :aria-pressed="!compact" @click="setCompact(false)">预览</button>
             <button type="button" :aria-pressed="compact" @click="setCompact(true)">索引</button>
           </div>
         </div>
       </div>
 
-      <!-- 开篇快览目录：一眼看完所有课程，点击滑达对应独立实景页 -->
-      <nav v-if="showCinema" class="pi-quick-dir" aria-label="课程快速跳转目录">
-        <button
-          v-for="(course, idx) in filtered"
+      <nav v-if="showCinema" class="pi-quick-dir" aria-label="课程笔记目录">
+        <RouteLink
+          v-for="course in filtered"
           :key="course.path"
-          type="button"
+          :to="course.path"
           class="pi-qd-item"
-          :class="{ active: activeSlide === idx }"
           :style="{ '--item-cloth': course.edition.cloth }"
-          @click="jumpToSlide(idx)"
         >
-          <span class="pi-qd-no">{{ course.number }}</span>
+          <span class="pi-qd-no" aria-hidden="true">{{ course.number }}</span>
           <i class="pi-qd-bar" aria-hidden="true"></i>
           <span class="pi-qd-title">{{ course.title }}</span>
           <small>{{ course.chapters.length }} 篇</small>
-        </button>
+        </RouteLink>
       </nav>
 
       <p class="pi-status" role="status">找到 {{ filtered.length }} 门课程</p>
@@ -346,15 +321,15 @@ const stats = [
             <span>{{ activeCourse.edition.sceneCaption }}</span>
           </div>
 
-          <div class="pi-rail" role="navigation" aria-label="切换展陈课程">
+          <div class="pi-rail" role="navigation" aria-label="切换课程预览">
             <button
               v-for="(course, idx) in filtered"
               :key="course.path"
               type="button"
               :class="{ active: idx === activeSlide }"
               :title="`${course.number} ${course.title}`"
-              :aria-label="`跳转到 ${course.title}`"
-              @click="jumpToSlide(idx)"
+              :aria-label="`预览 ${course.title}`"
+              @click="showPreviewSlide(idx)"
             >
               <span>{{ course.number }}</span>
             </button>
@@ -529,6 +504,9 @@ const stats = [
     color: var(--accent);
   }
 
+  // 目录已有课程色标，避免正文链接的下划线贯穿编号和篇数。
+  a.pi-qd-item:hover { text-decoration: none; }
+
   :where(button) {
     padding: 0;
     border: 0;
@@ -556,53 +534,12 @@ const stats = [
   margin-inline: auto;
 }
 
-/* 顶部简洁排印页头（已去除傅里叶波小组件） */
-.pi-hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px 48px;
-  padding-block: clamp(38px, 4.8vw, 68px) clamp(26px, 3.2vw, 40px);
+.pi-overview { width: var(--edition-size); }
 
-  .pi-hero-main { max-width: 620px; }
-
-  .pi-title {
-    color: var(--ink-1);
-    font: 700 clamp(40px, 4.6vw, 64px)/1.14 var(--font-display);
-    letter-spacing: 0.04em;
-  }
-
-  .pi-lead {
-    margin-top: 14px;
-    font: 16px/1.78 var(--font-reading);
-    color: var(--ink-3);
-    text-wrap: pretty;
-  }
-
-  .pi-stats {
-    display: flex;
-    align-items: center;
-  }
-}
-
-.pi-stat {
-  & + & {
-    margin-inline-start: clamp(14px, 1.8vw, 28px);
-    padding-inline-start: clamp(14px, 1.8vw, 28px);
-    border-inline-start: 1px solid var(--rule);
-  }
-
-  dt { color: var(--ink-3); font-size: 12.5px; }
-
-  dd {
-    margin-top: 5px;
-    color: var(--ink-1);
-    font: 500 clamp(22px, 2.2vw, 30px)/1.2 var(--font-mono);
-    white-space: nowrap;
-  }
-
-  small { margin-left: 4px; color: var(--ink-3); font: 13px var(--font-ui); }
+.pi-title {
+  padding-block: clamp(2rem, 4.5vw, 4rem) 1.5rem;
+  color: var(--ink-1);
+  font: 700 clamp(1.8rem, 4vw, 2.45rem)/1.42 var(--font-reading);
 }
 
 .pi-toolbar {
@@ -725,35 +662,41 @@ const stats = [
   }
 }
 
-/* 开篇快速跳转目录 */
 .pi-quick-dir {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px 14px;
-  padding-block: 22px 30px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  column-gap: clamp(1rem, 2.3vw, 2rem);
+  padding-block: .5rem 1.5rem;
 }
 
 .pi-qd-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 11px;
-  border: 1px solid var(--rule);
-  border-radius: 5px;
-  background: var(--bg-2);
-  text-align: left;
-  transition: border-color 160ms ease, background-color 160ms ease, transform 180ms ease;
+  gap: .55rem;
+  min-height: 3.25rem;
+  border-bottom: 1px solid var(--rule);
 
-  &:hover, &.active {
-    border-color: var(--accent);
-    background: var(--bg-elevated);
-    transform: translateY(-1px);
+  transition: border-color 180ms ease, background-color 140ms ease;
+
+  &:is(:hover, :focus-visible, :active) {
+    border-color: var(--item-cloth);
+    .pi-qd-title { color: var(--accent); }
+  }
+  &:active { background: color-mix(in srgb, var(--item-cloth) 10%, transparent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pi-qd-bar, .pi-qd-title { transition: transform 200ms cubic-bezier(.22, 1, .36, 1), color 160ms; }
+    &:is(:hover, :focus-visible) {
+      .pi-qd-bar { transform: scaleY(1.35); }
+      .pi-qd-title { transform: translateX(2px); }
+    }
+    &:active .pi-qd-bar { transform: scaleY(.9); }
   }
 
   .pi-qd-no { font: 500 11.5px/1 var(--font-mono); color: var(--ink-3); flex: none; }
   .pi-qd-bar { width: 4px; height: 16px; border-radius: 2px; background: var(--item-cloth); flex: none; }
   .pi-qd-title {
-    font: 600 13.5px/1.25 var(--font-reading);
+    font: 600 .95rem/1.35 var(--font-reading);
     color: var(--ink-1);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1152,7 +1095,6 @@ const stats = [
 }
 
 @media (max-width: 1080px) {
-  .pi-quick-dir { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pi-rail { display: none; }
 }
@@ -1183,7 +1125,7 @@ const stats = [
   .pi-slide-book {
     position: relative;
     overflow: hidden;
-    padding: 30px 16px 36px;
+    padding: 30px min(4vw, 16px) 36px;
   }
 
   .pi-mobile-scene {
@@ -1223,15 +1165,14 @@ const stats = [
   }
 
   .pi-controls { width: 100%; justify-content: space-between; }
-  .pi-search { flex: 1; max-width: none; font-size: 16px; }
+  .pi-search { flex: 1; min-width: 0; max-width: none; font-size: 16px; }
 }
 
 @media (max-width: 680px) {
-  .pi-quick-dir { grid-template-columns: 1fr; }
   .pi-grid { grid-template-columns: 1fr; }
-  .pi-hero { padding-block: 28px 20px; }
-  .pi-stat + .pi-stat { margin-inline-start: 3vw; padding-inline-start: 3vw; }
-  .pi-stat dd { font-size: clamp(18px, 5.4vw, 24px); }
+  .pi-qd-item { min-height: 2.85rem; }
+  .pi-controls { gap: .65rem; }
+  .pi-view-switch button { padding-inline: .65rem; }
 
   .pi-filters {
     width: 100%;

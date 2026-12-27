@@ -25,27 +25,44 @@ test.beforeEach(async ({ page }) => {
   await page.route(/^https?:\/\/(?!127\.0\.0\.1:)/, (route) => route.abort());
 });
 
-test("首页整屏封面保留、滚入顺次流进 2D A4 讲义队列、高对比悬停选页与预览浮层", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 940 });
-  await goto(page, "./");
+for (const [width, height] of [[390, 844], [844, 390], [1440, 900]]) {
+  test(`首页封面占满首屏，课程入口可用键盘进入书架 ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await goto(page, pages.home);
+    const hero = page.locator(".hb-hero");
+    const shelf = page.locator("#courses");
+    const cue = hero.getByRole("link", { name: "课程笔记" });
+    await expect(hero.locator("h1")).toBeInViewport({ ratio: 1 });
+    await expect(cue).toBeInViewport({ ratio: 1 });
+    expect(Math.abs((await shelf.boundingBox()).y - height)).toBeLessThanOrEqual(1);
+    await cue.hover();
+    await expect(cue.locator("svg")).toHaveCSS("transform", "none");
+    await cue.press("Enter");
+    await expect(shelf).toHaveClass(/is-settled/);
+    await expect(page.locator("#courses-heading")).toBeInViewport({ ratio: 1 });
+  });
+}
 
-  // 确认不再出现多余出版物包装词、3D 书组件与独立实验板块
-  const text = await page.locator("main").innerText();
-  expect(text).not.toMatch(/AVALANCHE PRESS|Hardcover|工程出版物|课程馆藏|交互实验室/);
-  await expect(page.locator(".sp-shelf-3d")).toHaveCount(0);
-  await expect(page.locator(".sp-book-scene")).toHaveCount(0);
-
-  // 首屏完整展示 Hero 封面，讲义队列位于首屏视口下方待滚入
-  const heroRect = await page.locator(".hb-hero").boundingBox();
-  const coursesTop = await page.locator("#courses").evaluate((el) => el.getBoundingClientRect().top);
-  expect(heroRect.height).toBeGreaterThanOrEqual(860);
-  expect(coursesTop).toBeGreaterThanOrEqual(930);
-  await expect(page.locator("#courses")).not.toHaveClass(/is-entered/);
-
-  // 向下滚动进入讲义区：触发顺序流进入场并最终落定
-  await page.locator("#courses").scrollIntoViewIfNeeded();
-  await expect(page.locator("#courses")).toHaveClass(/is-entered/);
-  await expect(page.locator("#courses")).toHaveClass(/is-settled/, { timeout: 3000 });
+test("首页书架保留深色切换、工具菜单和最近更新", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await goto(page, pages.home);
+  await expect(page.locator(".hb-hero h1")).toHaveAccessibleName("Notes for EE");
+  await expect(page.locator(".hb-hero p, .hb-hero blockquote")).toHaveCount(0);
+  await expect(page.locator(".hb-recent a")).toHaveCount(6);
+  await expect(page.locator(".hb-ledger")).toHaveCount(0);
+  const coverStyle = () => page.locator(".hb-hero").evaluate(el => {
+    const art = getComputedStyle(el, "::after");
+    return [art.filter, art.opacity];
+  });
+  expect(await coverStyle()).toEqual(["none", "1"]);
+  await expect(page.locator(".vp-navbar .slimsearch-key-hints")).toBeVisible();
+  const cue = page.locator(".hb-scroll-cue");
+  await cue.hover();
+  await expect(cue.locator("svg")).not.toHaveCSS("transform", "none");
+  await cue.click();
+  await expect(page.locator("#courses")).toHaveClass(/is-settled/);
+  await expect(page.locator("#sheet-1")).toBeInViewport({ ratio: 1 });
 
   // 11 张常驻 2D A4 讲义单页，每张仅保留艺术画作与书名，无多余公式/SVG
   const tabs = page.locator(".sp-desk-2d [role='tab']");
@@ -96,16 +113,72 @@ test("首页整屏封面保留、滚入顺次流进 2D A4 讲义队列、高对�
   await page.getByRole("button", { name: "讲义", exact: true }).click();
   await expect(tabs).toHaveCount(11);
 
-  // 深色切换与工具菜单
+  const covers = tabs.locator("img.sp-cover-art");
+  await expect.poll(() => covers.evaluateAll(images => new Set(images
+    .filter(img => img.complete && img.naturalWidth > 0)
+    .map(img => img.currentSrc)).size)).toBe(11);
   await page.locator(".edition-scheme").click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(await coverStyle()).toEqual(["none", "1"]);
   await page.locator(".tool-trigger").click();
   await expect(page.locator(".tool-links a")).toHaveCount(2);
   await page.keyboard.press("Escape");
+  await expect(page.locator(".tool-trigger")).toBeFocused();
   await expect(page.locator(".tool-links")).toHaveCount(0);
 });
 
-test("博文大全开篇目录、A4 平面讲义叠合实景背景、紧凑索引切换、筛选与章节搜索", async ({ page }) => {
+for (const width of [1440, 390]) {
+  test("顶部课程名直接打开相应的笔记页 " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await goto(page, pages.catalog);
+    const links = page.locator(".pi-quick-dir a.pi-qd-item");
+    await expect(links).toHaveCount(11);
+    const urls = await links.evaluateAll(items => items.map(link => link.href));
+    expect(new Set(urls).size).toBe(11);
+    expect(urls).toEqual(await page.locator(".pi-slide-title a").evaluateAll(items => items.map(link => link.href)));
+    expect(urls.every(url => !new URL(url).hash)).toBe(true);
+
+    const course = width === 390 ? "自动控制原理" : "信号与系统";
+    await page.getByRole("button", { name: "信号与控制" }).click();
+    await expect(links).toHaveCount(2);
+    const link = links.filter({ hasText: course });
+    if (width === 1440) {
+      await link.hover();
+      await expect(link).toHaveCSS("text-decoration-line", "none");
+      await expect(link.locator(".pi-qd-bar")).not.toHaveCSS("transform", "none");
+    }
+    const target = await link.getAttribute("href");
+    await link.click();
+    await expect(page).toHaveURL(new URL(target, page.url()).href);
+    await expect(page.locator(".vp-page-title h1")).toContainText(course);
+    await expect(page.locator(".course-plate")).toBeVisible();
+    await expect(page.locator(".pi-cinema")).toHaveCount(0);
+  });
+}
+
+test("手机窄屏的下载和阅读入口同排可点，键盘可直接打开阅读器", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await goto(page, pages.pdfs);
+  await expect(page.locator(".vp-navbar .slimsearch-key-hints")).toBeHidden();
+  const row = page.locator(".pdf-row").first();
+  const save = row.getByRole("link", { name: /^下载 / });
+  const open = row.getByRole("link", { name: /^阅读 / });
+  await expect(save).toHaveAttribute("download", /\.pdf$/);
+  await expect(save.locator(".mark-download")).toBeVisible();
+  await expect(open.locator(".mark-forward")).toBeVisible();
+  const [a, b] = await Promise.all([save.boundingBox(), open.boundingBox()]);
+  expect(Math.min(a.height, b.height)).toBeGreaterThanOrEqual(44);
+  expect(Math.abs(a.y - b.y)).toBeLessThanOrEqual(1);
+  expect(b.x + b.width).toBeLessThanOrEqual(320);
+  await save.focus();
+  await page.keyboard.press("Tab");
+  await expect(open).toBeFocused();
+  await expect(open).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".pdf-reader")).toBeVisible();
+});
+
+test("全部笔记保留大幅课程预览、右侧页码、索引与章节搜索", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 940 });
   await goto(page, pages.catalog);
 
@@ -144,7 +217,7 @@ test("博文大全开篇目录、A4 平面讲义叠合实景背景、紧凑索�
   // 切换紧凑索引模式
   await page.getByRole("button", { name: "索引", exact: true }).click();
   await expect(page.locator(".pi-grid .pi-card")).toHaveCount(11);
-  await page.getByRole("button", { name: "展陈", exact: true }).click();
+  await page.getByRole("button", { name: "预览", exact: true }).click();
   await expect(page.locator(".pi-slide")).toHaveCount(11);
 
   // 学科筛选与章节搜索
@@ -153,6 +226,9 @@ test("博文大全开篇目录、A4 平面讲义叠合实景背景、紧凑索�
   await page.getByLabel("搜索课程或章节").fill("拉普拉斯");
   await expect(page.locator(".pi-chapters a")).toHaveCount(1);
   await expect(page.locator(".pi-chapters a")).toContainText("拉普拉斯变换");
+  await page.getByLabel("搜索课程或章节").fill("不存在的课程名称");
+  await page.getByRole("button", { name: "清除筛选" }).click();
+  await expect(page.locator(".pi-slide")).toHaveCount(11);
 });
 
 test("正文章节内嵌交互实验与专注展开保持完好，目录数学标题无重复且双击复制公式", async ({ page, context }) => {
@@ -227,7 +303,14 @@ test("提示框内公式无黑色背景块、行内短公式无桌面滚动条�
   await expect(page.locator(".pdf-title")).toHaveText("PDF 资料库");
   await expect(page.locator(".pdf-row")).toHaveCount(6);
   await expect(page.locator(".pdf-thumb img.sp-cover-art")).toHaveCount(6);
-  await page.locator(".pdf-row .pdf-open-btn").first().click();
+  const thumbnails = await page.locator(".pdf-thumb").evaluateAll(nodes =>
+    nodes.map(node => node.getBoundingClientRect().toJSON()));
+  for (let i = 1; i < thumbnails.length; i++)
+    expect(thumbnails[i].top - thumbnails[i - 1].bottom).toBeGreaterThanOrEqual(20);
+  const read = page.locator(".pdf-row .pdf-open-btn").first();
+  await read.hover();
+  await expect(read).toHaveCSS("text-decoration-line", "none");
+  await read.click();
   await expect(page.locator(".reader-heading h1")).toBeVisible();
   await expect(page.locator(".pdf-reader")).toBeVisible();
   const readerBox = await page.locator(".pdf-reader").boundingBox();
@@ -460,11 +543,14 @@ test("旁注布局回归：右下角悬浮圆标绝不遮挡批注、左侧色�
 
   await page.locator(".vp-sidebar a", { hasText: "第8讲" }).click();
   await expect(page.locator(".vp-page-title h1")).toContainText("第8讲", { timeout: 5000 });
-  await expect(page.locator('[vp-content] [data-anno-id="mxakxof33npo"]').first()).toBeVisible({ timeout: 5000 });
-  await page.evaluate(() => {
-    document.querySelector('[vp-content] [data-anno-id="mxakxof33npo"]')?.scrollIntoView({ block: "center", behavior: "instant" });
-  });
-  await page.waitForTimeout(450);
+  const targetMark = page.locator('[vp-content] [data-anno-id="mxakxof33npo"]').first();
+  await expect(targetMark).toBeVisible();
+  // 路由完成回顶后再定位批注，避免回顶打断测试的滚动。
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(8);
+  await page.evaluate(() => document.fonts.ready);
+  await targetMark.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect(targetMark).toBeInViewport();
+  await expect(page.locator(".anno-links g path").first()).toBeAttached();
   const spaMetrics = await inspectLayout();
   expect(spaMetrics.svgPosition).toBe("fixed");
   expect(spaMetrics.paths.length).toBeGreaterThan(0);

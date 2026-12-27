@@ -24,7 +24,8 @@ test("public chapters retain the editor and link to the browser-only assistant",
   expect((await request.get("knowledge/passages.json")).status()).toBe(200);
   expect((await request.get("api/assistant/settings")).status()).toBe(404);
   expect((await request.get("research/")).status()).toBe(404);
-  await page.getByRole("link", { name: "编辑笔记", exact: true }).last().click();
+  await page.getByRole("button", { name: "工具", exact: true }).click();
+  await page.locator(".tool-links").getByRole("link", { name: "编辑笔记", exact: true }).click();
   await expect(page.getByLabel("文章与本地草稿")).toHaveCount(0);
   await unlockEditor(page, "visitor-editor-fixture");
   await expect(page.getByRole("alert")).toHaveText("笔记编辑器仅向 GitHub 账号 pkc-www 开放。");

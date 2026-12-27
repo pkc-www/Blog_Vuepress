@@ -50,7 +50,6 @@ const groups = computed(() => {
 
 const sizeLabel = (bytes) => bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 
-const totalBytes = computed(() => sourceList.value.reduce((sum, item) => sum + (item.bytes ?? 0), 0));
 const hasFilter = computed(() => !!(query.value.trim() || course.value || type.value));
 const resetFilters = () => { query.value = ""; course.value = ""; type.value = ""; };
 </script>
@@ -132,22 +131,8 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
       <header class="pdf-hero">
         <div class="pdf-hero-main">
           <h1 class="pdf-title">PDF 资料库</h1>
-          <p class="pdf-lead">清华大学电机系手写课程笔记、推导讲义与公开整理 PDF，支持站内高清水印阅读与离线下载。</p>
+          <p class="pdf-lead">手写笔记与课程讲义，可在线阅读或下载。</p>
         </div>
-        <dl class="pdf-stats">
-          <div class="pdf-stat">
-            <dt>已归档</dt>
-            <dd>{{ String(sourceList.length).padStart(2, "0") }}<small>份</small></dd>
-          </div>
-          <div class="pdf-stat">
-            <dt>涉及课程</dt>
-            <dd>{{ String(courses.length).padStart(2, "0") }}<small>门</small></dd>
-          </div>
-          <div class="pdf-stat">
-            <dt>总容量</dt>
-            <dd>{{ sizeLabel(totalBytes) }}</dd>
-          </div>
-        </dl>
       </header>
 
       <div v-if="sourceList.length" class="pdf-filters">
@@ -184,12 +169,7 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
         class="pdf-group"
         :style="{ '--doc-cloth': group.edition.cloth }"
       >
-        <header class="pdf-group-head">
-          <i class="pdf-group-bar" aria-hidden="true"></i>
-          <h2>{{ group.name }}</h2>
-          <span class="pdf-group-en" lang="en">{{ group.edition.en }}</span>
-          <span class="pdf-group-count">{{ group.documents.length }} 份</span>
-        </header>
+        <h2 v-if="group.documents.length > 1" class="pdf-group-head">{{ group.name }}</h2>
 
         <ul class="pdf-list">
           <li v-for="document in group.documents" :key="document.id" class="pdf-row">
@@ -218,21 +198,21 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
 
             <div class="pdf-links">
               <a
-                class="action-text"
+                class="action-text pdf-save"
                 :href="pdfSourceUrl(document, withBase)"
                 :download="`${document.title}.pdf`"
                 :target="isExternalPdf(document) ? '_blank' : undefined"
                 :rel="isExternalPdf(document) ? 'noopener noreferrer' : undefined"
                 :aria-label="`下载 ${document.title}`"
               >
-                下载 <ActionMark kind="external" />
+                下载 <ActionMark kind="download" />
               </a>
               <RouteLink
                 class="action-primary pdf-open-btn"
                 :to="pdfLibraryLink({ chapter, pdf: document.id })"
-                :aria-label="`查看 ${document.title}`"
+                :aria-label="`阅读 ${document.title}`"
               >
-                查看 <ActionMark kind="forward" />
+                阅读 <ActionMark kind="forward" />
               </RouteLink>
             </div>
           </li>
@@ -248,7 +228,7 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
 
 <style>
 .note-tool-page.pdf-library-page {
-  --content-width: 76rem;
+  --content-width: 62.5rem;
 }
 .note-tool-page.pdf-library-page:has(.pdf-library.is-reader) {
   --content-width: 88rem;
@@ -288,7 +268,7 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
 
 .pdf-title {
   color: var(--ink-1);
-  font: 700 clamp(36px, 4.4vw, 56px)/1.14 var(--font-display);
+  font: 700 clamp(1.8rem, 4vw, 2.45rem)/1.42 var(--font-reading);
   letter-spacing: 0.04em;
 }
 
@@ -299,28 +279,6 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
   text-wrap: pretty;
 }
 
-.pdf-stats {
-  display: flex;
-  align-items: center;
-}
-
-.pdf-library .pdf-stat + .pdf-stat {
-  margin-inline-start: clamp(16px, 2vw, 28px);
-  padding-inline-start: clamp(16px, 2vw, 28px);
-  border-inline-start: 1px solid var(--rule-strong);
-}
-
-.pdf-library .pdf-stat {
-  dt { color: var(--ink-3); font-size: 12.5px; }
-  dd {
-    margin-top: 5px;
-    color: var(--ink-1);
-    font: 500 clamp(20px, 2vw, 28px)/1.2 var(--font-mono);
-    white-space: nowrap;
-  }
-  small { margin-left: 4px; color: var(--ink-3); font: 13px var(--font-ui); }
-}
-
 /* 统一筛选工具条 */
 .pdf-filters {
   display: flex;
@@ -328,7 +286,7 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
   align-items: flex-end;
   gap: 12px 18px;
   padding-bottom: 18px;
-  margin-bottom: 28px;
+  margin-bottom: 0;
   border-bottom: 1px solid var(--rule-strong);
 }
 
@@ -424,68 +382,17 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
   &:hover { border-color: var(--accent); color: var(--accent); background: var(--surface-hover); }
 }
 
-/* 课程分组与 2D A4 缩略画卡 */
-.pdf-group {
-  & + & { margin-top: 34px; }
+.pdf-library .pdf-group-head {
+  padding-block: 1.2rem .25rem;
+  font: 700 1.2rem/1.4 var(--font-reading);
 }
-
-.pdf-group-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 12px;
-
-  h2 {
-    color: var(--ink-1);
-    font: 700 22px/1.3 var(--font-display);
-    letter-spacing: 0.02em;
-  }
-}
-
-.pdf-group-bar {
-  display: inline-block;
-  width: 4px;
-  height: 18px;
-  align-self: center;
-  border-radius: 2px;
-  background: var(--doc-cloth);
-}
-
-.pdf-group-en {
-  font: italic 400 13.5px/1.3 var(--font-reading);
-  color: var(--ink-3);
-}
-
-.pdf-group-count {
-  margin-left: auto;
-  font: 400 12.5px/1 var(--font-mono);
-  color: var(--ink-3);
-}
-
-.pdf-list {
-  display: grid;
-  gap: 12px;
-}
-
-.pdf-row {
+.pdf-library .pdf-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px 20px;
-  padding: 16px 20px;
-  border: 1px solid color-mix(in srgb, var(--rule-strong) 78%, transparent);
-  border-radius: 12px;
-  background: var(--bg-elevated);
-  box-shadow: 0 2px 10px rgb(0 0 0 / 3%);
-  transition: border-color 180ms ease, box-shadow 220ms ease, transform 220ms cubic-bezier(.22, 1, .36, 1);
-
-  &:hover {
-    border-color: var(--rule-strong);
-    box-shadow: 0 10px 28px rgb(0 0 0 / 7%);
-    .pdf-thumb-sheet { transform: translateY(-2px); }
-    .pdf-thumb-back { transform: translate(4px, 4px) rotate(1.4deg); }
-  }
+  gap: 10px 20px;
+  padding-block: 15px;
+  border-bottom: 1px solid var(--rule);
 }
 
 .pdf-thumb {
@@ -556,15 +463,7 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
   color: var(--ink-3);
 }
 
-.pdf-type-tag {
-  padding: 2px 8px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--bg-2);
-  color: var(--ink-2);
-  font-size: 12px;
-  line-height: 1.4;
-}
+.pdf-type-tag { color: var(--ink-3); }
 
 .pdf-size { font-family: var(--font-mono); font-size: 12.5px; }
 
@@ -575,10 +474,18 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
   gap: 10px 18px;
 }
 
-.pdf-open-btn {
-  min-height: 40px;
-  padding: 5px 7px 5px 16px;
-  font-size: 14px;
+.pdf-row .pdf-open-btn {
+  padding: 7px 7px 7px 15px;
+  gap: .65rem;
+  border-radius: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pdf-row:hover {
+    .pdf-thumb-sheet { transform: translateY(-2px); }
+    .pdf-thumb-back { transform: translate(4px, 4px) rotate(1.4deg); }
+  }
+  .pdf-save:hover .mark-download { transform: translateY(2px); }
 }
 
 /* 阅读器顶栏与返回胶囊 */
@@ -681,18 +588,18 @@ const resetFilters = () => { query.value = ""; course.value = ""; type.value = "
 }
 
 @media (max-width: 720px) {
-  .pdf-row {
+  .pdf-library .pdf-row {
     grid-template-columns: auto minmax(0, 1fr);
-    padding: 14px;
+    padding-block: 14px;
+    gap: 0 14px;
   }
+  .pdf-row .pdf-thumb { grid-row: 1 / 3; }
   .pdf-row .pdf-links {
-    grid-column: 1 / -1;
-    justify-content: flex-end;
-    padding-top: 10px;
-    border-top: var(--rule-dotted);
+    grid-column: 2;
+    gap: .5rem 1rem;
+    margin-top: .4rem;
   }
   .pdf-select-field { flex: 1 1 8rem; select { width: 100%; min-width: 0; } }
   .pdf-search { flex-basis: 100%; }
-  .pdf-library .pdf-stat + .pdf-stat { margin-inline-start: 14px; padding-inline-start: 14px; }
 }
 </style>

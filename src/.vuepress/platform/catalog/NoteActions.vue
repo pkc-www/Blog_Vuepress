@@ -32,7 +32,7 @@ watch(() => route.path, () => void nextTick(attach), { flush: "post" });
 <template>
   <Teleport v-if="host && hasTools" :to="host">
     <nav :aria-label="isChapter ? '本章笔记工具' : '课程资料'" class="note-actions">
-      <RouteLink v-if="isChapter" :to="target">编辑笔记</RouteLink>
+      <RouteLink v-if="isChapter" class="mobile-editor" :to="target">编辑笔记</RouteLink>
       <RouteLink v-for="document in relatedPdfs" :key="document.id"
         :to="pdfLibraryLink({ chapter: isChapter ? route.path : undefined, pdf: document.id })">
         {{ isChapter && relatedPdfs.length === 1 ? '本章 PDF' : `${document.title} PDF` }}
@@ -44,4 +44,8 @@ watch(() => route.path, () => void nextTick(attach), { flush: "post" });
 <style scoped>
 .note-actions { display: flex; gap: .45rem 1rem; flex-wrap: wrap; margin: .55rem 0 .8rem; font-size: .92rem; }
 .note-actions a { padding-block: .22rem; }
+/* 窄屏的顶栏没有桌面工具菜单，保留当前章节的编辑链接。 */
+@media (min-width: 720px) {
+  .mobile-editor, .note-actions:not(:has(a:not(.mobile-editor))) { display: none; }
+}
 </style>

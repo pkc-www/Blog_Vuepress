@@ -1,10 +1,16 @@
 <script setup lang="ts">
-import { nextTick, ref, onMounted, onBeforeUnmount, watch } from "vue";
+import { computed, nextTick, ref, onMounted, onBeforeUnmount, watch } from "vue";
 import { RouteLink, useRoute } from "vuepress/client";
 import { useDarkMode } from "vuepress-theme-hope/client";
 import { toolLinks } from "../links.js";
 
 const route = useRoute();
+const links = computed(() => {
+  if (!/^\/post\/[^/]+\/[^/]+\.html$/.test(route.path)) return toolLinks;
+  return toolLinks.map(item => item.link === "/notes/editor.html"
+    ? { text: "编辑笔记", link: `${item.link}?chapter=${encodeURIComponent(route.path)}` }
+    : item);
+});
 const { isDarkMode, status } = useDarkMode();
 const menu = ref<HTMLElement>();
 const trigger = ref<HTMLButtonElement>();
@@ -43,7 +49,7 @@ onBeforeUnmount(() => {
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
       </button>
       <div v-if="open" id="edition-tool-links" class="tool-links">
-        <RouteLink v-for="item in toolLinks" :key="item.link" :to="item.link" @click="close">{{ item.text }}</RouteLink>
+        <RouteLink v-for="item in links" :key="item.link" :to="item.link" @click="close">{{ item.text }}</RouteLink>
       </div>
     </div>
     <button type="button" class="edition-scheme" aria-label="切换深浅色" title="切换深浅色"

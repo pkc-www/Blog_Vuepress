@@ -21,13 +21,37 @@ html.rd-page {
   .toggle-sidebar-wrapper { display: none; }
 
   .vp-breadcrumb, .vp-page-title, .vp-page-nav, .vp-page-meta { padding-inline: 0; }
-  .vp-breadcrumb { font-size: .84rem; }
+  .vp-breadcrumb {
+    font-size: .82rem;
+    li:last-child, .vp-icon { display: none; }
+  }
+
+  // 只列出当前课程；跨课程跳转走「全部笔记」。
+  .vp-sidebar > .vp-sidebar-links:has(.vp-sidebar-title.route-link-active) {
+    > li:first-child, .vp-icon { display: none; }
+    > li > .vp-sidebar-group > .vp-sidebar-header { display: none; }
+    > li > .vp-sidebar-group > .vp-sidebar-links {
+      margin-inline-start: 0;
+      border: none;
+      > li:not(:has(.vp-sidebar-title.route-link-active)) { display: none; }
+      > li > .vp-sidebar-group > .vp-sidebar-header {
+        padding-inline-end: 2.6rem;
+        color: var(--ink-1);
+        font-weight: 600;
+      }
+    }
+  }
   .vp-page-title {
     h1 {
       font: 700 clamp(1.65rem, 2.6vw, 2.25rem)/1.36 var(--font-display);
       letter-spacing: .005em;
     }
-    .page-info { font-size: .84rem; color: var(--ink-3); }
+    .page-info {
+      font-size: .82rem;
+      color: var(--ink-3);
+      gap: 1rem;
+      .page-author-info, .page-category-info, .page-tag-info, .icon { display: none; }
+    }
     .page-category-item, .page-tag-item {
       border: none;
       border-radius: 4px;
@@ -36,7 +60,7 @@ html.rd-page {
       &:hover { background: var(--surface-hover) !important; }
     }
     .vp-page-lead {
-      margin-block: 1.2rem .75rem;
+      margin-block: .8rem .75rem;
       font: 400 1.03rem/1.8 var(--font-reading);
       color: var(--ink-2);
     }
@@ -45,7 +69,7 @@ html.rd-page {
       font: 500 .875rem/1.55 var(--font-ui);
       a:hover { text-decoration: underline; }
     }
-    hr { height: 1px; border: none; background: var(--rule); }
+    hr { clear: both; height: 1px; border: none; background: var(--rule); }
   }
 
   .vp-page [vp-content]:not(.custom) {
@@ -190,6 +214,20 @@ html.rd-page {
   }
 }
 
+@media (max-width: 1179px) {
+  html.rd-page:has(.rd-toc-card) .anno-fab {
+    bottom: calc(8.75rem + env(safe-area-inset-bottom));
+    right: var(--rd-edge);
+    width: 46px;
+    height: 46px;
+  }
+  html.rd-page:has(.rd-toc-card) .vp-back-to-top-button {
+    bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    inset-inline-end: var(--rd-edge);
+    transform: scale(.9);
+  }
+}
+
 @media (min-width: 1180px) {
   html.rd-page {
     // 宽屏右缘留出右下角悬浮按钮专属外缘通道（按钮 42px + 边距 12px + 间距 16px = 70px），确保任何视口下都不遮挡批注卡片
@@ -304,7 +342,7 @@ html.rd-page {
         text-overflow: ellipsis;
         white-space: nowrap;
       }
-      &.lv2 { font-weight: 600; }
+      &.lv2 { color: var(--ink-3); font-weight: 500; }
       &.lv3 { padding-inline-start: 1.55rem; color: var(--ink-3); }
       &:hover { color: var(--ink-1); background: var(--surface-hover); }
       &:focus-visible { outline-offset: -2px; }
@@ -314,7 +352,7 @@ html.rd-page {
   @media (max-width: 1179px) {
     .rd-toc-card {
       top: auto;
-      bottom: max(5.2rem, calc(env(safe-area-inset-bottom) + 4.4rem));
+      bottom: calc(5rem + env(safe-area-inset-bottom));
       left: auto;
       right: var(--rd-edge);
       width: min(20rem, 90vw);

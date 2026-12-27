@@ -31,7 +31,7 @@
 
   [vp-content] & a:is(.action-primary, .action-text, .action-preview) {
     border-bottom: 0;
-    &:hover { border-bottom-color: transparent; }
+    &:hover { border-bottom-color: transparent; text-decoration: none; }
   }
 
   .action-mark {
