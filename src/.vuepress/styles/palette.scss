@@ -1,15 +1,15 @@
 // 保持 Theme Hope 内置控件与阅读页的颜色一致。
-$vp-c-bg: (light: #f8f7f4, dark: #121311);
+$vp-c-bg: (light: #f8f7f2, dark: #121311);
 $vp-c-bg-alt: (light: #f0eee7, dark: #191b18);
 $vp-c-bg-elv: (light: #fdfcf9, dark: #20221e);
-$vp-c-text: (light: #222222, dark: #c8c5bc);
+$vp-c-text: (light: #2c2b27, dark: #c8c5bc);
 $vp-c-text-mute: (light: #62615a, dark: #8e8c84);
 $vp-c-divider: (light: rgb(22 22 20 / 11%), dark: rgb(241 239 232 / 11%));
 $vp-c-border: (light: rgb(22 22 20 / 22%), dark: rgb(241 239 232 / 22%));
-$vp-c-accent: (light: #254b70, dark: #a9c4df);
+$vp-c-accent: (light: #1b4978, dark: #d9ae73);
 $vp-c-accent-bg: $vp-c-accent;
-$vp-c-accent-hover: (light: #123860, dark: #c3d9ee);
-$vp-c-accent-soft: (light: rgb(37 75 112 / 8%), dark: rgb(169 196 223 / 11%));
+$vp-c-accent-hover: (light: #123860, dark: #e0bb87);
+$vp-c-accent-soft: (light: rgb(27 73 120 / 8%), dark: rgb(217 174 115 / 11%));
 $vp-c-accent-text: $vp-c-bg;
 
 $vp-font: '"Source Serif 4", "Noto Serif SC", "Songti SC", SimSun, serif';
