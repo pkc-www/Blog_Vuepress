@@ -871,6 +871,19 @@
       "id": "myacnii3o8tf",
       "created": 1798648123755,
       "updated": 1798648169613
+    },
+    {
+      "quote": "标幺值派克方程中的矩阵元素（r,rf​,rD​,rQ​ 与 Xd​,Xq​,X0​,Xad​,Xaq​,Xf​,XD​,XQ​）称为基本参数 basic parameters（P25），反映内部绕组电路结构，但难以直接从发电机端口测得。工程手册和铭牌提供的则是标准参数 standard parameters（P26），由端口可见的电抗和开路时间常数组成，其设计思想可概括为四点（P26 红字）：用端口表观电抗（Xd​,Xd′​,Xd′′​,Xq​,Xq′​,Xq′′​）替代内部自感与互感并解耦；用容易辨识的时间常数（Td0′​,Td0′′​,Tq0′​,Tq0′′​）替代内部转子电阻；用物理意义更直观的内电势（Eq​,Eq′​,Eq′′​,Ed′′​）替代抽象的转子磁链；在发电机机端实现戴维南等值，便于短路试验测量与参数辨识。",
+      "prefix": "ents equal per-unit inductances.",
+      "suffix": "标准参数 / Standard Parameter符号水轮机 (",
+      "pos": 7319,
+      "page": "/post/电力系统分析/暂态02-同步发电机的派克方程模型及模型简化.html",
+      "pageTitle": "暂态02 同步发电机的派克方程模型及模型简化",
+      "color": "yellow",
+      "note": "",
+      "id": "myacs0l7d6e2",
+      "created": 1798648333819,
+      "updated": 1798648333819
     }
   ],
   "deleted": [
