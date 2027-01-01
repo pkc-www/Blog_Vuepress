@@ -893,10 +893,10 @@
       "page": "/post/电力系统分析/第9讲-极坐标牛顿法与PQ分解法.html",
       "pageTitle": "第9讲 极坐标牛顿法与PQ分解法",
       "color": "yellow",
-      "note": "",
+      "note": "m 为 PV 节点个数",
       "id": "myco92f2f6ka",
       "created": 1798788537470,
-      "updated": 1798788537470
+      "updated": 1798788687534
     }
   ],
   "deleted": [
