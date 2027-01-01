@@ -884,6 +884,19 @@
       "id": "myacsi63qo42",
       "created": 1798648356603,
       "updated": 1798648356603
+    },
+    {
+      "quote": "子阵 / Block维数 / Dimension耦合关系 / CouplingH(n−1)×(n−1)P–δN(n−1)×mP–UMm×(n−1)Q–δLm×mQ–U",
+      "prefix": "e leading minus sign consistent.",
+      "suffix": "下表的 Pi​,Qi​ 都是本轮电压下的计算注入功率，不是给定量",
+      "pos": 1174,
+      "page": "/post/电力系统分析/第9讲-极坐标牛顿法与PQ分解法.html",
+      "pageTitle": "第9讲 极坐标牛顿法与PQ分解法",
+      "color": "yellow",
+      "note": "",
+      "id": "myco92f2f6ka",
+      "created": 1798788537470,
+      "updated": 1798788537470
     }
   ],
   "deleted": [
